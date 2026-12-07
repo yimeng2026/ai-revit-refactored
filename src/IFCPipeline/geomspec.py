@@ -200,13 +200,28 @@ def slabs(model: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 
 def bbox(model: Dict[str, Any]) -> Dict[str, Any]:
+    """实体包围盒（mm）。
+
+    注意这里必须是**含墙高与管半径的实体包盒**，而不是轴网中心线包盒：
+    上一版只收了墙端点与管段端点，2F 墙顶与管道直径被漏掉，
+    导致 s1/s2 报的 bbox 比 IFC/3D 实际小一层楼（由跨路径对账抓出）。
+    """
     pts: List[List[float]] = []
     for w in walls(model):
-        pts += [w["start"], w["end"]]
-        for c in w["cuts"]:
-            pts.append(c["center"])
+        u, v = w["axis"], w["normal"]
+        hx, hy, hz = w["length_mm"] / 2.0, w["thickness_mm"] / 2.0, w["height_mm"] / 2.0
+        cx, cy, cz = w["center"]
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                for sz in (-1, 1):
+                    pts.append([cx + sx * hx * u[0] + sy * hy * v[0],
+                                cy + sx * hx * u[1] + sy * hy * v[1],
+                                cz + sz * hz])
     for t in tubes(model):
-        pts += [t["a"], t["b"]]
+        r = t["radius_mm"]
+        for p in (t["a"], t["b"]):
+            pts.append([p[0] - r, p[1] - r, p[2] - r])
+            pts.append([p[0] + r, p[1] + r, p[2] + r])
     for r in rooms(model):
         pts += [r["aabb"]["min"], r["aabb"]["max"]]
     for s in slabs(model):
@@ -215,7 +230,8 @@ def bbox(model: Dict[str, Any]) -> Dict[str, Any]:
         return {}
     mn = [min(p[i] for p in pts) for i in range(3)]
     mx = [max(p[i] for p in pts) for i in range(3)]
-    return {"min": mn, "max": mx, "size": [mx[i] - mn[i] for i in range(3)]}
+    return {"min": mn, "max": mx, "size": [mx[i] - mn[i] for i in range(3)],
+            "kind": "solid"}
 
 
 def levels_map(model: Dict[str, Any]) -> Dict[str, Dict[str, float]]:

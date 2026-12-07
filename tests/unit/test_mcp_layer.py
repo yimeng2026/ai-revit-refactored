@@ -13,6 +13,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from typing import Any, Dict
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -31,7 +32,8 @@ class TestServerWiring(unittest.TestCase):
         app = create_server()
         names = asyncio.run(_tool_names(app))
         for need in ("ping", "list_walls", "list_levels", "bridge_meta",
-                     "place_openings", "compile_and_validate_dsl"):
+                     "place_openings", "compile_and_validate_dsl",
+                     "build_3d_model", "describe_3d_nodes"):
             self.assertIn(need, names, f"MCP 工具缺失：{need}")
 
 
@@ -133,6 +135,61 @@ class TestClientAgainstMockBridge(unittest.TestCase):
                                          lambda: RevitApiClient(host=self.host, port=self.port, token=TOKEN))
         out = asyncio.run(captured["bridge_meta"]())
         self.assertIn("unit_contract", out)
+
+
+class TestMeshTool(unittest.TestCase):
+    """AI 产物 -> 3D 必须能从 MCP 工具面直接调起（模型自己会用的就是这一层）。"""
+
+    def test_build_3d_model_writes_files_and_reports_reconciliation(self):
+        import tempfile as _tf
+
+        from src.McpServer.tools import mesh_tools
+
+        captured: Dict[str, Any] = {}
+
+        class FakeMcp:
+            def tool(self):
+                def deco(fn):
+                    captured[fn.__name__] = fn
+                    return fn
+                return deco
+
+        mesh_tools.register_mesh_tools(FakeMcp())
+        dsl = (Path(__file__).resolve().parents[2] / "examples" / "mecha_room.dsl").read_text(encoding="utf-8")
+        with _tf.TemporaryDirectory() as d:
+            out = asyncio.run(captured["build_3d_model"](script=dsl, formats="scene,obj,glb",
+                                                          out_dir=d))
+            data = json.loads(out)
+            self.assertTrue(data["ok"], data)
+            self.assertEqual(data["units"], "m")
+            self.assertTrue(data["stats"]["watertight_all"])
+            self.assertTrue((Path(d) / "model.scene.json").exists())
+            self.assertTrue((Path(d) / "model.glb").exists())
+            self.assertGreater(data["stats"]["triangles"], 300)
+            sc = json.loads((Path(d) / "model.scene.json").read_text(encoding="utf-8"))
+            hosts = {n["semantic"].get("host_wall") for n in sc["nodes"] if n["kind"] == "door"}
+            self.assertEqual(hosts, {"W-A", "W-C", "W-G"})
+
+    def test_blockers_stop_geometry_output(self):
+        from src.McpServer.tools import mesh_tools
+
+        captured: Dict[str, Any] = {}
+
+        class FakeMcp:
+            def tool(self):
+                def deco(fn):
+                    captured[fn.__name__] = fn
+                    return fn
+                return deco
+
+        mesh_tools.register_mesh_tools(FakeMcp())
+        dsl = ('project("x", unit="mm")\nlevel("1F", elevation=0, height=3000)\n'
+               'grid_axis("A", x=0)\ngrid_axis("B", x=3000)\ngrid_axis("1", y=0)\n'
+               'wall("W", ("A", "1"), ("B", "1"), 200, "未登记材料")\nemit()')
+        out = asyncio.run(captured["build_3d_model"](script=dsl))
+        data = json.loads(out)
+        self.assertFalse(data["ok"])
+        self.assertTrue(data["requires_human_decision"])
 
 
 class TestDslTool(unittest.TestCase):

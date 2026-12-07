@@ -59,9 +59,12 @@ class TestS1Compile(unittest.TestCase):
         self.assertEqual(self.model["meta"]["unit"], "mm")
         spec = geomspec.build_spec(self.model)
         self.assertEqual(spec["units"], "mm")
-        self.assertNotIn("m", (spec["bbox"]["size"][0],), "bbox 若为米则这里会等于 15")
-        self.assertAlmostEqual(spec["bbox"]["size"][0], 15000.0, delta=1.0)
-        self.assertAlmostEqual(spec["bbox"]["size"][1], 9000.0, delta=1.0)
+        self.assertIn("kind", spec["bbox"])  # solid / axis：单位混用一眼可见
+        self.assertGreaterEqual(spec["bbox"]["size"][0], 15000.0)   # 轴网 15 m
+        self.assertLess(spec["bbox"]["size"][0], 16000.0)          # 而不是 15000 mm 被当成 m
+        self.assertGreaterEqual(spec["bbox"]["size"][1], 9000.0)
+        self.assertLess(spec["bbox"]["size"][1], 10000.0)
+        self.assertGreater(spec["bbox"]["size"][2], 8000.0, "两层楼高的实体包盒必须覆盖 2F 墙顶")
 
     def test_dsl_rejects_bad_units_and_escapes(self):
         from src.SemanticLayer import DslError

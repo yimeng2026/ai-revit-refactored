@@ -1,0 +1,64 @@
+# materials by semantic kind
+newmtl wall_MU10-brick
+Kd 0.720 0.700 0.660
+d 1.00
+
+newmtl wall_AAC-A5.0
+Kd 0.720 0.700 0.660
+d 1.00
+
+newmtl duct_SF
+Kd 0.850 0.550 0.150
+d 1.00
+
+newmtl duct_EF
+Kd 0.850 0.550 0.150
+d 1.00
+
+newmtl pipe_CHW
+Kd 0.200 0.600 0.450
+d 1.00
+
+newmtl pipe_SE
+Kd 0.200 0.600 0.450
+d 1.00
+
+newmtl tray_EL
+Kd 0.850 0.750 0.200
+d 1.00
+
+newmtl beam_STR
+Kd 0.450 0.400 0.550
+d 1.00
+
+newmtl room_space
+Kd 0.300 0.550 0.850
+d 0.18
+
+newmtl slab_C30
+Kd 0.550 0.550 0.580
+d 1.00
+
+newmtl door_M1021
+Kd 0.550 0.320 0.160
+d 1.00
+
+newmtl window_C1515
+Kd 0.550 0.750 0.850
+d 1.00
+
+newmtl door_M1221
+Kd 0.550 0.320 0.160
+d 1.00
+
+newmtl window_C1812
+Kd 0.550 0.750 0.850
+d 1.00
+
+newmtl window_C1010
+Kd 0.550 0.750 0.850
+d 1.00
+
+newmtl door_M0921
+Kd 0.550 0.320 0.160
+d 1.00

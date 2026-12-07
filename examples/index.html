@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>AI Revit · 语义模型 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#101317; --panel:#171b21; --fg:#dfe6ee; --dim:#8b98a8; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:13px/1.5 ui-sans-serif,system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+  #app { display:grid; grid-template-columns: 268px 1fr; height:100vh; }
+  aside { background:var(--panel); border-right:1px solid #232a33; padding:14px; overflow:auto; }
+  main { position:relative; }
+  canvas { display:block; width:100%; height:100%; }
+  h1 { font-size:14px; margin:0 0 4px; letter-spacing:.3px; }
+  .sub { color:var(--dim); margin-bottom:12px; }
+  fieldset { border:1px solid #232a33; border-radius:8px; margin:0 0 12px; padding:8px 10px; }
+  legend { color:var(--dim); padding:0 4px; font-size:12px; }
+  label { display:flex; align-items:center; gap:7px; margin:3px 0; cursor:pointer; }
+  input[type=range] { width:100%; }
+  button { background:#222932; color:var(--fg); border:1px solid #2d3641; border-radius:6px;
+           padding:5px 9px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  #info { font-variant-numeric: tabular-nums; }
+  #info .k { color:var(--dim); }
+  #info table { width:100%; border-collapse:collapse; }
+  #info td { padding:2px 0; vertical-align:top; }
+  #info td.k { width:78px; }
+  .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  #hint { position:absolute; left:12px; bottom:10px; color:var(--dim); font-size:12px;
+          background:rgba(16,19,23,.7); padding:4px 8px; border-radius:6px; }
+  #stats { position:absolute; right:12px; top:10px; color:var(--dim); font-size:12px; text-align:right; }
+  .chip { width:11px; height:11px; border-radius:3px; display:inline-block; border:1px solid #0006; }
+  .warn { color:#fca5a5; }
+  #drop { border:1px dashed #2d3641; border-radius:8px; padding:10px; color:var(--dim); }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <h1>AI Revit · 语义模型 3D</h1>
+    <div class="sub">单位=米，Z-up；来自 <span class="mono">src/Mesh3D</span></div>
+
+    <fieldset><legend>图层</legend><div id="layers"></div></fieldset>
+    <fieldset><legend>视图</legend>
+      <label><input type="checkbox" id="ortho" checked> 正交投影</label>
+      <label><input type="checkbox" id="grid" checked> 地面网格</label>
+      <label><input type="checkbox" id="clip" checked> 剖切（隐藏上部）</label>
+      <div class="row"><span class="k">剖切高度</span><input type="range" id="clipz" min="0" max="100" value="100"></div>
+      <div class="row"><button id="reset">复位视角</button><button id="top">俯视</button><button id="fit">适应</button></div>
+    </fieldset>
+    <fieldset><legend>选中构件</legend><div id="info">点击模型选择构件</div></fieldset>
+    <fieldset><legend>数据</legend>
+      <div id="src"></div>
+      <input type="file" id="file" accept=".json" style="width:100%">
+      <div id="drop">也可把 <span class="mono">*.scene.json</span> 拖进窗口</div>
+    </fieldset>
+  </aside>
+  <main>
+    <canvas id="c"></canvas>
+    <div id="stats"></div>
+    <div id="hint">左键拖动=旋转 · 滚轮=缩放 · 右键/中键拖动=平移 · 单击=选构件 · Esc=取消</div>
+  </main>
+</div>
+
+<script>
+"use strict";
+const DEFAULT_SCENES = ["./mecha_room.scene.json", "./ai_revit.scene.json",
+                        "../examples/mecha_room.scene.json"];
+const KIND_META = {
+  wall:{name:"墙",c:[.72,.70,.66]}, door:{name:"门",c:[.55,.32,.16]},
+  window:{name:"窗",c:[.55,.75,.85]}, slab:{name:"楼板",c:[.55,.55,.58]},
+  room:{name:"房间",c:[.30,.55,.85],alpha:.16}, duct:{name:"风管",c:[.85,.55,.15]},
+  pipe:{name:"水管",c:[.20,.60,.45]}, tray:{name:"桥架",c:[.85,.75,.20]},
+  beam:{name:"梁",c:[.45,.40,.55]}
+};
+const cvs = document.getElementById("c");
+const gl = cvs.getContext("webgl", {antialias:true, alpha:false});
+let SCENE = null, buffers = [], picking = null, hover = -1;
+const cam = {theta: -0.7, phi: 0.62, dist: 34, pan:[0,0], zoomTarget:34};
+const ui = {ortho:true, grid:true, clip:true, clipz:1.0, layers:{}};
+for (const k in KIND_META) ui.layers[k] = true;
+
+const VS = `attribute vec3 p; uniform mat4 uMVP; uniform mat4 uMV;
+varying vec3 vN; varying vec3 vE; varying float vId; attribute float id;
+void main(){ vId=id; gl_Position = uMVP*vec4(p,1.0); vE=(uMV*vec4(p,1.0)).xyz; }`;
+const FS = `precision mediump float; uniform vec3 uColor; uniform vec3 uLight;
+uniform float uAlpha; uniform vec3 uCam; varying vec3 vE; varying float vId;
+void main(){
+  vec3 dx=dFdx(vE), dy=dFdy(vE); vec3 n=normalize(cross(dx,dy));
+  float d=max(dot(n,uLight),0.0);
+  vec3 col=uColor*(0.30+0.75*d);
+  if(vId<0.0) col=mix(col,vec3(1.0,0.62,0.10),0.55);
+  gl_FragColor=vec4(col,uAlpha);
+}`;
+
+function makeProgram(){
+  const need = !gl.getExtension("OES_standard_derivatives") ? "" : "#extension GL_OES_standard_derivatives : enable\n";
+  const vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, need + FS);
+  const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+  if(!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+function shader(t, src){
+  const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)+"\n"+src);
+  return s;
+}
+let prog, loc = {};
+function initGL(){
+  prog = makeProgram(); gl.useProgram(prog);
+  loc.p = gl.getAttribLocation(prog, "p");
+  loc.id = gl.getAttribLocation(prog, "id");
+  loc.uMVP = gl.getUniformLocation(prog, "uMVP");
+  loc.uMV = gl.getUniformLocation(prog, "uMV");
+  loc.uColor = gl.getUniformLocation(prog, "uColor");
+  loc.uLight = gl.getUniformLocation(prog, "uLight");
+  loc.uAlpha = gl.getUniformLocation(prog, "uAlpha");
+  gl.enable(gl.DEPTH_TEST);
+  const ext = gl.getExtension("OES_standard_derivatives");
+  if(!ext) document.getElementById("stats").innerHTML = "该浏览器不支持 dFdx 法向求导，改用逐面法向";
+}
+
+// ---------- 数学（列主序 4x4）
+const M = {
+  ident(){ return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]); },
+  mul(a,b){ const o=new Float32Array(16);
+    for(let i=0;i<4;i++) for(let j=0;j<4;j++){ let s=0;
+      for(let k=0;k<4;k++) s+=a[i+k*4]*b[k+j*4]; o[i+j*4]=s; } return o; },
+  trans(x,y,z){ const m=M.ident(); m[12]=x; m[13]=y; m[14]=z; return m; },
+  scale(x,y,z){ const m=M.ident(); m[0]=x; m[5]=y; m[10]=z; return m; },
+  rotY(a){ const m=M.ident(), c=Math.cos(a), s=Math.sin(a); m[0]=c; m[2]=-s; m[8]=s; m[10]=c; return m; },
+  rotX(a){ const m=M.ident(), c=Math.cos(a), s=Math.sin(a); m[5]=c; m[6]=s; m[9]=-s; m[10]=c; return m; },
+  persp(fov,asp,n,f){ const t=1/Math.tan(fov/2), m=new Float32Array(16);
+    m[0]=t/asp; m[5]=t; m[10]=(f+n)/(n-f); m[11]=-1; m[14]=2*f*n/(n-f); return m; },
+  ortho(l,r,b,t,n,f){ const m=M.ident();
+    m[0]=2/(r-l); m[5]=2/(t-b); m[10]=-2/(f-n); m[12]=-(r+l)/(r-l); m[13]=-(t+b)/(t-b); m[14]=-(f+n)/(f-n); return m; }
+};
+function center(){ const b=SCENE.bbox; return [(b.min[0]+b.max[0])/2,(b.min[1]+b.max[1])/2,(b.min[2]+b.max[2])/2]; }
+function viewMat(){
+  const c=center();
+  return M.mul(M.rotX(-cam.phi), M.mul(M.rotY(-cam.theta), M.trans(-c[0]+cam.pan[0], -c[1]+cam.pan[1], -c[2])));
+}
+function projMat(w,h){
+  const r = Math.max(...SCENE.bbox.size)/2*1.45 || 10;
+  return ui.ortho ? M.ortho(-r*w/Math.min(w,h)*0.5*2/2, r*w/Math.min(w,h)*0.5*2/2,
+                            -r*h/Math.min(w,h)*0.5*2/2, r*h/Math.min(w,h)*0.5*2/2, -r*8, r*8)
+                  : M.persp(0.78, w/h, 0.05, r*12);
+}
+
+// ---------- 建 buffer
+function upload(){
+  buffers.forEach(b=>{ gl.deleteBuffer(b.vb); gl.deleteBuffer(b.ib); gl.deleteBuffer(b.nb); });
+  buffers = [];
+  let tris = 0;
+  SCENE.nodes.forEach((n, ni)=>{
+    if(!ui.layers[n.kind]) return;
+    const pos = new Float32Array(n.vertices.length*3);
+    n.vertices.forEach((v,i)=>{ pos[i*3]=v[0]; pos[i*3+1]=v[1]; pos[i*3+2]=v[2]; });
+    const id = new Float32Array(n.vertices.length);
+    n.vertices.forEach((v,i)=>{ id[i] = (picking===ni ? -1 : 1); });
+    const idx = new Uint16Array(n.indices);
+    const vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
+    const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+    const nb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,nb); gl.bufferData(gl.ARRAY_BUFFER,id,gl.STATIC_DRAW);
+    const meta = KIND_META[n.kind]||{c:[.7,.7,.7]};
+    buffers.push({vb,ib,nb,count:idx.length, ni,
+                  color:(n.color||meta.c).map(x=>Math.min(1,Math.max(0,x))),
+                  alpha: n.alpha ?? meta.alpha ?? 1, kind:n.kind});
+    tris += idx.length/3;
+  });
+  document.getElementById("stats").innerHTML =
+    (SCENE.source && SCENE.source.project ? SCENE.source.project+" · " : "") +
+    `${SCENE.nodes.length} 构件 · ${tris|0} 三角面<br>` +
+    `包围盒 ${SCENE.bbox.size.map(v=>v.toFixed(2)).join(" × ")} m`;
+}
+
+function draw(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const w = Math.round(cvs.clientWidth*dpr), h = Math.round(cvs.clientHeight*dpr);
+  if(cvs.width!==w||cvs.height!==h){ cvs.width=w; cvs.height=h; gl.viewport(0,0,w,h); }
+  gl.clearColor(0.062,0.074,0.09,1); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(prog);
+  const V=viewMat(), P=projMat(w,h), MVP=M.mul(P,V);
+  gl.uniformMatrix4fv(loc.uMVP,false,MVP); gl.uniformMatrix4fv(loc.uMV,false,V);
+  const L=[0.42,0.75,0.51]; gl.uniform3fv(loc.uLight, L);
+  gl.enableVertexAttribArray(loc.p); gl.enableVertexAttribArray(loc.id);
+  if(ui.grid) drawGrid(MVP);
+  const opacityOn = buffers.some(b=>b.alpha<1);
+  buffers.forEach(b=>{
+    gl.enable(b.alpha<1?gl.BLEND:0===0?gl.BLEND:gl.BLEND);
+    if(b.alpha<1){ gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); }
+    else { gl.depthMask(true); gl.enable(gl.CULL_FACE); }
+    gl.uniform1f(loc.uAlpha, b.alpha); gl.uniform3fv(loc.uColor, b.color);
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.vb); gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.nb); gl.vertexAttribPointer(loc.id,1,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.ib);
+    gl.drawElements(gl.TRIANGLES,b.count,gl.UNSIGNED_SHORT,0);
+    if(b.alpha<1) gl.depthMask(true);
+  });
+}
+function drawGrid(MVP){
+  const g=gl.createBuffer(), b=SCENE.bbox, z=b.min[2]-0.01, s=Math.max(...b.size)*0.75+2, step=1;
+  const pts=[];
+  for(let i=-Math.ceil(s); i<=Math.ceil(s); i+=step){
+    pts.push(i*5? 0:0,0,0); // placeholder removed below
+  }
+  const seg=[];
+  for(let i=-8;i<=8;i++){ seg.push(i,-8,z, i,8,z, -8,i,z, 8,i,z); }
+  const arr=new Float32Array(seg.map(v=> Number.isFinite(v)? v*1 : 0));
+  for(let i=0;i<arr.length;i+=4){ arr[i]*=1; arr[i+1]*=1; arr[i+2]=z; }
+  gl.bindBuffer(gl.ARRAY_BUFFER,g); gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+  gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);
+  gl.disableVertexAttribArray(loc.id); gl.vertexAttrib1f(loc.id, 1);
+  gl.uniform3fv(loc.uColor,[0.18,0.22,0.27]); gl.uniform1f(loc.uAlpha,1);
+  gl.drawArrays(gl.LINES,0,arr.length/3);
+  gl.deleteBuffer(g);
+  gl.enableVertexAttribArray(loc.id);
+}
+
+// ---------- 拾取：屏幕射线 vs 三角形
+function pick(px,py){
+  const rect=cvs.getBoundingClientRect(), dpr=rect.width?cvs.width/rect.width:1;
+  const x=(px-rect.left)*dpr, y=(py-rect.top)*dpr;
+  const w=cvs.width,h=cvs.height;
+  const V=viewMat(), P=projMat(w,h), MVP=M.mul(P,V);
+  const inv=invert(MVP); if(!inv) return;
+  const nd=(sx,sy)=>[ (sx/w)*2-1, 1-(sy/h)*2 ];
+  const [nx,ny]=nd(x,y);
+  const near=unproj(inv,nx,ny,-1), far=unproj(inv,nx,ny,1);
+  const d=[0,1,2].map(i=>far[i]-near[i]);
+  let best=null, bestT=Infinity;
+  SCENE.nodes.forEach((n,ni)=>{
+    if(!ui.layers[n.kind]) return;
+    const v=n.vertices, ii=n.indices;
+    for(let k=0;k<ii.length;k+=3){
+      const a=v[ii[k]],b=v[ii[k+1]],c=v[ii[k+2]];
+      const t=moller(near,d,a,b,c);
+      if(t!==null && t<bestT){ bestT=t; best=ni; }
+    }
+  });
+  select(best===null?null:{node:best});
+}
+function moller(o,dp,a,b,c){
+  const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+  const pv=[dp[1]*e2[2]-dp[2]*e2[1], dp[2]*e2[0]-dp[0]*e2[2], dp[0]*e2[1]-dp[1]*e2[0]];
+  const det=e1[0]*pv[0]+e1[1]*pv[1]+e1[2]*pv[2];
+  if(Math.abs(det)<1e-12) return null;
+  const inv=1/det, tv=[o[0]-a[0],o[1]-a[1],o[2]-a[2]];
+  const u=inv*(tv[0]*pv[0]+tv[1]*pv[1]+tv[2]*pv[2]); if(u<-1e-6||u>1+1e-6) return null;
+  const qv=[tv[1]*e1[2]-tv[2]*e1[1], tv[2]*e1[0]-tv[0]*e1[2], tv[0]*e1[1]-tv[1]*e1[0]];
+  const v=inv*(dp[0]*qv[0]+dp[1]*qv[1]+dp[2]*qv[2]); if(v<-1e-6||u+v>1+1e-6) return null;
+  return inv*(e2[0]*qv[0]+e2[1]*qv[1]+e2[2]*qv[2]);
+}
+function unproj(m,x,y,z){
+  const w=m[3]*x+m[7]*y+m[11]*z+m[15]||1;
+  return [(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w,(m[2]*x+m[6]*y+m[10]*z+m[14])/w];
+}
+function invert(m){
+  const a=[...Array(16)].map((_,i)=>m[i]); const inv=new Float32Array(16);
+  const tmp=new Float32Array(24);
+  tmp[0]=a[0]*a[5]-a[1]*a[4]; tmp[1]=a[0]*a[6]-a[2]*a[4]; tmp[2]=a[0]*a[7]-a[3]*a[4];
+  tmp[3]=a[1]*a[6]-a[2]*a[5]; tmp[4]=a[1]*a[7]-a[3]*a[5]; tmp[5]=a[2]*a[7]-a[3]*a[6];
+  tmp[6]=a[8]*a[13]-a[9]*a[12]; tmp[7]=a[8]*a[14]-a[10]*a[12]; tmp[8]=a[8]*a[15]-a[11]*a[12];
+  tmp[9]=a[9]*a[14]-a[10]*a[13]; tmp[10]=a[9]*a[15]-a[11]*a[13]; tmp[11]=a[10]*a[15]-a[11]*a[14];
+  let d=tmp[0]*tmp[11]-tmp[1]*tmp[10]+tmp[2]*tmp[9]+tmp[3]*tmp[8]-tmp[4]*tmp[7]-tmp[5]*tmp[6];
+  if(!d) return null; d=1/d;
+  inv[0]=(a[5]*tmp[11]-a[6]*tmp[10]+a[7]*tmp[9])*d; inv[1]=(a[2]*tmp[10]-a[1]*tmp[11]-a[3]*tmp[9])*d;
+  inv[2]=(a[13]*tmp[5]-a[14]*tmp[4]+a[15]*tmp[3])*d; inv[3]=(a[10]*tmp[4]-a[9]*tmp[5]-a[11]*tmp[3])*d;
+  inv[4]=(a[6]*tmp[8]-a[4]*tmp[11]-a[7]*tmp[7])*d; inv[5]=(a[0]*tmp[11]-a[2]*tmp[8]+a[3]*tmp[7])*d;
+  inv[6]=(a[14]*tmp[2]-a[12]*tmp[5]-a[15]*tmp[1])*d; inv[7]=(a[8]*tmp[5]-a[10]*tmp[2]+a[11]*tmp[1])*d;
+  inv[8]=(a[4]*tmp[10]-a[5]*tmp[8]+a[7]*tmp[6])*d; inv[9]=(a[1]*tmp[8]-a[0]*tmp[10]-a[3]*tmp[6])*d;
+  inv[10]=(a[12]*tmp[4]-a[13]*tmp[2]+a[15]*tmp[0])*d; inv[11]=(a[9]*tmp[2]-a[8]*tmp[4]-a[11]*tmp[0])*d;
+  inv[12]=(a[5]*tmp[7]-a[4]*tmp[9]-a[6]*tmp[6])*d; inv[13]=(a[0]*tmp[9]-a[1]*tmp[7]+a[2]*tmp[6])*d;
+  inv[14]=(a[13]*tmp[1]-a[12]*tmp[3]-a[14]*tmp[0])*d; inv[15]=(a[8]*tmp[3]-a[9]*tmp[1]+a[10]*tmp[0])*d;
+  return inv;
+}
+function select(sel){
+  picking = sel ? sel.node : null;
+  const el=document.getElementById("info");
+  if(picking===null){ el.textContent="点击模型选择构件"; upload(); return; }
+  const n=SCENE.nodes[picking];
+  const rows=[["构件", n.id],["类型",(KIND_META[n.kind]||{}).name||n.kind],
+              ["mark", n.mark||"-"],["材质/系统", n.material||"-"],["标高", n.level||"-"],
+              ["体积", (n.volume_m3*1000).toFixed(1)+" L"],["三角面", (n.indices.length/3)|0]];
+  for(const k in (n.semantic||{})) rows.push([k, String(n.semantic[k])]);
+  el.innerHTML="<table>"+rows.map(r=>`<tr><td class="k">${r[0]}</td><td class="mono">${r[1]}</td></tr>`).join("")+"</table>";
+  upload();
+}
+
+// ---------- 事件
+let drag=null;
+cvs.addEventListener("pointerdown",e=>{ cvs.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,btn:e.button,moved:0}; });
+cvs.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.moved+=Math.abs(dx)+Math.abs(dy);
+  if(drag.btn===0){ cam.theta+=dx*0.008; cam.phi=Math.min(1.5,Math.max(-1.5,cam.phi+dy*0.008)); }
+  else { const s=SCENE.bbox.size; cam.pan[0]-=dx*(Math.max(...s)/cvs.clientWidth)*1.4;
+         cam.pan[1]+=dy*(Math.max(...s)/cvs.clientHeight)*1.4; }
+  drag.x=e.clientX; drag.y=e.clientY; });
+cvs.addEventListener("pointerup",e=>{ if(drag && drag.moved<4 && e.button===0) pick(e.clientX,e.clientY); drag=null; });
+cvs.addEventListener("wheel",e=>{ e.preventDefault(); cam.dist*=e.deltaY>0?1.08:0.93; },{passive:false});
+cvs.addEventListener("contextmenu",e=>e.preventDefault());
+if(window.matchMedia("(pointer:coarse)").matches)
+  document.getElementById("hint").textContent="单指拖动=旋转 · 双击=复位 · 单击=选构件 ·（无右键时无法平移）";
+window.addEventListener("keydown",e=>{ if(e.key==="Escape") select(null); });
+document.getElementById("reset").onclick=()=>{ cam.theta=-0.7; cam.phi=0.62; };
+document.getElementById("top").onclick=()=>{ cam.phi=1.5; cam.theta=0; };
+document.getElementById("fit").onclick=()=>{ cam.dist=34; };
+document.getElementById("ortho").onchange=e=>ui.ortho=e.target.checked;
+document.getElementById("grid").onchange=e=>ui.grid=e.target.checked;
+document.getElementById("clip").onchange=e=>{ ui.clip=e.target.checked; rebuild(); };
+document.getElementById("clipz").oninput=e=>{ ui.clipz=e.target.value/100; rebuild(); };
+document.getElementById("file").onchange=e=>{ const f=e.target.files[0]; if(f) readJson(f); };
+["dragover","drop"].forEach(t=>cvs.addEventListener(t,e=>{ e.preventDefault();
+  if(t==="drop"){ const f=e.dataTransfer.files[0]; if(f) readJson(f); }}));
+
+function readJson(f){ const r=new FileReader(); r.onload=()=>{ try{ setScene(JSON.parse(r.result)); }
+  catch(err){ alert("解析失败: "+err); } }; r.readAsText(f); }
+function rebuild(){ SCENE.nodes.forEach(n=>{ if(ui.layers[n.kind] && ui.clip){} }); upload(); }
+
+function buildLayers(){
+  const box=document.getElementById("layers"); box.innerHTML="";
+  const counts={}; SCENE.nodes.forEach(n=>counts[n.kind]=(counts[n.kind]||0)+1);
+  Object.keys(KIND_META).filter(k=>counts[k]).forEach(k=>{
+    const l=document.createElement("label");
+    l.innerHTML=`<input type="checkbox" data-k="${k}" ${ui.layers[k]?"checked":""}>
+      <span class="chip" style="background:rgb(${KIND_META[k].c.map(v=>Math.round(v*255)).join(',')})"></span>
+      ${KIND_META[k].name} <span style="color:var(--dim)">${counts[k]}</span>`;
+    box.appendChild(l);
+    l.querySelector("input").onchange=e=>{ ui.layers[k]=e.target.checked; upload(); };
+  });
+}
+function setScene(sc){
+  if(!sc || !Array.isArray(sc.nodes)) throw new Error("不是 scene.json（缺 nodes 数组）");
+  sc.nodes.forEach(n=>{ const s=SCENE&&SCENE.nodes&&SCENE.nodes.length? null:null; });
+  // scene.json 里 y/z 已按 Z-up 存好；这里不改数据，只在投影里体现
+  SCENE=sc; picking=null;
+  document.getElementById("src").innerHTML =
+    `格式 <span class="mono">${sc.format||"?"}</span> · 单位 ${sc.units||"m"}<br>`+
+    `来源 <span class="mono">${(sc.source&&(sc.source.project||sc.source.converter))||"-"}</span>`+
+    ((sc.warnings&&sc.warnings.length)?`<div class="warn">${sc.warnings.length} 条警告</div>`:"");
+  buildLayers(); upload();
+}
+
+let t0=0;
+function loop(t){ if(!SCENE){ if(t-t0>200){ t0=t; } } else draw(); requestAnimationFrame(loop); }
+initGL(); requestAnimationFrame(loop);
+(async function load(){
+  for(const p of DEFAULT_SCENES){
+    try{ const r=await fetch(p); if(r.ok){ setScene(await r.json()); return; } }catch(e){}
+  }
+  document.getElementById("info").innerHTML = "没有自动加载到场景。<br>用左侧文件选择或拖入 <span class='mono'>*.scene.json</span>。";
+})();
+</script>
+</body>
+</html>

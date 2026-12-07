@@ -83,6 +83,7 @@ python tools/mock_bridge/selftest.py                      # 17 步契约自检�
 python tools/mock_bridge/selftest.py --commit             # 含真写 + 任务轮询
 python -m unittest discover -s tests/unit                 # 全仓测试（含 ps1 与 mock 一致性）
 python src/IFCPipeline/run_stage2.py                      # 阶段二几何链（见 docs/PHASE-2-IFC.md）
+python src/Mesh3D/run_mesh3d --with-viewer                # AI 产物 -> 3D 文件 + 查看页（docs/AI-TO-3D.md）
 ```
 
 `tools/mock_bridge` 只镜像契约与状态机，不镜像 Revit 事务/API 行为；

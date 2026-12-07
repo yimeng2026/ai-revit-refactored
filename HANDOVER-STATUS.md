@@ -43,6 +43,21 @@ python src/IFCPipeline/run_stage2.py
 它当场抓出 4 个真缺陷（`IfcBlock` 用中心定位、旋转墙尺寸轴向反、标高叠加两次、mcp 2.x 改名），
 细节与已知边界写在 `docs/PHASE-2-IFC.md`。
 
+### AI 产物 -> 3D 建模（新增 `src/Mesh3D`）
+`python -m src.Mesh3D.run_mesh3d` 一条命令出 `scene.json / obj+mtl / ply / stl / glb / gltf / manifest`，
+以及 `web/viewer.html` 零依赖 WebGL 查看页（图层、轨道、**点选构件回看语义与 Revit 计划字段**）。
+
+- 墙用"沿轴切段 + 竖向扣洞口"的**互不重叠长方体分解**等价实现布尔差：
+  网格体积 vs geomspec 解析体积差 **1e-14 m³**，且每块水密（每条边恰好被 2 个三角形共用）。
+- 圆管用正棱柱近似（N=32，体积偏小 0.64%，测试用"误差随段数单调下降"锁死构造正确性）。
+- glTF/GLB 是 Y-up：导出做 `(x,y,z)->(x,z,y)` + 绕序翻转，测试**把 GLB 读回来**逐顶点核对
+  （以及 accessor min/max —— 写错时查看器会直接看不到模型）。
+- 默认顺带与 `examples/mecha_room.ifc` 做内核几何对账：25 件、包围盒差 **0.0 mm**、不一致 0 处。
+
+这条链路也抓出一个真缺陷：`geomspec.bbox()` 原来只收墙端点与管段端点，
+**漏了墙高与管半径**，导致 s1/s2 报的包围盒比 IFC/3D 实际小一层楼；已改成实体级包盒并有测试。
+详见 `docs/AI-TO-3D.md`。
+
 ### 阶段二 MEP 碰撞（上版已入库，本次修正一处逻辑）
 - `make_fake_shapes.py` + `s3_clash.py` 仍复现手册 §3.1：hard=1 / clearance=2 / touch=0。
 - 但 **touch 分支原本不可达**（判定顺序把 clearance 写在 touch 前，`d==r` 必落在 clearance），
@@ -77,7 +92,7 @@ golden 向量的文本一致性断言（`tests/unit/test_plan_hash_contract.py`�
 ## 复现命令
 
 ```bash
-python3 -m unittest discover -s tests/unit -v        # 81 项
+python3 -m unittest discover -s tests/unit -v        # 107 项
 python3 tools/mock_bridge/selftest.py --commit       # 契约自检（无需 Revit）
 python3 tools/verify_revit/mcp_smoke.py --serve-mock # MCP 客户端路径
 python3 src/IFCPipeline/run_stage2.py                # 阶段二 IFC 全链

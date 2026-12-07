@@ -1,0 +1,941 @@
+{
+ "schema": "ai-revit.mesh3d.manifest/1",
+ "source": {
+  "input": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.dsl",
+  "project": "机电机房-示例",
+  "semantic_hash": "6daf62ea37b8738f"
+ },
+ "units": {
+  "scene": "m",
+  "semantic": "mm",
+  "gltf": "m (Y-up, 导出时置换)"
+ },
+ "bbox": {
+  "min": [
+   -0.10000000000000007,
+   -0.1,
+   -0.15
+  ],
+  "max": [
+   15.1,
+   9.1,
+   8.0
+  ],
+  "size": [
+   15.2,
+   9.2,
+   8.15
+  ]
+ },
+ "stats": {
+  "nodes": 46,
+  "vertices": 484,
+  "triangles": 784,
+  "volume_m3_total": 77.911798,
+  "watertight_all": true
+ },
+ "files": {
+  "scene": {
+   "format": "scene.json",
+   "files": [
+    "examples/mecha_room.scene.json"
+   ],
+   "nodes": 46
+  },
+  "obj": {
+   "format": "obj",
+   "files": [
+    "examples/mecha_room.obj",
+    "examples/mecha_room.mtl"
+   ],
+   "triangles": 784,
+   "vertices": 484
+  },
+  "ply": {
+   "format": "ply",
+   "files": [
+    "examples/mecha_room.ply"
+   ],
+   "vertices": 484,
+   "triangles": 784
+  },
+  "stl": {
+   "format": "stl",
+   "files": [
+    "examples/mecha_room.stl"
+   ],
+   "triangles": 784
+  },
+  "glb": {
+   "format": "glb",
+   "files": [
+    "examples/mecha_room.glb"
+   ],
+   "vertices": 484,
+   "triangles": 784,
+   "coord_system": "glTF Y-up (converted from Z-up), metre"
+  },
+  "gltf": {
+   "format": "gltf",
+   "files": [
+    "examples/mecha_room.gltf"
+   ],
+   "vertices": 484,
+   "triangles": 784,
+   "coord_system": "glTF Y-up (converted from Z-up), metre"
+  },
+  "ifc_cross_check": {
+   "ifc": "examples/mecha_room.ifc",
+   "bbox_delta_mm": 0.0,
+   "mismatch": [],
+   "checked": 25
+  }
+ },
+ "volume_reconciliation": {
+  "rows": [
+   {
+    "mark": "B-401",
+    "analytic_m3": 1.35,
+    "mesh_m3": 1.35,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "D-101",
+    "analytic_m3": 1.08225,
+    "mesh_m3": 1.08225,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "D-102",
+    "analytic_m3": 0.7425,
+    "mesh_m3": 0.7425,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "P-201",
+    "analytic_m3": 0.054054,
+    "mesh_m3": 0.053707,
+    "rel": 0.00641,
+    "ok": true
+   },
+   {
+    "mark": "P-202",
+    "analytic_m3": 0.028525,
+    "mesh_m3": 0.028342,
+    "rel": 0.00641,
+    "ok": true
+   },
+   {
+    "mark": "T-301",
+    "analytic_m3": 0.405,
+    "mesh_m3": 0.405,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-A",
+    "analytic_m3": 1.98,
+    "mesh_m3": 1.98,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-B",
+    "analytic_m3": 9.15,
+    "mesh_m3": 9.15,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-C",
+    "analytic_m3": 6.264,
+    "mesh_m3": 6.264,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-D",
+    "analytic_m3": 9.4,
+    "mesh_m3": 9.4,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-E",
+    "analytic_m3": 2.4,
+    "mesh_m3": 2.4,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-F",
+    "analytic_m3": 6.318,
+    "mesh_m3": 6.318,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-G",
+    "analytic_m3": 3.411,
+    "mesh_m3": 3.411,
+    "rel": 0.0,
+    "ok": true
+   },
+   {
+    "mark": "W-H",
+    "analytic_m3": 12.0,
+    "mesh_m3": 12.0,
+    "rel": 0.0,
+    "ok": true
+   }
+  ],
+  "mismatch": [],
+  "note": "analytic=geomspec；mesh=本模块三角化；ifc=IfcOpenShell 内核"
+ },
+ "node_index": [
+  {
+   "id": "W-A#0",
+   "mark": "W-A",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.64,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-A",
+    "length_mm": 3000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-A#1",
+   "mark": "W-A",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.38,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-A",
+    "length_mm": 3000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-A#2",
+   "mark": "W-A",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.96,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-A",
+    "length_mm": 3000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-B#0",
+   "mark": "W-B",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 1.2,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-B",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-B#1",
+   "mark": "W-B",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.27,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-B",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-B#2",
+   "mark": "W-B",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.48,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-B",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-B#3",
+   "mark": "W-B",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 7.2,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-B",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-C#0",
+   "mark": "W-C",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 1.2,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-C",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-C#1",
+   "mark": "W-C",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.456,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-C",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-C#2",
+   "mark": "W-C",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 2.64,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-C",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-C#3",
+   "mark": "W-C",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.324,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-C",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-C#4",
+   "mark": "W-C",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.684,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-C",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-C#5",
+   "mark": "W-C",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.96,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-C",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-D#0",
+   "mark": "W-D",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.8,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-D",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-D#1",
+   "mark": "W-D",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.18,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-D",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-D#2",
+   "mark": "W-D",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.42,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-D",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-D#3",
+   "mark": "W-D",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 8.0,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-D",
+    "length_mm": 12000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-E#0",
+   "mark": "W-E",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 2.4,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-E",
+    "length_mm": 3000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 0
+   }
+  },
+  {
+   "id": "W-F#0",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.96,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-F#1",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.27,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-F#2",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.48,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-F#3",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 1.76,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-F#4",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.324,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-F#5",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.684,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-F#6",
+   "mark": "W-F",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 1.84,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-F",
+    "length_mm": 9000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 2
+   }
+  },
+  {
+   "id": "W-G#0",
+   "mark": "W-G",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.6,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-G",
+    "length_mm": 9000.0,
+    "thickness_mm": 100.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-G#1",
+   "mark": "W-G",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 0.171,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-G",
+    "length_mm": 9000.0,
+    "thickness_mm": 100.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-G#2",
+   "mark": "W-G",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 2.64,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-G",
+    "length_mm": 9000.0,
+    "thickness_mm": 100.0,
+    "height_mm": 4000.0,
+    "cuts": 1
+   }
+  },
+  {
+   "id": "W-H#0",
+   "mark": "W-H",
+   "kind": "wall",
+   "triangles": 12,
+   "volume_m3": 12.0,
+   "semantic": {
+    "type": "wall",
+    "mark": "W-H",
+    "length_mm": 15000.0,
+    "thickness_mm": 200.0,
+    "height_mm": 4000.0,
+    "cuts": 0
+   }
+  },
+  {
+   "id": "D-101",
+   "mark": "D-101",
+   "kind": "duct",
+   "triangles": 12,
+   "volume_m3": 1.08225,
+   "semantic": {
+    "type": "duct",
+    "mark": "D-101",
+    "system": "SF",
+    "length_mm": 6500.0,
+    "section": {
+     "shape": "rect",
+     "width_mm": 450.0,
+     "height_mm": 370.0
+    },
+    "insulation_mm": 25.0,
+    "requires_human_decision": true
+   }
+  },
+  {
+   "id": "D-102",
+   "mark": "D-102",
+   "kind": "duct",
+   "triangles": 12,
+   "volume_m3": 0.7425,
+   "semantic": {
+    "type": "duct",
+    "mark": "D-102",
+    "system": "EF",
+    "length_mm": 3000.0,
+    "section": {
+     "shape": "rect",
+     "width_mm": 550.0,
+     "height_mm": 450.0
+    },
+    "insulation_mm": 25.0,
+    "requires_human_decision": true
+   }
+  },
+  {
+   "id": "P-201",
+   "mark": "P-201",
+   "kind": "pipe",
+   "triangles": 128,
+   "volume_m3": 0.053707,
+   "semantic": {
+    "type": "pipe",
+    "mark": "P-201",
+    "system": "CHW",
+    "length_mm": 3100.0,
+    "section": {
+     "shape": "circle",
+     "diameter_mm": 149.0,
+     "width_mm": 149.0,
+     "height_mm": 149.0
+    },
+    "insulation_mm": 30.0,
+    "requires_human_decision": true
+   }
+  },
+  {
+   "id": "P-202",
+   "mark": "P-202",
+   "kind": "pipe",
+   "triangles": 128,
+   "volume_m3": 0.028342,
+   "semantic": {
+    "type": "pipe",
+    "mark": "P-202",
+    "system": "SE",
+    "length_mm": 3001.535606985198,
+    "section": {
+     "shape": "circle",
+     "diameter_mm": 110.0,
+     "width_mm": 110.0,
+     "height_mm": 110.0
+    },
+    "insulation_mm": 0.0,
+    "requires_human_decision": true
+   }
+  },
+  {
+   "id": "T-301",
+   "mark": "T-301",
+   "kind": "tray",
+   "triangles": 12,
+   "volume_m3": 0.405,
+   "semantic": {
+    "type": "tray",
+    "mark": "T-301",
+    "system": "EL",
+    "length_mm": 13500.0,
+    "section": {
+     "shape": "rect",
+     "width_mm": 300.0,
+     "height_mm": 100.0
+    },
+    "insulation_mm": 0.0,
+    "requires_human_decision": true
+   }
+  },
+  {
+   "id": "B-401",
+   "mark": "B-401",
+   "kind": "beam",
+   "triangles": 12,
+   "volume_m3": 1.35,
+   "semantic": {
+    "type": "beam",
+    "mark": "B-401",
+    "system": "STR",
+    "length_mm": 9000.0,
+    "section": {
+     "shape": "rect",
+     "width_mm": 300.0,
+     "height_mm": 500.0
+    },
+    "insulation_mm": 0.0,
+    "requires_human_decision": true
+   }
+  },
+  {
+   "id": "R-HALL",
+   "mark": "R-HALL",
+   "kind": "room",
+   "triangles": 12,
+   "volume_m3": 108.0,
+   "semantic": {
+    "type": "room",
+    "name": "R-HALL",
+    "bounded_by": [
+     "W-A",
+     "W-G",
+     "W-E",
+     "W-F"
+    ],
+    "footprint_area_mm2": 27000000.0
+   }
+  },
+  {
+   "id": "R-MACHINE",
+   "mark": "R-MACHINE",
+   "kind": "room",
+   "triangles": 12,
+   "volume_m3": 432.0,
+   "semantic": {
+    "type": "room",
+    "name": "R-MACHINE",
+    "bounded_by": [
+     "W-G",
+     "W-B",
+     "W-C",
+     "W-D"
+    ],
+    "footprint_area_mm2": 108000000.0
+   }
+  },
+  {
+   "id": "S-1F",
+   "mark": "S-1F",
+   "kind": "slab",
+   "triangles": 12,
+   "volume_m3": 20.25,
+   "semantic": {
+    "type": "slab",
+    "mark": "S-1F",
+    "thickness_mm": 150.0
+   }
+  },
+  {
+   "id": "D-01",
+   "mark": "D-01",
+   "kind": "door",
+   "triangles": 12,
+   "volume_m3": 0.42,
+   "semantic": {
+    "type": "door",
+    "mark": "D-01",
+    "host_wall": "W-A",
+    "distFromStart_mm": 800.0,
+    "sill_mm": 0.0,
+    "width_mm": 1000.0,
+    "height_mm": 2100.0,
+    "family": "M1021"
+   }
+  },
+  {
+   "id": "N-01",
+   "mark": "N-01",
+   "kind": "window",
+   "triangles": 12,
+   "volume_m3": 0.45,
+   "semantic": {
+    "type": "window",
+    "mark": "N-01",
+    "host_wall": "W-B",
+    "distFromStart_mm": 1500.0,
+    "sill_mm": 900.0,
+    "width_mm": 1500.0,
+    "height_mm": 1500.0,
+    "family": "C1515"
+   }
+  },
+  {
+   "id": "D-03",
+   "mark": "D-03",
+   "kind": "door",
+   "triangles": 12,
+   "volume_m3": 0.504,
+   "semantic": {
+    "type": "door",
+    "mark": "D-03",
+    "host_wall": "W-C",
+    "distFromStart_mm": 1500.0,
+    "sill_mm": 0.0,
+    "width_mm": 1200.0,
+    "height_mm": 2100.0,
+    "family": "M1221"
+   }
+  },
+  {
+   "id": "N-03",
+   "mark": "N-03",
+   "kind": "window",
+   "triangles": 12,
+   "volume_m3": 0.432,
+   "semantic": {
+    "type": "window",
+    "mark": "N-03",
+    "host_wall": "W-C",
+    "distFromStart_mm": 6000.0,
+    "sill_mm": 900.0,
+    "width_mm": 1800.0,
+    "height_mm": 1200.0,
+    "family": "C1812"
+   }
+  },
+  {
+   "id": "N-02",
+   "mark": "N-02",
+   "kind": "window",
+   "triangles": 12,
+   "volume_m3": 0.2,
+   "semantic": {
+    "type": "window",
+    "mark": "N-02",
+    "host_wall": "W-D",
+    "distFromStart_mm": 1000.0,
+    "sill_mm": 900.0,
+    "width_mm": 1000.0,
+    "height_mm": 1000.0,
+    "family": "C1010"
+   }
+  },
+  {
+   "id": "N-04",
+   "mark": "N-04",
+   "kind": "window",
+   "triangles": 12,
+   "volume_m3": 0.45,
+   "semantic": {
+    "type": "window",
+    "mark": "N-04",
+    "host_wall": "W-F",
+    "distFromStart_mm": 1200.0,
+    "sill_mm": 900.0,
+    "width_mm": 1500.0,
+    "height_mm": 1500.0,
+    "family": "C1515"
+   }
+  },
+  {
+   "id": "N-05",
+   "mark": "N-05",
+   "kind": "window",
+   "triangles": 12,
+   "volume_m3": 0.432,
+   "semantic": {
+    "type": "window",
+    "mark": "N-05",
+    "host_wall": "W-F",
+    "distFromStart_mm": 4900.0,
+    "sill_mm": 900.0,
+    "width_mm": 1800.0,
+    "height_mm": 1200.0,
+    "family": "C1812"
+   }
+  },
+  {
+   "id": "D-02",
+   "mark": "D-02",
+   "kind": "door",
+   "triangles": 12,
+   "volume_m3": 0.189,
+   "semantic": {
+    "type": "door",
+    "mark": "D-02",
+    "host_wall": "W-G",
+    "distFromStart_mm": 1500.0,
+    "sill_mm": 0.0,
+    "width_mm": 900.0,
+    "height_mm": 2100.0,
+    "family": "M0921"
+   }
+  }
+ ]
+}

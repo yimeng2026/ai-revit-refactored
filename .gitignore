@@ -28,3 +28,12 @@ bench_result.json
 probe_result.json
 verify_revit_*.json
 /tmp/
+
+# 3D 产物：scene/glb/manifest 入库当证据，其余随时可复跑
+*.obj
+*.mtl
+*.stl
+*.ply
+*.gltf
+!examples/*.obj
+!examples/*.mtl

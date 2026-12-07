@@ -24,6 +24,7 @@ except ModuleNotFoundError:  # mcp 1.x
 
 from .revit_api import RevitApiClient
 from .tools.dsl_tools import register_dsl_tools
+from .tools.mesh_tools import register_mesh_tools
 from .tools.query_tools import register_query_tools
 from .tools.write_tools import register_write_tools
 
@@ -78,6 +79,7 @@ def create_server() -> FastMCP:
     register_query_tools(mcp, get_client)
     register_write_tools(mcp, get_client)
     register_dsl_tools(mcp)
+    register_mesh_tools(mcp)
     return mcp
 
 

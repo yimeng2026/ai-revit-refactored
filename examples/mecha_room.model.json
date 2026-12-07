@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "source": "examples/mecha_room.dsl",
+ "source": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.dsl",
  "model": {
   "meta": {
    "name": "机电机房-示例",

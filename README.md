@@ -25,7 +25,8 @@ tools/probes/         §4 受限 DSL 沙盒的对抗探针（真实执行，不�
 tools/bench/          §4 DSL 生成基准台架（可插拔 backend，默认离线确定性）
 contracts/            plan_hash 跨语言黄金向量 + 生成器
 docs/                 UNIT-CONTRACT / PLAN-HASH-CONTRACT / PHASE-2-IFC / VERIFY-KIT / REVIEW-NOTES
-examples/             mecha_room.dsl 与它的 model/ifc/shapes/clash 产物
+examples/             mecha_room.dsl 与它的 model/ifc/shapes/clash/3d 产物
+web/                  零依赖 WebGL 查看器（点选构件回看语义与 Revit 计划）
 tests/unit/           Python（unittest）+ C#（xunit）两侧测试
 ```
 
@@ -37,6 +38,7 @@ python3 tools/mock_bridge/selftest.py               # 契约验收（不需要 R
 python3 src/IFCPipeline/run_stage2.py               # DSL -> IFC -> shapes -> clash 全链
 python3 tools/probes/sandbox_probes.py              # 沙盒对抗探针
 python3 tools/bench/bench.py                        # DSL 生成基准（rules 后端）
+python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/glTF/GLB + 3D 查看页
 ```
 
 阶段一试运行：`pwsh -File tools/verify_revit/Verify-RevitBridge.ps1`（真机），
