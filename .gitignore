@@ -1,0 +1,11 @@
+bin/
+obj/
+*.pyc
+__pycache__/
+*.dll
+*.pdb
+.env
+token.txt
+TaskHistory.db
+shapes.pkl
+*.ifc

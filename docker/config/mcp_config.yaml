@@ -1,0 +1,10 @@
+server:
+  name: "AI Revit MCP Server"
+
+revit:
+  host: "${REVIT_HOST}"
+  http_port: 9876
+  token: "${REVIT_TOKEN}"
+
+logging:
+  level: "${LOG_LEVEL}"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>AI Revit Bridge</Name>
+    <Assembly>AiRevitAddin.dll</Assembly>
+    <AddInId>9A7C2D14-3B8E-4A91-9C2F-1E8B7A6D5C40</AddInId>
+    <FullClassName>AiRevitAddin.App</FullClassName>
+    <VendorId>AIRE</VendorId>
+    <VendorDescription>AI Revit MCP Bridge Addin</VendorDescription>
+  </AddIn>
+</RevitAddIns>
