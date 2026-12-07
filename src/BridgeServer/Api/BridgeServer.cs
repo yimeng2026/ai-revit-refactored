@@ -7,10 +7,10 @@ using Autodesk.Revit.UI;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -113,6 +113,27 @@ namespace AiRevitAddin.Api
         {
             string method = ctx.Request.HttpMethod;
 
+            if (method == "GET" && (path == "/meta" || path == "/capabilities"))
+            {
+                var meta = await _scheduler.RunAsync<object>(uiApp =>
+                {
+                    var doc = uiApp.ActiveUIDocument.Document;
+                    string error;
+                    var caps = Units.BuildCapabilities(uiApp.Application, doc, out error);
+                    if (caps == null)
+                        return new
+                        {
+                            error = error,
+                            unit_contract = Units.UnitContract,
+                            endpoints = Units.Endpoints,
+                            plan_hash = Units.PlanHashContract
+                        };
+                    return caps;
+                }, TaskPriority.High, 30000, ct).ConfigureAwait(false);
+                await WriteJsonAsync(ctx.Response, 200, meta).ConfigureAwait(false);
+                return;
+            }
+
             if (method == "GET" && path == "/list_levels")
             {
                 var data = await _scheduler.RunAsync(uiApp =>
@@ -126,7 +147,11 @@ namespace AiRevitAddin.Api
                             name = l.Name,
                             elevation_m = UnitUtils.ConvertFromInternalUnits(l.Elevation, UnitTypeId.Meters)
                         }).ToList();
-                    return new { levels };
+                    return new
+                    {
+                        levels,
+                        units = Units.ReadUnits("m", Units.FieldUnits)
+                    };
                 }, TaskPriority.High, 30000, ct).ConfigureAwait(false);
                 await WriteJsonAsync(ctx.Response, 200, data).ConfigureAwait(false);
                 return;
@@ -136,6 +161,10 @@ namespace AiRevitAddin.Api
             {
                 int offset = int.TryParse(ctx.Request.QueryString["offset"], out var o) && o >= 0 ? o : 0;
                 int limit = int.TryParse(ctx.Request.QueryString["limit"], out var l) && l > 0 ? Math.Min(l, 200) : 50;
+                // 单位请求：默认（或 m/metric）只出公制契约字段；foot/imperial 时**追加** *_ft 字段，
+                // 已有 length_m 等键名与语义绝不改动 —— 追加是二进制兼容的唯一方向。
+                string requestedUnit = (ctx.Request.QueryString["units"] ?? "m").Trim().ToLowerInvariant();
+                bool wantFeet = requestedUnit == "foot" || requestedUnit == "feet" || requestedUnit == "imperial";
 
                 var data = await _scheduler.RunAsync(uiApp =>
                 {
@@ -144,23 +173,47 @@ namespace AiRevitAddin.Api
                     var page = allWalls.Skip(offset).Take(limit).Select(w =>
                     {
                         var c = (w.Location as LocationCurve)?.Curve;
-                        var p0 = c?.GetEndPoint(0);
-                        var p1 = c?.GetEndPoint(1);
-                        return new
+                        var p0 = c != null ? c.GetEndPoint(0) : null;
+                        var p1 = c != null ? c.GetEndPoint(1) : null;
+                        double lenFt = c != null ? c.Length : 0.0;
+                        var metric = new Dictionary<string, object>
                         {
-                            id = w.Id.IntegerValue,
-                            type = w.WallType?.Name ?? "",
-                            curve_type = c is Arc ? "arc" : "line",
-                            radius_m = c is Arc arc ? UnitUtils.ConvertFromInternalUnits(arc.Radius, UnitTypeId.Meters) : (double?)null,
-                            length_m = c != null ? UnitUtils.ConvertFromInternalUnits(c.Length, UnitTypeId.Meters) : 0.0,
-                            level = (doc.GetElement(w.LevelId) as Level)?.Name ?? "",
-                            start_x_m = p0 != null ? UnitUtils.ConvertFromInternalUnits(p0.X, UnitTypeId.Meters) : 0.0,
-                            start_y_m = p0 != null ? UnitUtils.ConvertFromInternalUnits(p0.Y, UnitTypeId.Meters) : 0.0,
-                            end_x_m = p1 != null ? UnitUtils.ConvertFromInternalUnits(p1.X, UnitTypeId.Meters) : 0.0,
-                            end_y_m = p1 != null ? UnitUtils.ConvertFromInternalUnits(p1.Y, UnitTypeId.Meters) : 0.0
+                            { "id", w.Id.IntegerValue },
+                            { "type", w.WallType != null ? w.WallType.Name : "" },
+                            { "curve_type", c is Arc ? "arc" : "line" },
+                            { "length_m", UnitUtils.ConvertFromInternalUnits(lenFt, UnitTypeId.Meters) },
+                            { "level", (doc.GetElement(w.LevelId) as Level) != null ? (doc.GetElement(w.LevelId) as Level).Name : "" },
+                            { "start_x_m", p0 != null ? UnitUtils.ConvertFromInternalUnits(p0.X, UnitTypeId.Meters) : 0.0 },
+                            { "start_y_m", p0 != null ? UnitUtils.ConvertFromInternalUnits(p0.Y, UnitTypeId.Meters) : 0.0 },
+                            { "end_x_m", p1 != null ? UnitUtils.ConvertFromInternalUnits(p1.X, UnitTypeId.Meters) : 0.0 },
+                            { "end_y_m", p1 != null ? UnitUtils.ConvertFromInternalUnits(p1.Y, UnitTypeId.Meters) : 0.0 }
                         };
+                        var arc = c as Arc;
+                        if (arc != null)
+                            metric["radius_m"] = UnitUtils.ConvertFromInternalUnits(arc.Radius, UnitTypeId.Meters);
+                        if (wantFeet)
+                        {
+                            metric["length_ft"] = lenFt;
+                            if (arc != null) metric["radius_ft"] = arc.Radius;
+                            if (p0 != null) { metric["start_x_ft"] = p0.X; metric["start_y_ft"] = p0.Y; }
+                            if (p1 != null) { metric["end_x_ft"] = p1.X; metric["end_y_ft"] = p1.Y; }
+                            metric["revit_internal_note"] = "Revit 内部即以英尺存储";
+                        }
+                        return metric;
                     }).ToList();
-                    return new { total = allWalls.Count, offset, limit, walls = page };
+                    string normUnit = wantFeet ? "foot" : "m";
+                    var fields = wantFeet
+                        ? new Dictionary<string, string>(Units.FieldUnits.Concat(Units.FootFieldUnits)
+                            .ToDictionary(kvp => kvp.Key, kvp => kvp.Value))
+                        : new Dictionary<string, string>(Units.FieldUnits);
+                    return new
+                    {
+                        total = allWalls.Count,
+                        offset,
+                        limit,
+                        walls = page,
+                        units = Units.ReadUnits(normUnit, fields)
+                    };
                 }, TaskPriority.High, 30000, ct).ConfigureAwait(false);
                 await WriteJsonAsync(ctx.Response, 200, data).ConfigureAwait(false);
                 return;
@@ -169,13 +222,19 @@ namespace AiRevitAddin.Api
             if (method == "POST" && path == "/place_openings/plan")
             {
                 var req = await ReadJsonAsync<PlacementRequest>(ctx.Request).ConfigureAwait(false);
-                string hash = ComputePlanHash(req.Items);
+                if (req == null || req.Items == null)
+                {
+                    await WriteJsonAsync(ctx.Response, 400, new { error = "请求体缺少 items 数组" }).ConfigureAwait(false);
+                    return;
+                }
+                string hash = PlanHash.Compute(req.Items);
                 var resp = new PlanResponse
                 {
                     PlanHash = hash,
                     ItemCount = req.Items.Count,
                     WallIds = req.Items.Select(i => i.WallId).Distinct().ToList(),
-                    Message = "请核对影响墙体并回传 planHash 执行"
+                    InputUnit = "millimeter",
+                    Message = "只读预览，未修改模型；请核对影响墙体并回传同一 planHash 执行"
                 };
                 await WriteJsonAsync(ctx.Response, 200, resp).ConfigureAwait(false);
                 return;
@@ -184,10 +243,22 @@ namespace AiRevitAddin.Api
             if (method == "POST" && path == "/place_openings/execute")
             {
                 var req = await ReadJsonAsync<PlacementRequest>(ctx.Request).ConfigureAwait(false);
-                string expected = ComputePlanHash(req.Items);
-                if (string.IsNullOrEmpty(req.PlanHash) || !ConstantTimeEquals(req.PlanHash, expected))
+                if (req == null || req.Items == null)
                 {
-                    await WriteJsonAsync(ctx.Response, 400, new { error = "planHash 缺失或不匹配，拒绝执行写操作" }).ConfigureAwait(false);
+                    await WriteJsonAsync(ctx.Response, 400, new { error = "请求体缺少 items 数组" }).ConfigureAwait(false);
+                    return;
+                }
+                string expected = PlanHash.Compute(req.Items);
+                string provided = string.IsNullOrEmpty(req.PlanHash)
+                    ? null
+                    : req.PlanHash.Trim().ToLowerInvariant();
+                if (string.IsNullOrEmpty(provided) || !ConstantTimeEquals(provided, expected))
+                {
+                    await WriteJsonAsync(ctx.Response, 400, new
+                    {
+                        error = "planHash 缺失或不匹配，拒绝执行写操作",
+                        hint = "先调 /place_openings/plan 取 planHash；execute 的 items 必须与 plan 阶段完全一致（含顺序与 mm 数值）"
+                    }).ConfigureAwait(false);
                     return;
                 }
 
@@ -314,15 +385,6 @@ namespace AiRevitAddin.Api
             return diff == 0;
         }
 
-        private static string ComputePlanHash(List<OpeningItem> items)
-        {
-            var json = JsonSerializer.Serialize(items ?? new List<OpeningItem>());
-            using (var sha = SHA256.Create())
-            {
-                var hash = sha.ComputeHash(Encoding.UTF8.GetBytes(json));
-                return BitConverter.ToString(hash).Replace("-", "").Substring(0, 16).ToLowerInvariant();
-            }
-        }
 
         private static async Task<T> ReadJsonAsync<T>(HttpListenerRequest req)
         {

@@ -16,4 +16,29 @@
     <ProjectReference Include="..\src\BridgeServer\AiRevitAddin.csproj" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- net48 没有内置 System.Text.Json；net8.0-windows 已在框架内，不能重复引用 -->
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PBH2 黄金向量：与 Python 侧 tests/unit/test_plan_hash_contract.py 用同一份文件。
+         复制到输出目录，TestPlanHash.cs 从 AppContext.BaseDirectory 读取。 -->
+    <Content Include="..\contracts\plan_hash_golden.json" Link="plan_hash_golden.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- TaskRecord/Golden json 解析用；net8 已在框架内 -->
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PBH2 黄金向量：与 Python 侧 tests/unit/test_plan_hash_contract.py 同一文件 -->
+    <Content Include="..\contracts\plan_hash_golden.json" Link="plan_hash_golden.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

@@ -1,0 +1,415 @@
+{
+ "spec_version": 2,
+ "canonicalization": "PBH2",
+ "algorithm": "sha256(first 16 hex chars, lowercase) of utf8(canonical)",
+ "spec": "docs/PLAN-HASH-CONTRACT.md",
+ "notes": [
+  "items order is significant (execution order); no sorting is applied",
+  "keys are matched case-insensitively; absent or null keys take the documented default",
+  "'defaults_applied_partial' must hash identically to its fully expanded twin"
+ ],
+ "cases": [
+  {
+   "name": "empty_plan",
+   "items": [],
+   "plan_hash": "69f15bfdf75a9945",
+   "canonical_preview": "PBH2||"
+  },
+  {
+   "name": "single_door",
+   "items": [
+    {
+     "WallId": 101,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-01",
+     "FlipFacing": false,
+     "FlipHand": false
+    }
+   ],
+   "plan_hash": "a212403242c3e1ea",
+   "canonical_preview": "PBH2|w101;l0;d1000;s900;c5:Doors;t5:M0921;m4:D-01;ff0;fh0|"
+  },
+  {
+   "name": "two_items_order_matters",
+   "items": [
+    {
+     "WallId": 101,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-01",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 205,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1500.5,
+     "SillHeight": 0.0,
+     "Category": "Windows",
+     "TypeName": "C1518",
+     "Mark": "W-07",
+     "FlipFacing": true,
+     "FlipHand": false
+    }
+   ],
+   "plan_hash": "cfc9ff46959aea7d",
+   "canonical_preview": "PBH2|w101;l0;d1000;s900;c5:Doors;t5:M0921;m4:D-01;ff0;fh0;w205;l0;d1500.5;s0;c7:Windows;t5:C1518;m4:W-07;ff1;fh0|"
+  },
+  {
+   "name": "same_items_reversed_order",
+   "items": [
+    {
+     "WallId": 205,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1500.5,
+     "SillHeight": 0.0,
+     "Category": "Windows",
+     "TypeName": "C1518",
+     "Mark": "W-07",
+     "FlipFacing": true,
+     "FlipHand": false
+    },
+    {
+     "WallId": 101,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-01",
+     "FlipFacing": false,
+     "FlipHand": false
+    }
+   ],
+   "plan_hash": "48fc6e5637031d18",
+   "canonical_preview": "PBH2|w205;l0;d1500.5;s0;c7:Windows;t5:C1518;m4:W-07;ff1;fh0;w101;l0;d1000;s900;c5:Doors;t5:M0921;m4:D-01;ff0;fh0|"
+  },
+  {
+   "name": "non_integral_numbers",
+   "items": [
+    {
+     "WallId": 3,
+     "DistFromStart": 0.1,
+     "SillHeight": 1200.75,
+     "Category": "Windows",
+     "TypeName": "",
+     "Mark": "W-"
+    }
+   ],
+   "plan_hash": "9d445e140c30276d",
+   "canonical_preview": "PBH2|w3;l0;d0.1;s1200.75;c7:Windows;t0:;m2:W-;ff0;fh0|"
+  },
+  {
+   "name": "negative_offsets",
+   "items": [
+    {
+     "WallId": 9,
+     "DistFromStart": -250.0,
+     "SillHeight": 0.0,
+     "Category": "Doors",
+     "TypeName": "D",
+     "Mark": "NEG"
+    }
+   ],
+   "plan_hash": "74cc02af34ca3d58",
+   "canonical_preview": "PBH2|w9;l0;d-250;s0;c5:Doors;t1:D;m3:NEG;ff0;fh0|"
+  },
+  {
+   "name": "unicode_mark",
+   "items": [
+    {
+     "WallId": 12,
+     "DistFromStart": 3000,
+     "SillHeight": 1000,
+     "Category": "Windows",
+     "TypeName": "窗-推拉",
+     "Mark": "洞口-甲"
+    }
+   ],
+   "plan_hash": "82d3bf215027b9e0",
+   "canonical_preview": "PBH2|w12;l0;d3000;s1000;c7:Windows;t10:窗-推拉;m10:洞口-甲;ff0;fh0|"
+  },
+  {
+   "name": "separator_injection",
+   "items": [
+    {
+     "WallId": 1,
+     "DistFromStart": 0,
+     "SillHeight": 0,
+     "Category": "Doors",
+     "TypeName": "x;y",
+     "Mark": "a;b|c;d"
+    }
+   ],
+   "plan_hash": "53b6a7e1c6931c59",
+   "canonical_preview": "PBH2|w1;l0;d0;s0;c5:Doors;t3:x;y;m7:a;b|c;d;ff0;fh0|"
+  },
+  {
+   "name": "defaults_applied_partial",
+   "items": [
+    {
+     "WallId": 101,
+     "DistFromStart": 1000,
+     "SillHeight": 900,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-01"
+    }
+   ],
+   "plan_hash": "a212403242c3e1ea",
+   "canonical_preview": "PBH2|w101;l0;d1000;s900;c5:Doors;t5:M0921;m4:D-01;ff0;fh0|"
+  },
+  {
+   "name": "flipped_hand_and_facing",
+   "items": [
+    {
+     "WallId": 101,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-01",
+     "FlipFacing": true,
+     "FlipHand": true
+    }
+   ],
+   "plan_hash": "86eb5abd2e362db4",
+   "canonical_preview": "PBH2|w101;l0;d1000;s900;c5:Doors;t5:M0921;m4:D-01;ff1;fh1|"
+  },
+  {
+   "name": "batch_of_20",
+   "items": [
+    {
+     "WallId": 100,
+     "LinkInstanceId": 0,
+     "DistFromStart": 0.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-00",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 101,
+     "LinkInstanceId": 0,
+     "DistFromStart": 1000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-01",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 102,
+     "LinkInstanceId": 0,
+     "DistFromStart": 2000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-02",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 103,
+     "LinkInstanceId": 0,
+     "DistFromStart": 3000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-03",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 104,
+     "LinkInstanceId": 0,
+     "DistFromStart": 4000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-04",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 105,
+     "LinkInstanceId": 0,
+     "DistFromStart": 5000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-05",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 106,
+     "LinkInstanceId": 0,
+     "DistFromStart": 6000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-06",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 107,
+     "LinkInstanceId": 0,
+     "DistFromStart": 7000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-07",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 108,
+     "LinkInstanceId": 0,
+     "DistFromStart": 8000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-08",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 109,
+     "LinkInstanceId": 0,
+     "DistFromStart": 9000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-09",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 110,
+     "LinkInstanceId": 0,
+     "DistFromStart": 10000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-10",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 111,
+     "LinkInstanceId": 0,
+     "DistFromStart": 11000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-11",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 112,
+     "LinkInstanceId": 0,
+     "DistFromStart": 12000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-12",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 113,
+     "LinkInstanceId": 0,
+     "DistFromStart": 13000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-13",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 114,
+     "LinkInstanceId": 0,
+     "DistFromStart": 14000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-14",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 115,
+     "LinkInstanceId": 0,
+     "DistFromStart": 15000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-15",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 116,
+     "LinkInstanceId": 0,
+     "DistFromStart": 16000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-16",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 117,
+     "LinkInstanceId": 0,
+     "DistFromStart": 17000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-17",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 118,
+     "LinkInstanceId": 0,
+     "DistFromStart": 18000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-18",
+     "FlipFacing": false,
+     "FlipHand": false
+    },
+    {
+     "WallId": 119,
+     "LinkInstanceId": 0,
+     "DistFromStart": 19000.0,
+     "SillHeight": 900.0,
+     "Category": "Doors",
+     "TypeName": "M0921",
+     "Mark": "D-19",
+     "FlipFacing": false,
+     "FlipHand": false
+    }
+   ],
+   "plan_hash": "803d847e3a4d2f88",
+   "canonical_preview": "PBH2|w100;l0;d0;s900;c5:Doors;t5:M0921;m4:D-00;ff0;fh0;w101;l0;d1000;s900;c5:Doors;t5:M0921;m4:D-01;ff0;fh0;w102;l0;d200"
+  }
+ ]
+}

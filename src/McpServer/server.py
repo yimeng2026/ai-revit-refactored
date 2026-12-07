@@ -10,7 +10,17 @@ from typing import AsyncIterator
 
 import yaml
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+
+# mcp 2.x 把 FastMCP 改名成 MCPServer（requirements 里是 mcp>=1.0.0，两条都得能跑）。
+try:  # mcp >= 2
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ModuleNotFoundError:  # mcp 1.x
+    try:
+        from mcp.server.fastmcp import FastMCP
+    except ModuleNotFoundError as exc:  # pragma: no cover
+        raise ModuleNotFoundError(
+            f"{exc}\n本仓库需要 mcp 1.x（mcp.server.fastmcp）或 mcp 2.x（mcp.server.mcpserver）。"
+            " 试 python -m pip install 'mcp>=1.0'。") from None
 
 from .revit_api import RevitApiClient
 from .tools.dsl_tools import register_dsl_tools
