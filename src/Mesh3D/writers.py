@@ -21,6 +21,14 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
+def _out(path):
+    """写出前建父目录（CLI 指到不存在的 outdir 时不该抛 FileNotFoundError）。"""
+    p = Path(path)
+    if p.parent and not p.parent.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 # ------------------------------------------------------------------ 合并
 def merge(scene: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """把 per-node 网格焊接成单一 (vertices, indices, triangles 分组偏移)。"""
@@ -65,7 +73,7 @@ def write_obj(scene: Dict[str, Any], path: str | Path, with_mtl: bool = True) ->
         for f in faces:
             lines.append("f %d %d %d" % f)
         lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
+    _out(path).write_text("\n".join(lines), encoding="utf-8")
     written = [str(path)]
     if with_mtl:
         mtl = ["# materials by semantic kind"]
@@ -78,7 +86,7 @@ def write_obj(scene: Dict[str, Any], path: str | Path, with_mtl: bool = True) ->
             c = n.get("color", [0.7, 0.7, 0.7])
             mtl.append(f"newmtl {name}\nKd {c[0]:.3f} {c[1]:.3f} {c[2]:.3f}\n"
                        f"d {(n.get('alpha', 1.0) if n.get('alpha') is not None else 1.0):.2f}\n")
-        path.with_name(mtl_name).write_text("\n".join(mtl), encoding="utf-8")
+        _out(path.with_name(mtl_name)).write_text("\n".join(mtl), encoding="utf-8")
         written.append(str(path.with_name(mtl_name)))
     return {"format": "obj", "files": written, "triangles": len(scene["nodes"] and
             [1 for n in scene["nodes"] for _ in range(len(n["indices"]) // 3)]),
@@ -107,20 +115,33 @@ def write_ply(scene: Dict[str, Any], path: str | Path) -> Dict[str, Any]:
         lines.append("%.6f %.6f %.6f %d %d %d" % (v[0], v[1], v[2], c[0], c[1], c[2]))
     for k in range(0, len(idx), 3):
         lines.append("3 %d %d %d" % (idx[k], idx[k + 1], idx[k + 2]))
-    Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    _out(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
     return {"format": "ply", "files": [str(path)], "vertices": len(verts),
             "triangles": len(idx) // 3}
 
 
 # ------------------------------------------------------------------ STL
-def write_stl(scene: Dict[str, Any], path: str | Path) -> Dict[str, Any]:
-    """binary STL（无顶点索引，法向 + 三顶点）。三角形数 = 80 + 50*N 字节。"""
+def _unit_scale(scene: Dict[str, Any], target: str) -> float:
+    """scene.units -> 目标单位的系数。先归一到米再换算，避免连乘两次 1000。"""
+    su = scene.get("units", "m")
+    if su not in ("m", "mm") or target not in ("m", "mm"):
+        raise ValueError(f"单位只支持 m/mm（scene={su!r}, target={target!r}）")
+    to_m = 1.0 if su == "m" else 0.001
+    return to_m / (1.0 if target == "m" else 0.001)
+
+
+def write_stl(scene: Dict[str, Any], path: str | Path, unit: str = "mm") -> Dict[str, Any]:
+    """binary STL。**STL 文件不存单位，切片软件一律按毫米解释** ——
+    所以默认把 scene（米）×1000 写成毫米；传 unit="m" 才保留原值（仅供对账/回归）。
+    忘了这一步的后果是模型小 1000 倍：15 m 的楼变成 15 mm，切片直接失败。
+    """
+    scale = _unit_scale(scene, unit)
     tris: List[Tuple[Tuple[float, float, float], Tuple[float, float, float],
                      Tuple[float, float, float], Tuple[float, float, float]]] = []
     for n in scene["nodes"]:
         v, ii = n["vertices"], n["indices"]
         for k in range(0, len(ii), 3):
-            a, b, c = (tuple(v[ii[k + j]]) for j in range(3))
+            a, b, c = (tuple(x * scale for x in v[ii[k + j]]) for j in range(3))
             e1 = [b[i] - a[i] for i in range(3)]
             e2 = [c[i] - a[i] for i in range(3)]
             nrm = (e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2],
@@ -133,8 +154,9 @@ def write_stl(scene: Dict[str, Any], path: str | Path) -> Dict[str, Any]:
     for nrm, a, b, c in tris:
         buf += struct.pack("<3f", *nrm) + struct.pack("<3f", *a) + struct.pack("<3f", *b) \
             + struct.pack("<3f", *c) + struct.pack("<H", 0)
-    Path(path).write_bytes(bytes(buf))
-    return {"format": "stl", "files": [str(path)], "triangles": len(tris)}
+    _out(path).write_bytes(bytes(buf))
+    return {"format": "stl", "files": [str(path)], "triangles": len(tris),
+            "unit": unit, "note": "STL 无单位字段；此处写入值的单位是 " + unit}
 
 
 # ------------------------------------------------------------------ glTF / GLB
@@ -212,13 +234,13 @@ def write_gltf(scene: Dict[str, Any], path: str | Path) -> Dict[str, Any]:
     blob = pbytes + b"\0" * pad + ibytes + b"\0" * ((4 - (len(ibytes) % 4)) % 4)
     uri = "data:application/octet-stream;base64," + base64.b64encode(blob).decode("ascii")
     doc = _gltf_json(scene, len(blob), vcount, icount, comp, mn, mx, uri=uri)
-    Path(path).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    _out(path).write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     return {"format": "gltf", "files": [str(path)], "vertices": vcount,
             "triangles": icount // 3, "coord_system": "glTF Y-up (converted from Z-up), metre"}
 
 
 def write_scene_json(scene: Dict[str, Any], path: str | Path) -> Dict[str, Any]:
-    Path(path).write_text(json.dumps(scene, ensure_ascii=False), encoding="utf-8")
+    _out(path).write_text(json.dumps(scene, ensure_ascii=False), encoding="utf-8")
     return {"format": "scene.json", "files": [str(path)], "nodes": len(scene["nodes"])}
 
 

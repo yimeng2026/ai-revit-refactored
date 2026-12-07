@@ -37,3 +37,6 @@ verify_revit_*.json
 *.gltf
 !examples/*.obj
 !examples/*.mtl
+
+# 打印包：方案/图纸/3MF 入库当交付样例，逐件 STL 体积大且随时可复跑
+examples/print/stl/

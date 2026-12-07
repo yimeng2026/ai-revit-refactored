@@ -18,12 +18,26 @@ python src/Mesh3D/run_mesh3d.py my.dsl --outdir out --with-viewer
 | `mecha_room.obj` + `.mtl` | Blender、Revit Direct Design、CAD 工具 | 按语义分组成 `o <mark>` + 材质分组 |
 | （同一份 `.glb` 也能被 `web/viewer.html` 旁路加载） | | 46 节点 / 784 三角面 / 水密 |
 | `mecha_room.ply` | MeshLab / CloudCompare | 顶点色 = 语义类别色 |
-| `mecha_room.stl` | 切片/3D 打印/算量复核 | binary，50 字节/三角形 |
+| `mecha_room.stl` | 切片/算量复核 | binary，50 字节/三角形，**默认写毫米**（STL 无单位字段） |
 | `mecha_room.glb` / `.gltf` | 浏览器、Cesium、游戏引擎 | 自包含，glTF 2.0 |
 | `mecha_room.manifest.json` | 单位、包围盒、体积对账、node 索引 | `volume_reconciliation.mismatch = []` |
 | `index.html`（`--with-viewer`） | 零依赖 WebGL 查看器（可点选构件看语义） | 见文末 |
 
 退出码：0 成功；2 语义模型有 blocker（不出几何）；3 与 IFC 内核几何对不上。
+
+## 本次为打印做的打磨（都在 tests/unit/test_mesh3d.py 里）
+
+* `build_scene(..., unit="m"|"mm")`：**只有一套顶点生成逻辑**，切到 mm 是整体换算 + 标注单位，
+  不分叉出第二份"打印专用网格代码"（那种代码迟早和渲染版算出不同的数）。
+* 每个 node 现在带 `normals / bbox / surface_units2 / volume_unit / manifold / outward /
+  degenerate_triangles`，打印校核不需要再算一遍。
+  - `outward` 用**带符号体积**判定；`degenerate_triangles` 数零面积三角形（之前没有这个检查）。
+* 新增 `src/Mesh3D/printing.py`：3MF 写出与读回（`unit="millimeter"`、object/build item/基色材料），
+  分件 STL 写出与读回。STL 的单位换算走统一入口 `unit_scale(scene_unit, target)`，
+  避免"scene 已是 mm，又乘一次 1000"的双乘错误 —— 这个错我自己犯过，读回测试第一件事就是抓它。
+* 新增 `tessellate.clip_polygon()`（Sutherland-Hodgman），供 Print3D 沿切割面**精确**再分棱柱。
+* 图元参数（`node["prim"]`）随节点一起导出：打印端按 box/swept 的参数复算子件，
+  而不是在三角网上动刀。
 
 ## 单位与坐标系
 
@@ -59,6 +73,12 @@ python src/Mesh3D/run_mesh3d.py my.dsl --outdir out --with-viewer
 * **IFC** 由 `src/IFCPipeline/to_ifc.py` 写，网格由本目录写；两条路径同源于 geomspec，
   所以差异会立刻在 `scene_from_ifc.compare()` 的对账里暴露。
 * `run_mesh3d.py` 默认顺带做这次对账。
+
+## 与 3D 打印的接缝
+
+`src/Print3D` 直接吃本模块的图元参数（`node["prim"]`），
+所以分件切割是对 **box / swept / prism** 做精确再参数化，而不是往三角网上插刀
+—— 这一点决定了切出来的每件仍然水密、可切片。详见 `docs/3D-PRINT.md`。
 
 ## 查看
 

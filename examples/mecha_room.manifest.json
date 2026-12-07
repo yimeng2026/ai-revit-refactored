@@ -31,61 +31,50 @@
   "nodes": 46,
   "vertices": 484,
   "triangles": 784,
-  "volume_m3_total": 77.911798,
-  "watertight_all": true
+  "volume_unit_total": 77.911799,
+  "volume_m3_total": 77.911799,
+  "surface_units2_total": 968.925897,
+  "watertight_all": true,
+  "outward_all": true,
+  "degenerate_triangles": 0,
+  "unit": "m"
  },
  "files": {
   "scene": {
    "format": "scene.json",
    "files": [
-    "examples/mecha_room.scene.json"
+    "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.scene.json"
    ],
    "nodes": 46
   },
   "obj": {
    "format": "obj",
    "files": [
-    "examples/mecha_room.obj",
-    "examples/mecha_room.mtl"
+    "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.obj",
+    "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.mtl"
    ],
    "triangles": 784,
    "vertices": 484
   },
-  "ply": {
-   "format": "ply",
-   "files": [
-    "examples/mecha_room.ply"
-   ],
-   "vertices": 484,
-   "triangles": 784
-  },
-  "stl": {
-   "format": "stl",
-   "files": [
-    "examples/mecha_room.stl"
-   ],
-   "triangles": 784
-  },
   "glb": {
    "format": "glb",
    "files": [
-    "examples/mecha_room.glb"
+    "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.glb"
    ],
    "vertices": 484,
    "triangles": 784,
    "coord_system": "glTF Y-up (converted from Z-up), metre"
   },
-  "gltf": {
-   "format": "gltf",
+  "ply": {
+   "format": "ply",
    "files": [
-    "examples/mecha_room.gltf"
+    "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.ply"
    ],
    "vertices": 484,
-   "triangles": 784,
-   "coord_system": "glTF Y-up (converted from Z-up), metre"
+   "triangles": 784
   },
   "ifc_cross_check": {
-   "ifc": "examples/mecha_room.ifc",
+   "ifc": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/mecha_room.ifc",
    "bbox_delta_mm": 0.0,
    "mismatch": [],
    "checked": 25
@@ -125,7 +114,7 @@
     "mark": "P-202",
     "analytic_m3": 0.028525,
     "mesh_m3": 0.028342,
-    "rel": 0.00641,
+    "rel": 0.0064,
     "ok": true
    },
    {

@@ -58,6 +58,23 @@ python src/IFCPipeline/run_stage2.py
 **漏了墙高与管半径**，导致 s1/s2 报的包围盒比 IFC/3D 实际小一层楼；已改成实体级包盒并有测试。
 详见 `docs/AI-TO-3D.md`。
 
+### AI 产物 -> 3D 打印（新增 `src/Print3D`）
+`python -m src.Print3D.run_print3d` 一条命令出打印包（实测 1:50 / Bambu A1 / PLA）：
+**47 件、3 张床、362 g、预估 7.8 h，blocker=0**。产物含
+逐板 **3MF**（`unit="millimeter"` + 平移变换 + 语义色）、逐件 **STL**、
+**DXF**（R12，`$INSUNITS=4`，轴距尺寸链）与 **SVG** 图纸（A3 图框：平面 / 件明细 / 床面排版）、
+机读 `print_plan.json`。校核项：壁厚 vs 喷嘴、成型幅面、水密、朝外、悬垂支撑、细长失稳。
+
+这条链也靠自己写的测试抓出三个真 bug（都已修 + 有断言，见 `docs/3D-PRINT.md`）：
+1. **STL/3MF 单位**：场景是米，STL 无单位字段 -> 切片会当成 15mm 的模型；现在默认写毫米，
+   `unit="m"` 只用于对账，测试断言两种写法数值确实差 1e3。
+2. **姿态只记录不落几何**：3MF 里 transform 全成单位阵、墙还是站着 -> `orient.apply_orientation` 落实。
+3. **拆分只切一根轴**：1:25 楼板 600×360 切成 300×360 后仍超出 350 床面 -> 改成逐轴递归切分，
+   并断言切分前后体积守恒（box/swept 精确，prism 走多边形裁剪）。
+
+MCP 侧同样可达：`build_3d_model` / `plan_3d_print` / `describe_3d_nodes`，
+比例过小（如 1:200，最薄边 0.5mm < 0.8mm）会返回 `ok:false` + blocker 而不是静默出废件。
+
 ### 阶段二 MEP 碰撞（上版已入库，本次修正一处逻辑）
 - `make_fake_shapes.py` + `s3_clash.py` 仍复现手册 §3.1：hard=1 / clearance=2 / touch=0。
 - 但 **touch 分支原本不可达**（判定顺序把 clearance 写在 touch 前，`d==r` 必落在 clearance），
@@ -92,7 +109,7 @@ golden 向量的文本一致性断言（`tests/unit/test_plan_hash_contract.py`�
 ## 复现命令
 
 ```bash
-python3 -m unittest discover -s tests/unit -v        # 107 项
+python3 -m unittest discover -s tests/unit -v        # 140 项
 python3 tools/mock_bridge/selftest.py --commit       # 契约自检（无需 Revit）
 python3 tools/verify_revit/mcp_smoke.py --serve-mock # MCP 客户端路径
 python3 src/IFCPipeline/run_stage2.py                # 阶段二 IFC 全链

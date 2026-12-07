@@ -21,12 +21,13 @@ src/IFCPipeline/      阶段二 §3.2：s1_compile -> geomspec -> to_ifc -> s2_s
 src/ClashLab/         纯几何 MEP 碰撞分类（B1–B5、keep/yield、人工决策标记）
 tools/mock_bridge/    契约级仿真 BridgeServer + selftest（没有 Revit 也能验收契约）
 tools/verify_revit/   阶段一验收脚本（PowerShell / Python 两条 + CHECKLIST.md）
+src/Print3D/          AI 产物 -> 3D 打印：分件、幅面/壁厚校核、排版、3MF/STL、DXF+SVG 图纸
 tools/probes/         §4 受限 DSL 沙盒的对抗探针（真实执行，不是纸面清单）
 tools/bench/          §4 DSL 生成基准台架（可插拔 backend，默认离线确定性）
 contracts/            plan_hash 跨语言黄金向量 + 生成器
 docs/                 UNIT-CONTRACT / PLAN-HASH-CONTRACT / PHASE-2-IFC / VERIFY-KIT / REVIEW-NOTES
 examples/             mecha_room.dsl 与它的 model/ifc/shapes/clash/3d 产物
-web/                  零依赖 WebGL 查看器（点选构件回看语义与 Revit 计划）
+web/                  零依赖 WebGL 查看器（点选构件看语义）（点选构件回看语义与 Revit 计划）
 tests/unit/           Python（unittest）+ C#（xunit）两侧测试
 ```
 
@@ -39,6 +40,7 @@ python3 src/IFCPipeline/run_stage2.py               # DSL -> IFC -> shapes -> cl
 python3 tools/probes/sandbox_probes.py              # 沙盒对抗探针
 python3 tools/bench/bench.py                        # DSL 生成基准（rules 后端）
 python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/glTF/GLB + 3D 查看页
+python3 -m src.Print3D.run_print3d                  # AI 产物 -> 3D 打印包（3MF+STL+图纸+校核）
 ```
 
 阶段一试运行：`pwsh -File tools/verify_revit/Verify-RevitBridge.ps1`（真机），
@@ -62,6 +64,17 @@ python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/
   判据从 `/meta` 与响应的 `units` 块读出，不由脚本自行假设 → `docs/UNIT-CONTRACT.md`。
 - **plan_hash**：两阶段门禁的凭据，改为显式规范化 **PBH2** 并配跨语言黄金向量 →
   `docs/PLAN-HASH-CONTRACT.md`、`contracts/plan_hash_golden.json`。
+
+## AI 产物 → 3D 与 3D 打印
+
+```bash
+python3 -m src.Mesh3D.run_mesh3d          # -> examples/*.scene.json/.obj/.ply/.stl/.glb/.gltf + 查看页
+python3 -m src.Print3D.run_print3d       # -> examples/print/：3MF(逐板) + STL(逐件) + DXF/SVG 图纸 + 方案 json
+```
+
+打印链会做分件、幅面/壁厚/水密/悬垂校核与床面排版；
+`--scale 1:200` 之类过小的比例会直接判 blocker（不是静默出错）。
+详见 `docs/AI-TO-3D.md` 与 `docs/3D-PRINT.md`。
 
 ## 可选依赖
 

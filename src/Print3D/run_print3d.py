@@ -1,0 +1,65 @@
+# -*- coding: utf-8 -*-
+"""run_print3d.py — 一条命令：AI 产物 -> 3D 打印包（3MF/STL/图纸/方案）。
+
+用法：
+    python src/Print3D/run_print3d.py                         # examples/mecha_room.dsl, 1:50, Bambu A1
+    python src/Print3D/run_print3d.py my.dsl --scale 1:20 --printer voron_350 --outdir out/print
+    python src/Print3D/run_print3d.py model.json --list-printers
+退出码：0 可打印；3 有 blocker（幅面/壁厚/水密…）；4 前置不满足（blocker 语义模型等）。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from src.Print3D import pipeline, printers  # noqa: E402
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("src", nargs="?", default=str(REPO_ROOT / "examples" / "mecha_room.dsl"))
+    ap.add_argument("--outdir", default=str(REPO_ROOT / "examples" / "print"))
+    ap.add_argument("--stem", default="mecha_room")
+    ap.add_argument("--printer", default="bambu_a1")
+    ap.add_argument("--material", default="PLA")
+    ap.add_argument("--scale", default="1:50", help='如 "1:50" 或 0.02')
+    ap.add_argument("--layer-mm", type=float, default=0.2)
+    ap.add_argument("--perimeters", type=int, default=3)
+    ap.add_argument("--infill", type=float, default=0.15)
+    ap.add_argument("--nozzle", type=float, default=None)
+    ap.add_argument("--prefer", choices=["fast", "sturdy", "no_supports"], default="fast")
+    ap.add_argument("--include", default=",".join(pipeline.PRINTABLE),
+                    help="参与打印的构件类型，逗号分隔（默认不含 room）")
+    ap.add_argument("--list-printers", action="store_true")
+    ap.add_argument("--json", action="store_true", help="打印方案 json 到 stdout")
+    args = ap.parse_args(argv)
+
+    if args.list_printers:
+        for k, v in printers.PRINTERS.items():
+            print(f"{k:<18} {v['name']:<28} {v['tech']:<6} 床 {'×'.join(str(x) for x in v['build'])}mm"
+                  f" 喷嘴 {v['nozzle']}mm 层厚 {v['layers'][0]}-{v['layers'][1]}mm")
+        for k, v in printers.MATERIALS.items():
+            print(f"材料 {k:<8} 密度 {v['density_g_cm3']} g/cm³ 最小喷嘴 {v['nozzle_min']}mm")
+        return 0
+    includes = [i.strip() for i in args.include.split(",") if i.strip()]
+    rc = pipeline.run(Path(args.src), Path(args.outdir), printer=args.printer,
+                      material=args.material, scale=args.scale, layer_mm=args.layer_mm,
+                      perimeters=args.perimeters, infill=args.infill, nozzle=args.nozzle,
+                      include=includes, prefer=args.prefer, stem=args.stem)
+    if args.json:
+        pj = Path(args.outdir) / f"{args.stem}_print_plan.json"
+        if pj.exists():
+            print(pj.read_text(encoding="utf-8"))
+    return rc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

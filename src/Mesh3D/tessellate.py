@@ -188,6 +188,58 @@ def mesh_volume(verts: Sequence[Sequence[float]], indices: Sequence[int]) -> flo
     return abs(total)
 
 
+def mesh_area(verts: Sequence[Sequence[float]], indices: Sequence[int]) -> float:
+    total = 0.0
+    for k in range(0, len(indices), 3):
+        a, b, c = verts[indices[k]], verts[indices[k + 1]], verts[indices[k + 2]]
+        e1 = [b[i] - a[i] for i in range(3)]
+        e2 = [c[i] - a[i] for i in range(3)]
+        cr = cross(e1, e2)
+        total += math.sqrt(sum(x * x for x in cr)) / 2.0
+    return total
+
+
+def signed_volume(verts: Sequence[Sequence[float]], indices: Sequence[int]) -> float:
+    total = 0.0
+    for k in range(0, len(indices), 3):
+        a, b, c = verts[indices[k]], verts[indices[k + 1]], verts[indices[k + 2]]
+        total += (a[0] * (b[1] * c[2] - b[2] * c[1])
+                  - a[1] * (b[0] * c[2] - b[2] * c[0])
+                  + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0
+    return total
+
+
+def degenerate_triangles(verts: Sequence[Sequence[float]], indices: Sequence[int],
+                        eps: float = 1e-12) -> int:
+    """零面积三角形数量。切片软件遇到它会直接报错或产生破面。"""
+    n = 0
+    for k in range(0, len(indices), 3):
+        a, b, c = verts[indices[k]], verts[indices[k + 1]], verts[indices[k + 2]]
+        cr = cross([b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)])
+        if math.sqrt(sum(x * x for x in cr)) <= eps:
+            n += 1
+    return n
+
+
+def node_bbox(verts: Sequence[Sequence[float]]) -> Dict[str, Any]:
+    if not verts:
+        return {"min": [0.0, 0.0, 0.0], "max": [0.0, 0.0, 0.0], "size": [0.0, 0.0, 0.0]}
+    mn = [min(v[i] for v in verts) for i in range(3)]
+    mx = [max(v[i] for v in verts) for i in range(3)]
+    return {"min": mn, "max": mx, "size": [mx[i] - mn[i] for i in range(3)]}
+
+
+def vertex_normals(verts: Sequence[Sequence[float]], indices: Sequence[int]) -> List[List[float]]:
+    """面积加权的平滑顶点法向（glTF NORMAL / STL 面法向都由它派生）。"""
+    acc = [[0.0, 0.0, 0.0] for _ in verts]
+    for k in range(0, len(indices), 3):
+        a, b, c = verts[indices[k]], verts[indices[k + 1]], verts[indices[k + 2]]
+        cr = cross([b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)])
+        for vi in (indices[k], indices[k + 1], indices[k + 2]):
+            acc[vi] = [acc[vi][i] + cr[i] for i in range(3)]
+    return [norm(v) if any(abs(x) > 0 for x in v) else [0.0, 0.0, 1.0] for v in acc]
+
+
 def edge_manifold(indices: Sequence[int]) -> bool:
     """水密性：每条无向边恰被 2 个三角形使用（逐部件判定，非焊接顶点）。"""
     counts: Dict[Tuple[int, int], int] = {}
@@ -239,6 +291,8 @@ def _wall_nodes(w: Dict[str, Any], warnings: List[str]) -> List[Dict[str, Any]]:
         verts, idx = box([c * MM_TO_M for c in center], [s * MM_TO_M for s in size], w["angle_rad"])
         out.append({
             "id": f"{w['mark']}#{k}", "kind": "wall", "mark": w["mark"], "part": k,
+            "prim": {"type": "box", "center": center, "size": size,
+                     "angle_rad": w["angle_rad"]},
             "material": w.get("material"), "level": w["level"],
             "color": KIND_COLOR["wall"],
             "vertices": verts, "indices": idx,
@@ -302,6 +356,7 @@ def _tube_nodes(t: Dict[str, Any]) -> Dict[str, Any]:
         solid = "swept_box"
     return {
         "id": t["mark"], "kind": t["kind"], "mark": t["mark"], "part": 0,
+        "prim": {"type": "swept", "a": t["a"], "b": t["b"], "section": t["section"]},
         "material": t.get("system"), "level": t["level"], "solid": solid,
         "color": KIND_COLOR.get(t["kind"], (0.6, 0.6, 0.6)),
         "vertices": verts, "indices": idx, "volume_m3": mesh_volume(verts, idx),
@@ -312,8 +367,47 @@ def _tube_nodes(t: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def build_scene(model: Dict[str, Any], segments: int = SEGMENTS_CIRCLE) -> Dict[str, Any]:
-    """model.json 里的 model（裸模型）-> 3D 场景（米、Y? 否：Z-up）。"""
+def clip_polygon(poly: Sequence[Sequence[float]], axis: int, value: float,
+                 keep: str = "below") -> List[List[float]]:
+    """Sutherland-Hodgman 单侧裁剪（axis=0/1，keep=below/above）。给分件切割用。
+
+    非凸多边形被一条直线切分时结果是多个多边形，这里只返回**主连通块**，
+    并在调用处标注 approximate —— 语义层的房间环都是矩形，实际不会触发该退化情况。
+    """
+    def inside(p): return p[axis] <= value if keep == "below" else p[axis] >= value
+    def inter(p, q):
+        dp = q[axis] - p[axis]
+        if abs(dp) < 1e-12:
+            return list(p)
+        t = (value - p[axis]) / dp
+        return [p[i] + t * (q[i] - p[i]) for i in range(3) if i < 2] + [0.0]
+    out: List[List[float]] = []
+    n = len(poly)
+    for i in range(n):
+        cur, nxt = list(poly[i]), list(poly[(i + 1) % n])
+        if len(cur) < 2:
+            cur = cur + [0.0] * (2 - len(cur))
+        if len(nxt) < 2:
+            nxt = nxt + [0.0] * (2 - len(nxt))
+        ci, ni = inside(cur), inside(nxt)
+        if ci:
+            out.append(cur[:2] + [cur[2] if len(cur) > 2 else 0.0])
+        if ci != ni:
+            out.append(inter(cur[:2], nxt[:2])[:2] + [cur[2] if len(cur) > 2 else 0.0])
+    return [[p[0], p[1]] + ([p[2]] if len(p) > 2 else []) for p in out]
+
+
+def build_scene(model: Dict[str, Any], segments: int = SEGMENTS_CIRCLE,
+                unit: str = "m") -> Dict[str, Any]:
+    """model.json 的裸模型 -> 3D 场景。
+
+    unit="m"（渲染/IFC 习惯）或 "mm"（**3D 打印习惯**：STL/3MF/切片软件默认毫米）。
+    从 m 切到 mm 只是整体乘以 1000 并写进 scene["units"]，
+    顶点生成逻辑只有一套 —— 避免出现"渲染用米、打印用毫米"两份会漂移的代码。
+    """
+    if unit not in ("m", "mm"):
+        raise ValueError("unit 只能是 m 或 mm")
+    k = 1.0 if unit == "m" else 1000.0
     spec = geomspec.build_spec(model)
     warnings: List[str] = []
     nodes: List[Dict[str, Any]] = []
@@ -330,6 +424,8 @@ def build_scene(model: Dict[str, Any], segments: int = SEGMENTS_CIRCLE) -> Dict[
         verts, idx = prism(ring_m, r["aabb"]["min"][2] * MM_TO_M,
                            (r["aabb"]["min"][2] + r["height_mm"]) * MM_TO_M)
         nodes.append({"id": r["mark"], "kind": "room", "mark": r["mark"], "part": 0,
+                      "prim": {"type": "prism", "ring": r["ring"],
+                               "z0": r["aabb"]["min"][2], "z1": r["aabb"]["min"][2] + r["height_mm"]},
                       "material": "space", "level": r["level"], "solid": "prism",
                       "color": KIND_COLOR["room"], "alpha": 0.18,
                       "vertices": verts, "indices": idx, "volume_m3": mesh_volume(verts, idx),
@@ -344,6 +440,7 @@ def build_scene(model: Dict[str, Any], segments: int = SEGMENTS_CIRCLE) -> Dict[
         size = [bb["max"][0] - bb["min"][0], bb["max"][1] - bb["min"][1], sl["thickness_mm"]]
         verts, idx = box([c * MM_TO_M for c in center], [s * MM_TO_M for s in size], 0.0)
         nodes.append({"id": sl["mark"], "kind": "slab", "mark": sl["mark"], "part": 0,
+                      "prim": {"type": "box", "center": center, "size": size, "angle_rad": 0.0},
                       "material": sl.get("material"), "level": sl["level"], "solid": "box",
                       "color": KIND_COLOR["slab"], "vertices": verts, "indices": idx,
                       "volume_m3": mesh_volume(verts, idx), "approximate": True,
@@ -357,6 +454,8 @@ def build_scene(model: Dict[str, Any], segments: int = SEGMENTS_CIRCLE) -> Dict[
             verts, idx = box([x * MM_TO_M for x in center], [s * MM_TO_M for s in size],
                              w["angle_rad"])
             nodes.append({"id": c["mark"], "kind": c["type"], "mark": c["mark"], "part": 0,
+                          "prim": {"type": "box", "center": center, "size": size,
+                                   "angle_rad": w["angle_rad"]},
                           "material": c.get("family") or "", "level": w["level"], "solid": "box",
                           "color": KIND_COLOR[c["type"]], "vertices": verts, "indices": idx,
                           "volume_m3": mesh_volume(verts, idx),
@@ -365,17 +464,40 @@ def build_scene(model: Dict[str, Any], segments: int = SEGMENTS_CIRCLE) -> Dict[
                                        "width_mm": c["width_mm"], "height_mm": c["height_mm"],
                                        "family": c.get("family")}})
 
+    # 单位换算 + 每个部件补齐打印/渲染要用的度量（法向、朝向、面积、包围盒、退化面）
+    for n in nodes:
+        n["vertices"] = [[c * k for c in p] for p in n["vertices"]]
+        n["volume_unit_m3"] = round(n["volume_m3"], 9)
+        n["volume_total_units"] = round(n["volume_m3"] * (k ** 3), 6)
+        n["surface_units2"] = round(mesh_area(n["vertices"], n["indices"]), 6)
+        n["bbox"] = node_bbox(n["vertices"])
+        n["outward"] = signed_volume(n["vertices"], n["indices"]) > 0
+        n["degenerate_triangles"] = degenerate_triangles(n["vertices"], n["indices"])
+        n["manifold"] = edge_manifold(n["indices"])
+        n["normals"] = vertex_normals(n["vertices"], n["indices"])
+    vol_key = "volume_mm3" if unit == "mm" else "volume_m3"
+    for n in nodes:
+        n["volume_" + ("mm3" if unit == "mm" else "m3")] = n["volume_total_units"]
     bbox = _nodes_bbox(nodes)
     stats = {
         "nodes": len(nodes),
         "vertices": sum(len(n["vertices"]) for n in nodes),
         "triangles": sum(len(n["indices"]) // 3 for n in nodes),
+        "volume_unit_total": round(sum(n["volume_total_units"] for n in nodes
+                                       if n["kind"] != "room"), 6),
+        # 兼容旧字段名（run_mesh3d 与既有测试在读）
         "volume_m3_total": round(sum(n["volume_m3"] for n in nodes if n["kind"] != "room"), 6),
-        "watertight_all": all(edge_manifold(n["indices"]) for n in nodes),
+        "surface_units2_total": round(sum(n["surface_units2"] for n in nodes
+                                          if n["kind"] != "room"), 6),
+        "watertight_all": all(n["manifold"] for n in nodes),
+        "outward_all": all(n["outward"] for n in nodes),
+        "degenerate_triangles": sum(n["degenerate_triangles"] for n in nodes),
+        "unit": unit,
     }
+    _ = vol_key
     return {
         "format": "ai-revit.scene/1",
-        "units": "m", "up_axis": "Z",
+        "units": unit, "up_axis": "Z",
         "source": {"project": model.get("meta", {}).get("name"), "semantic_unit": "mm",
                    "converter": "src/Mesh3D/tessellate.py"},
         "bbox": bbox, "stats": stats, "nodes": nodes, "warnings": warnings,
@@ -391,6 +513,7 @@ def _nodes_bbox(nodes: List[Dict[str, Any]]) -> Dict[str, Any]:
     return {"min": mn, "max": mx, "size": [mx[i] - mn[i] for i in range(3)]}
 
 
-def scene_from_document(doc: Dict[str, Any], segments: int = SEGMENTS_CIRCLE) -> Dict[str, Any]:
+def scene_from_document(doc: Dict[str, Any], segments: int = SEGMENTS_CIRCLE,
+                        unit: str = "m") -> Dict[str, Any]:
     """接受 s1_compile 的整份 model.json（含 model 字段）或裸模型。"""
-    return build_scene(doc.get("model", doc), segments=segments)
+    return build_scene(doc.get("model", doc), segments=segments, unit=unit)

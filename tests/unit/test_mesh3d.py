@@ -169,7 +169,8 @@ class TestWriters(unittest.TestCase):
         out = {}
         out["obj"] = W.write_obj(self.scene, str(p) + ".obj")
         out["ply"] = W.write_ply(self.scene, str(p) + ".ply")
-        out["stl"] = W.write_stl(self.scene, str(p) + ".stl")
+        out["stl"] = W.write_stl(self.scene, str(p) + ".stl")          # 默认 mm
+        out["stl_m"] = W.write_stl(self.scene, str(p) + "_m.stl", unit="m")
         out["glb"] = W.write_glb(self.scene, str(p) + ".glb")
         out["gltf"] = W.write_gltf(self.scene, str(p) + ".gltf")
         out["scene"] = W.write_scene_json(self.scene, str(p) + ".scene.json")
@@ -189,7 +190,7 @@ class TestWriters(unittest.TestCase):
                                   min(v[ax] for v in m["vertices"]), places=5)
         self.assertTrue(Path(out["obj"]["files"][1]).exists(), "缺 mtl")
 
-    def test_stl_binary_size_and_volume(self):
+    def test_stl_default_unit_is_mm(self):
         out, p = self._all()
         raw = Path(out["stl"]["files"][0]).read_bytes()
         n = struct.unpack("<I", raw[80:84])[0]
@@ -203,9 +204,23 @@ class TestWriters(unittest.TestCase):
             signed += (a[0] * (b[1] * c[2] - b[2] * c[1])
                        - a[1] * (b[0] * c[2] - b[2] * c[0])
                        + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0
-        total_m3 = abs(signed)
-        expect = sum(x["volume_m3"] for x in self.scene["nodes"])
-        self.assertAlmostEqual(total_m3, expect, delta=expect * 0.02)
+        expect_mm3 = sum(x["volume_m3"] for x in self.scene["nodes"]) * 1e9
+        self.assertAlmostEqual(abs(signed), expect_mm3, delta=expect_mm3 * 0.01,
+                               msg="STL 默认按 mm 写：体积应是 scene(m)×1e9")
+        raw_m = Path(out["stl_m"]["files"][0]).read_bytes()
+        nm = struct.unpack("<I", raw_m[80:84])[0]
+        sm = 0.0
+        for k in range(nm):
+            off = 84 + 50 * k
+            vals = struct.unpack("<9f", raw_m[off + 12:off + 48])
+            a, b, c = vals[0:3], vals[3:6], vals[6:9]
+            sm += (a[0] * (b[1] * c[2] - b[2] * c[1])
+                   - a[1] * (b[0] * c[2] - b[2] * c[0])
+                   + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0
+        expect_m3 = sum(x["volume_m3"] for x in self.scene["nodes"])
+        self.assertAlmostEqual(abs(sm), expect_m3, delta=expect_m3 * 0.01)
+        self.assertNotAlmostEqual(abs(signed), abs(sm), places=3,
+                                  msg="unit=m 与 unit=mm 写出内容一样 -> 换算没生效")
 
     def test_ply_header_and_counts(self):
         out, p = self._all()

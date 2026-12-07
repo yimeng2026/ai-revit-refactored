@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from tools.mock_bridge import serve  # noqa: E402
 
 TOKEN = "mcp-test-token"
+DSL_MCP = (ROOT / "examples" / "mecha_room.dsl").read_text(encoding="utf-8")
 
 
 class TestServerWiring(unittest.TestCase):
@@ -33,7 +34,7 @@ class TestServerWiring(unittest.TestCase):
         names = asyncio.run(_tool_names(app))
         for need in ("ping", "list_walls", "list_levels", "bridge_meta",
                      "place_openings", "compile_and_validate_dsl",
-                     "build_3d_model", "describe_3d_nodes"):
+                     "build_3d_model", "describe_3d_nodes", "plan_3d_print"):
             self.assertIn(need, names, f"MCP 工具缺失：{need}")
 
 
@@ -155,7 +156,7 @@ class TestMeshTool(unittest.TestCase):
                 return deco
 
         mesh_tools.register_mesh_tools(FakeMcp())
-        dsl = (Path(__file__).resolve().parents[2] / "examples" / "mecha_room.dsl").read_text(encoding="utf-8")
+        dsl = DSL_MCP
         with _tf.TemporaryDirectory() as d:
             out = asyncio.run(captured["build_3d_model"](script=dsl, formats="scene,obj,glb",
                                                           out_dir=d))
@@ -190,6 +191,43 @@ class TestMeshTool(unittest.TestCase):
         data = json.loads(out)
         self.assertFalse(data["ok"])
         self.assertTrue(data["requires_human_decision"])
+
+
+class TestPrintTool(unittest.TestCase):
+    def test_plan_3d_print_emits_mm_and_reports_plates(self):
+        from src.McpServer.tools import mesh_tools
+
+        captured: Dict[str, Any] = {}
+
+        class FakeMcp:
+            def tool(self):
+                def deco(fn):
+                    captured[fn.__name__] = fn
+                    return fn
+                return deco
+
+        mesh_tools.register_mesh_tools(FakeMcp())
+        import tempfile
+        from pathlib import Path as _P
+
+        with tempfile.TemporaryDirectory() as d:
+            out = asyncio.run(captured["plan_3d_print"](script=DSL_MCP, scale="1:50",
+                                                       printer="voron_350", out_dir=d))
+            data = json.loads(out)
+            self.assertTrue(data["ok"], data.get("blockers"))
+            self.assertEqual(data["units"], "mm")
+            self.assertGreater(data["stats"]["pieces"], 30)
+            self.assertTrue(data["stats"]["watertight_all"])
+            plate0 = _P(d) / "model_plate01.3mf"
+            self.assertTrue(plate0.exists())
+            from src.Mesh3D import printing as MP
+
+            rd = MP.read_3mf(plate0)
+            self.assertEqual(rd["units"], "millimeter")
+            self.assertEqual(rd["metadata"]["PrintScale"], "1:50")
+            self.assertTrue(all(abs(t[1]) < 1e-9 for t in
+                                [b["transform"] for b in rd["build"]]),
+                            "排版旋转应已烘进几何，transform 只留平移")
 
 
 class TestDslTool(unittest.TestCase):
