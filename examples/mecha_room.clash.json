@@ -1,0 +1,71 @@
+{
+ "summary": {
+  "n_tubes": 6,
+  "by_kind": {
+   "hard": 2,
+   "touch": 1,
+   "clearance": 1
+  },
+  "by_class": {
+   "B2": 2,
+   "B4": 1,
+   "B3": 1
+  },
+  "needs_escalation": 1,
+  "all_require_human_decision": true
+ },
+ "results": [
+  {
+   "pair": "D-101/D-102",
+   "systems": "SF/EF",
+   "class": "B2",
+   "kind": "hard",
+   "center_dist_mm": 50.0,
+   "sum_radii_mm": 500.0,
+   "gap_mm": -450.0,
+   "keep": null,
+   "yield": null,
+   "needs_escalation": true,
+   "requires_human_decision": true
+  },
+  {
+   "pair": "D-102/T-301",
+   "systems": "EF/EL",
+   "class": "B4",
+   "kind": "touch",
+   "center_dist_mm": 425.0,
+   "sum_radii_mm": 425.0,
+   "gap_mm": 0.0,
+   "keep": "T-301",
+   "yield": "D-102",
+   "needs_escalation": false,
+   "requires_human_decision": true
+  },
+  {
+   "pair": "D-102/B-401",
+   "systems": "EF/STR",
+   "class": "B2",
+   "kind": "hard",
+   "center_dist_mm": 250.0,
+   "sum_radii_mm": 525.0,
+   "gap_mm": -275.0,
+   "keep": "D-102",
+   "yield": "B-401",
+   "needs_escalation": false,
+   "requires_human_decision": true
+  },
+  {
+   "pair": "P-201/T-301",
+   "systems": "CHW/EL",
+   "class": "B3",
+   "kind": "clearance",
+   "center_dist_mm": 320.0,
+   "sum_radii_mm": 224.5,
+   "gap_mm": 95.5,
+   "keep": "T-301",
+   "yield": "P-201",
+   "needs_escalation": false,
+   "requires_human_decision": true
+  }
+ ]
+}

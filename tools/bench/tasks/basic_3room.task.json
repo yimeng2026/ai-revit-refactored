@@ -1,0 +1,10 @@
+{
+ "id": "basic_3room",
+ "requirement": "柱距 6000，3 间房间，每间 1 个门 1 个窗",
+ "expected": {
+  "axes": 6,
+  "walls": 12,
+  "rooms": 3,
+  "openings": 6
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "id": "single_7500",
+ "requirement": "单跨房间，轴距 7500，1 个门 2 个窗",
+ "expected": {
+  "axes": 4,
+  "walls": 4,
+  "rooms": 1,
+  "openings": 3
+ }
+}

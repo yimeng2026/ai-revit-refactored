@@ -3,16 +3,20 @@
 
 读取 shapes.pkl（make_fake_shapes.py 生成），对每对管段计算两线段最近距离 d：
   r = r1 + r2
-  硬碰撞 hard      : d < r            （实体相交）
-  净距不足 clearance: r <= d < r+C     （C=min_clearance，未相交但违反施工净距）
-  恰好接触 touch    : |d - r| <= tol   （公差内贴合）
+  硬碰撞 hard      : d < r - tol           （实体相交）
+  恰好接触 touch    : |d - r| <= tol        （公差内贴合）
+  净距不足 clearance: r + tol <= d < r + C   （C=min_clearance，未相交但违反施工净距）
   无碰撞 none
+判据顺序必须是 hard -> touch -> clearance：旧实现把 clearance 判在 touch 之前，
+而 d == r 恒满足 d < r + C，导致 touch 分支不可达（B4 永远为 0，恰好接触的管段
+被误报成"净距不足"）。这是 §3.1 报"touch=0"的真实原因，已在本次修正。
 类别 B1–B5：
   B1 同系统硬碰撞, B2 跨系统硬碰撞, B3 跨系统净距不足, B4 接触/临界, B5 无关/正常间距
 keep/yield：按系统优先级（数值小者 keep），同优先级 -> requires_human_decision 且 needs_escalation。
 每个非 none 结果均置 requires_human_decision=True（不得自动定罪/自动改图）。
 """
 import pickle, json, math, itertools, sys
+from pathlib import Path
 
 TOL_TOUCH = 1.0  # mm，视为"恰好接触"的容差
 
@@ -57,10 +61,10 @@ def classify(shapes):
             cls = "B1" if same_sys else "B2"
             kind = "hard"
             gap = round(d-rsum,1)
-        elif d < rsum + C:
-            cls = "B3"; kind = "clearance"; gap = round(d-rsum,1)
         elif abs(d-rsum) <= TOL_TOUCH:
             cls = "B4"; kind = "touch"; gap = round(d-rsum,1)
+        elif d < rsum + C:
+            cls = "B3"; kind = "clearance"; gap = round(d-rsum,1)
         else:
             continue
         pa, pb = pri.get(A["system"],9), pri.get(B["system"],9)
@@ -74,8 +78,22 @@ def classify(shapes):
             "requires_human_decision": True})
     return results
 
-def main():
-    with open("shapes.pkl","rb") as f: sh=pickle.load(f)
+def load_shapes(path="shapes.pkl"):
+    """Load s3 shapes: legacy shapes.pkl or s2_shapes.py's shapes.json."""
+    p = Path(path)
+    if p.suffix == ".json":
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if "clash" in doc:
+            cl = doc["clash"]
+            return {"min_clearance": cl["min_clearance_mm"], "priority": cl["priority"],
+                    "pipes": cl["pipes"], "units": doc.get("units", "mm")}
+        return doc
+    with p.open("rb") as fh:
+        return pickle.load(fh)
+
+
+def main(path="shapes.pkl"):
+    sh = load_shapes(path)
     res = classify(sh)
     from collections import Counter
     kinds = Counter(r["kind"] for r in res)
@@ -95,4 +113,4 @@ def main():
     return out
 
 if __name__=="__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "shapes.pkl")

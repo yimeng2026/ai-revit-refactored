@@ -1,0 +1,247 @@
+# -*- coding: utf-8 -*-
+"""s2 / to_ifc 共用的解析几何（纯函数、无第三方依赖、单位一律 mm、坐标 Z-up）。
+
+单一真相：s2_shapes.py 出的碰撞体和 to_ifc.py 出的 IFC 几何都必须走这里，
+否则两条路径会各自漂移（本项目阶段二的验收正是依赖"同一模型的两条独立几何路径互相对账"）。
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+MM_TO_M = 0.001
+DEFAULT_LEVEL = {"elevation": 0.0, "height": 3000.0}
+
+
+def _unit(v: Sequence[float]) -> List[float]:
+    n = math.sqrt(sum(x * x for x in v))
+    if n < 1e-12:
+        raise ValueError("零向量无法归一化")
+    return [x / n for x in v]
+
+
+def _cross(a: Sequence[float], b: Sequence[float]) -> List[float]:
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def level_of(el: Dict[str, Any], levels: Dict[str, Any]) -> Tuple[str, float, float]:
+    """(level_name, elevation_mm, height_mm)；构件缺标高时用第一层。"""
+    name = str(el.get("level") or (next(iter(levels)) if levels else "1F"))
+    info = levels.get(name) or DEFAULT_LEVEL
+    return name, float(info.get("elevation", 0.0)), float(info.get("height", 3000.0))
+
+
+def walls(model: Dict[str, Any]) -> List[Dict[str, Any]]:
+    levels = model.get("levels") or {}
+    out: List[Dict[str, Any]] = []
+    for el in model.get("elements", []):
+        if el.get("type") != "wall":
+            continue
+        lvl, elev, hgt = level_of(el, levels)
+        sx, sy = float(el["start"][0]), float(el["start"][1])
+        ex, ey = float(el["end"][0]), float(el["end"][1])
+        start = [sx, sy, elev]
+        dx, dy = ex - sx, ey - sy
+        length = math.sqrt(dx * dx + dy * dy)
+        if length < 1e-9:
+            raise ValueError(f"墙 {el.get('mark')} 轴线长度为零")
+        u = _unit([dx, dy, 0.0])
+        v = _unit(_cross([0.0, 0.0, 1.0], u))
+        thickness = float(el["thickness"])
+        cuts: List[Dict[str, Any]] = []
+        for op in el.get("openings", []):
+            ow, oh = float(op["width"]), float(op["height"])
+            d0 = float(op["dist"])
+            cuts.append({
+                "mark": op["mark"], "type": op["type"], "family": op.get("family", ""),
+                "dist_mm": d0, "sill_mm": float(op["sill"]), "width_mm": ow, "height_mm": oh,
+                # 中心沿墙轴，洞口体积按实际墙厚计（切箱比墙厚，布尔结果只吃掉重叠部分）
+                "center": [start[0] + u[0] * (d0 + ow / 2.0), start[1] + u[1] * (d0 + ow / 2.0),
+                           elev + float(op["sill"]) + oh / 2.0],
+                "volume_mm3": ow * oh * thickness,
+            })
+        gross = length * thickness * hgt
+        void = sum(c["volume_mm3"] for c in cuts)
+        out.append({
+            "mark": el["mark"], "kind": "wall", "level": lvl, "elevation_mm": elev, "height_mm": hgt,
+            "material": el.get("material"), "structural": bool(el.get("structural")),
+            "start": start, "end": [float(el["end"][0]), float(el["end"][1]), elev],
+            "axis": u, "normal": v, "length_mm": length, "angle_rad": math.atan2(u[1], u[0]),
+            "thickness_mm": thickness, "center": [(start[0] + el["end"][0]) / 2.0,
+                                                  (start[1] + el["end"][1]) / 2.0,
+                                                  elev + hgt / 2.0],
+            "gross_volume_mm3": gross, "void_volume_mm3": void, "volume_mm3": gross - void,
+            "cuts": cuts,
+        })
+    return out
+
+
+def tubes(model: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """直管段：圆（管）或矩形（风管/桥架/梁）。半径取矩形长边一半，偏保守。"""
+    levels = model.get("levels") or {}
+    out: List[Dict[str, Any]] = []
+    for el in model.get("elements", []):
+        kind = el.get("type")
+        if kind not in ("duct", "pipe", "tray", "beam"):
+            continue
+        a = [float(v) for v in el["from_pt"]]
+        b = [float(v) for v in el["to_pt"]]
+        dist = math.dist(a, b)
+        if dist < 1e-9:
+            raise ValueError(f"{el.get('mark')} 起止点重合")
+        ins = float(el.get("insulation", 0.0) or 0.0)
+        if kind == "pipe":
+            dia = float(el.get("diameter", 0.0)) + 2 * ins
+            radius = dia / 2.0
+            section = {"shape": "circle", "diameter_mm": dia, "width_mm": dia, "height_mm": dia}
+        else:
+            size = [float(x) for x in (el.get("size") or [0.0, 0.0])]
+            w, h = size[0] + 2 * ins, size[1] + 2 * ins
+            radius = max(w, h) / 2.0
+            section = {"shape": "rect", "width_mm": w, "height_mm": h}
+        area = section_area_mm2(section)
+        direction = [c / dist for c in (b[i] - a[i] for i in range(3))]
+        out.append({
+            "mark": el["mark"], "kind": kind, "system": el.get("system"),
+            "level": el.get("level") or level_of(el, levels)[0],
+            "a": a, "b": b, "dir": direction, "length_mm": dist,
+            "radius_mm": radius, "section": section,
+            "insulation_mm": ins, "volume_mm3": area * dist,
+            "slope": float(el.get("slope", 0.0) or 0.0),
+        })
+    return out
+
+
+def section_area_mm2(section: Dict[str, Any]) -> float:
+    if section["shape"] == "circle":
+        return math.pi * (section["diameter_mm"] / 2.0) ** 2
+    return section["width_mm"] * section["height_mm"]
+
+
+def _closed_ring(wall_list: List[Dict[str, Any]], tol: float = 1.0) -> Optional[List[List[float]]]:
+    """把 bounded_by 的墙轴段串成闭合环（与 validator._chain_walls 同一判据）。"""
+    if not wall_list:
+        return None
+    segs = [([float(w["start"][0]), float(w["start"][1])],
+             [float(w["end"][0]), float(w["end"][1])]) for w in wall_list]
+    used = [False] * len(segs)
+    poly = [list(segs[0][0]), list(segs[0][1])]
+    used[0] = True
+    while not all(used):
+        last = poly[-1]
+        matched = False
+        for i, (a, b) in enumerate(segs):
+            if used[i]:
+                continue
+            if math.dist(last, a) < tol:
+                poly.append(list(b)); used[i] = True; matched = True; break
+            if math.dist(last, b) < tol:
+                poly.append(list(a)); used[i] = True; matched = True; break
+        if not matched:
+            return None
+    if len(poly) < 4 or math.dist(poly[0], poly[-1]) >= tol:
+        return None
+    return poly[:-1]
+
+
+def rooms(model: Dict[str, Any]) -> List[Dict[str, Any]]:
+    levels = model.get("levels") or {}
+    wmap = {w["mark"]: w for w in walls(model)}
+    out: List[Dict[str, Any]] = []
+    for room in model.get("rooms", []):
+        ws = [wmap[m] for m in room.get("bounded_by", []) if m in wmap]
+        if not ws:
+            continue
+        ring = _closed_ring(ws)
+        elev = ws[0]["elevation_mm"]
+        hgt = ws[0]["height_mm"]
+        xs = [v for w in ws for v in (w["start"][0], w["end"][0])]
+        ys = [v for w in ws for v in (w["start"][1], w["end"][1])]
+        area = polygon_area(ring) if ring else (max(xs) - min(xs)) * (max(ys) - min(ys))
+        out.append({
+            "mark": room["name"], "kind": "room", "ring": ring,
+            "bounded_by": list(room.get("bounded_by", [])),
+            "aabb": {"min": [min(xs), min(ys), elev], "max": [max(xs), max(ys), elev + hgt]},
+            "footprint_area_mm2": area, "height_mm": hgt, "volume_mm3": area * hgt,
+            "closed": ring is not None, "level": ws[0]["level"],
+            "min_area_m2": room.get("min_area"), "wfr_min": room.get("wfr_min"),
+        })
+    return out
+
+
+def polygon_area(poly: Sequence[Sequence[float]]) -> float:
+    n = len(poly)
+    return abs(sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1]
+                   for i in range(n))) / 2.0
+
+
+def slabs(model: Dict[str, Any]) -> List[Dict[str, Any]]:
+    levels = model.get("levels") or {}
+    ws = walls(model)
+    out = []
+    if not ws:
+        return out
+    xs = [v for w in ws for v in (w["start"][0], w["end"][0])]
+    ys = [v for w in ws for v in (w["start"][1], w["end"][1])]
+    for el in model.get("elements", []):
+        if el.get("type") != "slab":
+            continue
+        lvl, elev, _h = level_of(el, levels)
+        th = float(el["thickness"])
+        out.append({
+            "kind": "slab", "mark": el["mark"], "material": el.get("material"), "level": lvl,
+            "thickness_mm": th,
+            "aabb": {"min": [min(xs), min(ys), elev - th], "max": [max(xs), max(ys), elev]},
+            "footprint_area_mm2": (max(xs) - min(xs)) * (max(ys) - min(ys)),
+            "volume_mm3": (max(xs) - min(xs)) * (max(ys) - min(ys)) * th,
+        })
+    return out
+
+
+def bbox(model: Dict[str, Any]) -> Dict[str, Any]:
+    pts: List[List[float]] = []
+    for w in walls(model):
+        pts += [w["start"], w["end"]]
+        for c in w["cuts"]:
+            pts.append(c["center"])
+    for t in tubes(model):
+        pts += [t["a"], t["b"]]
+    for r in rooms(model):
+        pts += [r["aabb"]["min"], r["aabb"]["max"]]
+    for s in slabs(model):
+        pts += [s["aabb"]["min"], s["aabb"]["max"]]
+    if not pts:
+        return {}
+    mn = [min(p[i] for p in pts) for i in range(3)]
+    mx = [max(p[i] for p in pts) for i in range(3)]
+    return {"min": mn, "max": mx, "size": [mx[i] - mn[i] for i in range(3)]}
+
+
+def levels_map(model: Dict[str, Any]) -> Dict[str, Dict[str, float]]:
+    raw = model.get("levels") or {}
+    if not raw:
+        return {"1F": {"elevation": 0.0, "height": 3000.0}}
+    return {str(k): {"elevation": float(v.get("elevation", 0.0)),
+                     "height": float(v.get("height", 3000.0))} for k, v in raw.items()}
+
+
+def build_spec(model: Dict[str, Any]) -> Dict[str, Any]:
+    """One deterministic geometry document consumed by s2 and to_ifc."""
+    walls_, tubes_, rooms_, slabs_ = walls(model), tubes(model), rooms(model), slabs(model)
+    return {
+        "units": "mm", "up_axis": "Z",
+        "levels": levels_map(model),
+        "counts": {"walls": len(walls_), "tubes": len(tubes_), "rooms": len(rooms_),
+                   "slabs": len(slabs_),
+                   "openings": sum(len(w["cuts"]) for w in walls_)},
+        "walls": walls_, "tubes": tubes_, "rooms": rooms_, "slabs": slabs_,
+        "bbox": bbox(model),
+        "volume_mm3": {
+            "walls_gross": sum(w["gross_volume_mm3"] for w in walls_),
+            "walls_void": sum(w["void_volume_mm3"] for w in walls_),
+            "walls_net": sum(w["volume_mm3"] for w in walls_),
+            "tubes": sum(t["volume_mm3"] for t in tubes_),
+            "slabs": sum(s["volume_mm3"] for s in slabs_),
+        },
+    }

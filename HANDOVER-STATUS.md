@@ -1,35 +1,86 @@
-# AI Revit 后续工作 · 执行状态（2026-12-07）
+# AI Revit — 交接状态实测记录（2026-12-07 修订）
 
-承接《AI_Revit_后续工作交接手册》，在新仓库 `yimeng2026/ai-revit-refactored`（私有，导入 commit `fd9f6d4`，39 文件）上推进。**只报真实跑过的，不臆造。**
+原则不变：**只报真实跑过的，不臆造**。本次续做把上一版标"受阻"的两件事做了实机验证，
+也修掉了几个"看起来能过"的验收缺陷。所有数字都是本机 `python -m unittest` /
+各 CLI 跑出来的，可用文末命令复现。
 
-## ✅ 已本地复现 / 完成
+## ✅ 本机已跑通（可复现）
 
-### SemanticLayer 基线（阶段无关，跨平台）
-- 用 Python 3.11 venv（numpy 2.4.6 + shapely 2.2.0）跑 `python -m unittest discover -s tests/unit -v`：
-  **6 项单测全绿**（AST 拦截 import/dunder/属性逃逸、canonical_hash 忽略 mark 改名、MEP 重力管坡度校验、房间编译+校验零违规、对抗违规捕获、MCP 适配器拦截产 mesh 的 BIM 墙）。
-- 复现了手册/README"6 项全通过"的主张——真实，非引用。
-- 注意：系统 Python 是 3.14.5，numpy 二进制在该版本损坏（`numpy._core._multiarray_umath` 缺失），须用 3.11。
+### 全仓离线测试
+`python3 -m unittest discover -s tests/unit` → **81 项，全部 OK**（1 项在没装 mcp 的机器上 skip）。
 
-### 阶段二 MEP 碰撞（新增 `src/ClashLab/`，纯几何、无需 Blender）
-- 手册说"沙箱无 Blender"→ 核查：本机装了 Blender 5.1.2 但 **`blender.exe` 主程序缺失**（只有 launcher/manifest），无头运行失败。故改用手册等价做法：**纯几何线段最近距分类**（Blender BVH 只是其中一种实现，几何判定等价且更可复现）。
-- `make_fake_shapes.py` 造 8 管段假场景，`s3_clash.py` 分类输出 `clash_result.json`，真实结果**精确命中手册 §3.1 目标**：
-  - hard=1（P-01/T-01，B2 跨系统，中心距 40<Σr 100，gap −60）
-  - clearance=2（D-01/T-02、D-02/T-02，B3 净距不足，中心距 150∈[130,180)，keep=通风/yield=风管）
-  - touch=0 ✓（手册待确认项"接触类是否为 0"→ 本场景 0）
-  - 每对均 `requires_human_decision=true`；同优先级对（P/T）标 `needs_escalation`（不自动定罪/改图）。
-- 分类 B1–B5：B1 同系统硬、B2 跨系统硬、B3 跨系统净距不足、B4 接触/临界、B5 正常。
+### SemanticLayer 基线
+- Python 3.11/3.13 均绿：AST 拦截逃逸、canonical_hash 忽略改名、重力管坡度、房间编译、对抗违规、MCP 适配器语义级。
 
-## ⛔ 本机受阻，需外部真实环境（非待办造假）
+### 阶段一：契约层（不需要 Revit 的部分）
+- `tools/mock_bridge`：**契约级仿真 BridgeServer**（纯标准库）。内部按英尺存储、读侧×0.3048→米、
+  写侧入参按毫米解释 —— 与 C# 侧同构，因此单位断言不会因走 mock 而变松。
+- `tools/mock_bridge/selftest.py`：17 步（token / ping / 401 / /meta 单位 / 分页 /
+  plan 幂等 / hash 敏感 / 错 hash 与缺 hash 400 / 202 + 任务终态 / 越界洞口报 partial / 幂等跳过）。
+- **单位冲突已定案**（原 §C 阻塞项）：对外=公制，读米、写毫米、IFC 米；
+  Revit 内部英尺只是存储层。依据写在 `docs/UNIT-CONTRACT.md`，
+  并由 `/meta` 与响应里的 `units` 块变成机器可读，脚本不再靠记忆断言。
+- **plan_hash 规范化**：旧实现绑 `JsonSerializer.Serialize` 的隐式行为，跨语言复现不了。
+  现在改成显式规范 **PBH2**（`docs/PLAN-HASH-CONTRACT.md`），
+  共享向量 `contracts/plan_hash_golden.json`（11 条）由 Python 与 C# 同时断言。
+- 顺手修掉两个会让验收"假绿"的缺陷：ps1 的 `-SkipHttpErrorCheck`（PowerShell 5.1 不认，
+  被 catch 成 PASS）、单位步骤写死 `$true`（永不失败）。见 `docs/REVIEW-NOTES.md`。
+- 响应 JSON 键大小写统一为 camelCase（`Models.cs` 加 `JsonPropertyName`）：
+  真机上 Python 客户端读 `planHash` 会取到 `None` → 两阶段门禁永远 400。已在 MCP 层测试覆盖。
+
+### 阶段二 §3.2：IFC 链路（上一版误记为"受阻"）
+`pip install ifcopenshell` 本机可装（0.9.x，含 `ifcopenshell.geom` 内核），所以不需要 Blender：
+
+```
+python src/IFCPipeline/run_stage2.py
+[1/4] s1      counts={'walls':8,'openings':8,'ducts':2,'pipes':2,'trays':1,'beams':1,'rooms':2,'slabs':1,'blockers':0,'majors':1}
+[2/4] to_ifc  -> mecha_room.ifc  ~38 KB, 25 实体（schema=IFC4，层级 1F/2F）
+[3/4] s2      -> mecha_room.shapes.json  内核交叉核对 25 件，不一致 0 处
+[4/4] s3      -> mecha_room.clash.json  hard=2 / clearance=1 / touch=1（B2=2,B3=1,B4=1）
+```
+
+对账方式是"两条独立路径"：Python 解析几何 vs IfcOpenShell C++ 内核重算体积/包围盒。
+它当场抓出 4 个真缺陷（`IfcBlock` 用中心定位、旋转墙尺寸轴向反、标高叠加两次、mcp 2.x 改名），
+细节与已知边界写在 `docs/PHASE-2-IFC.md`。
+
+### 阶段二 MEP 碰撞（上版已入库，本次修正一处逻辑）
+- `make_fake_shapes.py` + `s3_clash.py` 仍复现手册 §3.1：hard=1 / clearance=2 / touch=0。
+- 但 **touch 分支原本不可达**（判定顺序把 clearance 写在 touch 前，`d==r` 必落在 clearance），
+  手册"接触类是否为 0"其实是这个 bug 的表象。改为 hard→touch→clearance 后，
+  假场景结果不变，而新例子能真正报出 B4=1。
+
+### 阶段二/§4 加固台架
+- `tools/probes/sandbox_probes.py`：21 条对抗探针真实执行 ——
+  **blocked=18 / passed_ok=1 / unbounded=2 / leaked=0 / timeout=0**。
+  `leaked=0` 才是这条链路的合格线；两条 `unbounded` 是已知事实：白名单不限制迭代规模（DoS 面）。
+- `tools/bench/bench.py`：可插拔 backend 的 DSL 生成台架。默认 `rules`（确定性、离线）
+  在 3 个任务上 `pass_rate=1.0`；`--selftest` 会先证明评分器会把坏样本判 FAIL（否则 1.0 没意义）。
+  接 LLM 用 `--backend llm --llm-command <脚本>`：stdin 收需求、stdout 出 DSL。
+
+## ⛔ 仍然受阻 / 未验证（需要外部真实环境）
 
 ### 阶段一 Windows/Revit 编译联调
-- `dotnet` 在本机**只有运行时、无 SDK**；且 `RevitApiPath`（Revit 2024 的 RevitAPI.dll/RevitAPIUI.dll）**不存在** → `dotnet build`/`dotnet test` 无法进行。
-- 需：装了 .NET SDK + Autodesk Revit 2022–2026 的 Windows 机器。验收按手册 §2：`/ping` 返回 ok、`/list_walls` 墙长单位为"尺"、`place_openings(dry_run=True)` 取 plan_hash 再 `dry_run=False` 同 hash。
+本机 `dotnet --list-sdks` 没有 SDK，`RevitApiPath` 指向的 `RevitAPI.dll` 也不存在 →
+**C# 侧一行都没编译过**。已做两道离线防线：
+golden 向量的文本一致性断言（`tests/unit/test_plan_hash_contract.py`）、
+以及 `TestPlanHash.cs`（Windows 上跑）。
+`docs/REVIEW-NOTES.md` 还列了一条只能靠日志确认的可疑点：`App.cs` 用 `sender is UIApplication`
+取 UI 入口，而 `Idling` 的 sender 类型我无法在沙箱证实 —— 若它不是 `UIApplication`，
+表现就是"装了插件但 /ping 连不上"。我没有改它，因为不想把猜测写成事实。
 
-### 阶段二真实 IFC（§3.2，s1_compile/to_ifc/s2_shapes）
-- 需 `ifcopenshell`（未装、3.14 下大概率无轮子；应在 3.11 装）+ 真实 model.json/图纸 DSL。当前 `dsl_compiler.py` 已具备 compile_dsl/validator，但 s1_compile.py / to_ifc.py / s2_shapes.py 尚**未在仓库中**，属待编写脚本。
+### 未接线的功能（不是 mock 的缺口）
+真实 BridgeServer 的路由只有
+`/ping /meta /capabilities /list_levels /list_walls /place_openings/{plan,execute} /task/{id} /export* /ws`。
+`BulkDeleteExecutor`、`BulkUpdateExecutor`、`RollbackExecutor` 全仓无调用点 → 批量删除/改参/回滚
+**目前只有类没有端点**。`/meta` 用 `unroutedInRealServer` 自报，避免有人以为 mock 少了功能。
 
-### 手册 §4 加固清单（bench.py/probes.py/TypeMapping/region/TaskHistoryDb/ExportService）
-- TaskHistoryDb.cs、ExportService.cs 在仓库里（待 dotnet 侧验证）；LLM 基准 bench/probes、族映射、region 生成器为待开发。
+## 复现命令
 
-## 结论
-可跨平台验证的部分（语义层 + 碰撞几何分类）已**真实跑通并复现手册数值**；依赖 Revit/.NET-SDK/ifcopenshell/真Blender 的部分**明确受阻**，需在对应真实环境执行，我没有伪造其结果。碰撞分类器与场景已入库，可在任何 Python 3.11 环境一键复跑。
+```bash
+python3 -m unittest discover -s tests/unit -v        # 81 项
+python3 tools/mock_bridge/selftest.py --commit       # 契约自检（无需 Revit）
+python3 tools/verify_revit/mcp_smoke.py --serve-mock # MCP 客户端路径
+python3 src/IFCPipeline/run_stage2.py                # 阶段二 IFC 全链
+python3 tools/probes/sandbox_probes.py --with-resource
+python3 tools/bench/bench.py --selftest && python3 tools/bench/bench.py
+```

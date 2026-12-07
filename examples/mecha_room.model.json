@@ -1,0 +1,658 @@
+{
+ "schema_version": 1,
+ "source": "examples/mecha_room.dsl",
+ "model": {
+  "meta": {
+   "name": "机电机房-示例",
+   "unit": "mm",
+   "code": [
+    "GB 50016-2014(2018)",
+    "GB 50096-2011",
+    "GB/T 50001"
+   ]
+  },
+  "levels": {
+   "1F": {
+    "elevation": 0.0,
+    "height": 4000.0
+   },
+   "2F": {
+    "elevation": 4000.0,
+    "height": 4000.0
+   }
+  },
+  "axes": {
+   "A": [
+    0.0,
+    null
+   ],
+   "B": [
+    3000.0,
+    null
+   ],
+   "C": [
+    15000.0,
+    null
+   ],
+   "1": [
+    null,
+    0.0
+   ],
+   "2": [
+    null,
+    3000.0
+   ],
+   "3": [
+    null,
+    9000.0
+   ]
+  },
+  "elements": [
+   {
+    "type": "wall",
+    "mark": "W-A",
+    "level": "1F",
+    "start": [
+     0.0,
+     0.0
+    ],
+    "end": [
+     3000.0,
+     0.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [
+     {
+      "mark": "D-01",
+      "type": "door",
+      "dist": 800.0,
+      "sill": 0.0,
+      "width": 1000.0,
+      "height": 2100.0,
+      "family": "M1021"
+     }
+    ],
+    "len": 3000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-B",
+    "level": "1F",
+    "start": [
+     3000.0,
+     0.0
+    ],
+    "end": [
+     15000.0,
+     0.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [
+     {
+      "mark": "N-01",
+      "type": "window",
+      "dist": 1500.0,
+      "sill": 900.0,
+      "width": 1500.0,
+      "height": 1500.0,
+      "family": "C1515"
+     }
+    ],
+    "len": 12000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-C",
+    "level": "1F",
+    "start": [
+     15000.0,
+     0.0
+    ],
+    "end": [
+     15000.0,
+     9000.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [
+     {
+      "mark": "D-03",
+      "type": "door",
+      "dist": 1500.0,
+      "sill": 0.0,
+      "width": 1200.0,
+      "height": 2100.0,
+      "family": "M1221"
+     },
+     {
+      "mark": "N-03",
+      "type": "window",
+      "dist": 6000.0,
+      "sill": 900.0,
+      "width": 1800.0,
+      "height": 1200.0,
+      "family": "C1812"
+     }
+    ],
+    "len": 9000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-D",
+    "level": "1F",
+    "start": [
+     15000.0,
+     9000.0
+    ],
+    "end": [
+     3000.0,
+     9000.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [
+     {
+      "mark": "N-02",
+      "type": "window",
+      "dist": 1000.0,
+      "sill": 900.0,
+      "width": 1000.0,
+      "height": 1000.0,
+      "family": "C1010"
+     }
+    ],
+    "len": 12000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-E",
+    "level": "1F",
+    "start": [
+     3000.0,
+     9000.0
+    ],
+    "end": [
+     0.0,
+     9000.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [],
+    "len": 3000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-F",
+    "level": "1F",
+    "start": [
+     0.0,
+     9000.0
+    ],
+    "end": [
+     0.0,
+     0.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [
+     {
+      "mark": "N-04",
+      "type": "window",
+      "dist": 1200.0,
+      "sill": 900.0,
+      "width": 1500.0,
+      "height": 1500.0,
+      "family": "C1515"
+     },
+     {
+      "mark": "N-05",
+      "type": "window",
+      "dist": 4900.0,
+      "sill": 900.0,
+      "width": 1800.0,
+      "height": 1200.0,
+      "family": "C1812"
+     }
+    ],
+    "len": 9000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-G",
+    "level": "1F",
+    "start": [
+     3000.0,
+     0.0
+    ],
+    "end": [
+     3000.0,
+     9000.0
+    ],
+    "thickness": 100.0,
+    "material": "AAC-A5.0",
+    "structural": false,
+    "openings": [
+     {
+      "mark": "D-02",
+      "type": "door",
+      "dist": 1500.0,
+      "sill": 0.0,
+      "width": 900.0,
+      "height": 2100.0,
+      "family": "M0921"
+     }
+    ],
+    "len": 9000.0
+   },
+   {
+    "type": "wall",
+    "mark": "W-H",
+    "level": "2F",
+    "start": [
+     0.0,
+     0.0
+    ],
+    "end": [
+     15000.0,
+     0.0
+    ],
+    "thickness": 200.0,
+    "material": "MU10-brick",
+    "structural": false,
+    "openings": [],
+    "len": 15000.0
+   },
+   {
+    "type": "slab",
+    "mark": "S-1F",
+    "level": "1F",
+    "thickness": 150.0,
+    "material": "C30"
+   },
+   {
+    "type": "duct",
+    "mark": "D-101",
+    "system": "SF",
+    "from_pt": [
+     500.0,
+     500.0,
+     3200.0
+    ],
+    "to_pt": [
+     7000.0,
+     500.0,
+     3200.0
+    ],
+    "len": 6500.0,
+    "size": [
+     400.0,
+     320.0
+    ],
+    "insulation": 25.0
+   },
+   {
+    "type": "duct",
+    "mark": "D-102",
+    "system": "EF",
+    "from_pt": [
+     7000.0,
+     500.0,
+     3250.0
+    ],
+    "to_pt": [
+     7000.0,
+     3500.0,
+     3250.0
+    ],
+    "len": 3000.0,
+    "size": [
+     500.0,
+     400.0
+    ],
+    "insulation": 25.0
+   },
+   {
+    "type": "pipe",
+    "mark": "P-201",
+    "system": "CHW",
+    "from_pt": [
+     13000.0,
+     400.0,
+     3355.0
+    ],
+    "to_pt": [
+     13000.0,
+     3500.0,
+     3355.0
+    ],
+    "len": 3100.0,
+    "diameter": 89.0,
+    "insulation": 30.0,
+    "slope": 0.0
+   },
+   {
+    "type": "pipe",
+    "mark": "P-202",
+    "system": "SE",
+    "from_pt": [
+     500.0,
+     7500.0,
+     3048.0
+    ],
+    "to_pt": [
+     3500.0,
+     7500.0,
+     2952.0
+    ],
+    "len": 3001.535606985198,
+    "diameter": 110.0,
+    "insulation": 0.0,
+    "slope": 0.032
+   },
+   {
+    "type": "tray",
+    "mark": "T-301",
+    "system": "EL",
+    "from_pt": [
+     500.0,
+     1200.0,
+     3675.0
+    ],
+    "to_pt": [
+     14000.0,
+     1200.0,
+     3675.0
+    ],
+    "len": 13500.0,
+    "size": [
+     300.0,
+     100.0
+    ],
+    "insulation": 0.0
+   },
+   {
+    "type": "beam",
+    "mark": "B-401",
+    "system": "STR",
+    "from_pt": [
+     0.0,
+     2000.0,
+     3500.0
+    ],
+    "to_pt": [
+     9000.0,
+     2000.0,
+     3500.0
+    ],
+    "len": 9000.0,
+    "size": [
+     300.0,
+     500.0
+    ]
+   }
+  ],
+  "rooms": [
+   {
+    "name": "R-HALL",
+    "bounded_by": [
+     "W-A",
+     "W-G",
+     "W-E",
+     "W-F"
+    ],
+    "min_area": 5.0,
+    "wfr_min": 0.14285714285714285
+   },
+   {
+    "name": "R-MACHINE",
+    "bounded_by": [
+     "W-G",
+     "W-B",
+     "W-C",
+     "W-D"
+    ],
+    "min_area": 4.0,
+    "wfr_min": 0.14285714285714285
+   }
+  ]
+ },
+ "semantic_hash": "6daf62ea37b8738f",
+ "opening_plan_hash": "b1957ca7cbcfd76c",
+ "issues": [
+  {
+   "item": "房间 R-MACHINE 窗地比",
+   "measured": 0.052,
+   "required": 0.14285714285714285,
+   "severity": "major",
+   "note": "窗地面积比不足",
+   "code_ref": "GB 50096-2011",
+   "requires_human_decision": true
+  }
+ ],
+ "counts": {
+  "levels": 2,
+  "axes": 6,
+  "elements": 15,
+  "walls": 8,
+  "ducts": 2,
+  "pipes": 2,
+  "trays": 1,
+  "beams": 1,
+  "rooms": 2,
+  "openings": 8,
+  "blockers": 0,
+  "majors": 1
+ },
+ "revit_plan": {
+  "project": "机电机房-示例",
+  "walls": [
+   {
+    "mark": "W-A",
+    "level": "1F",
+    "start_mm": [
+     0.0,
+     0.0
+    ],
+    "end_mm": [
+     3000.0,
+     0.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   },
+   {
+    "mark": "W-B",
+    "level": "1F",
+    "start_mm": [
+     3000.0,
+     0.0
+    ],
+    "end_mm": [
+     15000.0,
+     0.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   },
+   {
+    "mark": "W-C",
+    "level": "1F",
+    "start_mm": [
+     15000.0,
+     0.0
+    ],
+    "end_mm": [
+     15000.0,
+     9000.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   },
+   {
+    "mark": "W-D",
+    "level": "1F",
+    "start_mm": [
+     15000.0,
+     9000.0
+    ],
+    "end_mm": [
+     3000.0,
+     9000.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   },
+   {
+    "mark": "W-E",
+    "level": "1F",
+    "start_mm": [
+     3000.0,
+     9000.0
+    ],
+    "end_mm": [
+     0.0,
+     9000.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   },
+   {
+    "mark": "W-F",
+    "level": "1F",
+    "start_mm": [
+     0.0,
+     9000.0
+    ],
+    "end_mm": [
+     0.0,
+     0.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   },
+   {
+    "mark": "W-G",
+    "level": "1F",
+    "start_mm": [
+     3000.0,
+     0.0
+    ],
+    "end_mm": [
+     3000.0,
+     9000.0
+    ],
+    "thickness_mm": 100.0,
+    "material": "AAC-A5.0",
+    "structural": false
+   },
+   {
+    "mark": "W-H",
+    "level": "2F",
+    "start_mm": [
+     0.0,
+     0.0
+    ],
+    "end_mm": [
+     15000.0,
+     0.0
+    ],
+    "thickness_mm": 200.0,
+    "material": "MU10-brick",
+    "structural": false
+   }
+  ],
+  "openings": [
+   {
+    "wallMark": "W-A",
+    "wallId": 0,
+    "distFromStart": 800.0,
+    "sillHeight": 0.0,
+    "category": "Doors",
+    "typeName": "M1021",
+    "mark": "D-01"
+   },
+   {
+    "wallMark": "W-B",
+    "wallId": 0,
+    "distFromStart": 1500.0,
+    "sillHeight": 900.0,
+    "category": "Windows",
+    "typeName": "C1515",
+    "mark": "N-01"
+   },
+   {
+    "wallMark": "W-C",
+    "wallId": 0,
+    "distFromStart": 1500.0,
+    "sillHeight": 0.0,
+    "category": "Doors",
+    "typeName": "M1221",
+    "mark": "D-03"
+   },
+   {
+    "wallMark": "W-C",
+    "wallId": 0,
+    "distFromStart": 6000.0,
+    "sillHeight": 900.0,
+    "category": "Windows",
+    "typeName": "C1812",
+    "mark": "N-03"
+   },
+   {
+    "wallMark": "W-D",
+    "wallId": 0,
+    "distFromStart": 1000.0,
+    "sillHeight": 900.0,
+    "category": "Windows",
+    "typeName": "C1010",
+    "mark": "N-02"
+   },
+   {
+    "wallMark": "W-F",
+    "wallId": 0,
+    "distFromStart": 1200.0,
+    "sillHeight": 900.0,
+    "category": "Windows",
+    "typeName": "C1515",
+    "mark": "N-04"
+   },
+   {
+    "wallMark": "W-F",
+    "wallId": 0,
+    "distFromStart": 4900.0,
+    "sillHeight": 900.0,
+    "category": "Windows",
+    "typeName": "C1812",
+    "mark": "N-05"
+   },
+   {
+    "wallMark": "W-G",
+    "wallId": 0,
+    "distFromStart": 1500.0,
+    "sillHeight": 0.0,
+    "category": "Doors",
+    "typeName": "M0921",
+    "mark": "D-02"
+   }
+  ],
+  "counts": {
+   "walls": 8,
+   "openings": 8
+  },
+  "plan_hash": "f79c7d30fff214ff"
+ }
+}

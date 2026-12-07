@@ -9,7 +9,22 @@ token.txt
 TaskHistory.db
 shapes.pkl
 *.ifc
+# examples 里的 IFC 是交接证据（~40KB），要跟着仓库走
+!examples/*.ifc
 
 .venv/
 .venv311/
 *.db
+
+# 阶段二产物：默认不入库（随时可用 `python src/IFCPipeline/run_stage2.py` 复跑）；
+# 但 examples/ 那一份是本次交接的实测证据，保留。
+*.shapes.json
+*.model.json
+*.clash.json
+!examples/*.shapes.json
+!examples/*.model.json
+!examples/*.clash.json
+bench_result.json
+probe_result.json
+verify_revit_*.json
+/tmp/

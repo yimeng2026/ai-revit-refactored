@@ -1,0 +1,10 @@
+{
+ "id": "corridor_2room",
+ "requirement": "走廊式布局，柱距 4500，2 间房间，每间 1 个门",
+ "expected": {
+  "axes": 5,
+  "walls": 8,
+  "rooms": 2,
+  "openings": 2
+ }
+}

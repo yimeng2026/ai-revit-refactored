@@ -1,0 +1,2227 @@
+{
+ "schema": "ai-revit.shapes/1",
+ "units": "mm",
+ "up_axis": "Z",
+ "generator": "src/IFCPipeline/s2_shapes.py",
+ "source_project": "机电机房-示例",
+ "semantic_hash": null,
+ "project_units": {
+  "semantic_model": "mm",
+  "shapes": "mm",
+  "ifc": "m",
+  "bridge_read": "m",
+  "bridge_write": "mm",
+  "revit_internal": "ft"
+ },
+ "counts": {
+  "walls": 8,
+  "tubes": 6,
+  "rooms": 2,
+  "slabs": 1,
+  "openings": 8
+ },
+ "bbox": {
+  "min": [
+   0.0,
+   0.0,
+   -150.0
+  ],
+  "max": [
+   15000.0,
+   9000.0,
+   4000.0
+  ],
+  "size": [
+   15000.0,
+   9000.0,
+   4150.0
+  ]
+ },
+ "volume_mm3": {
+  "walls_gross": 54000000000.0,
+  "walls_void": 3077000000.0,
+  "walls_net": 50923000000.0,
+  "tubes": 3662328083.0318074,
+  "slabs": 20250000000.0
+ },
+ "mep_systems": [
+  "CHW",
+  "EF",
+  "EL",
+  "SE",
+  "SF",
+  "STR"
+ ],
+ "solids": [
+  {
+   "kind": "wall",
+   "mark": "W-A",
+   "solid": "box",
+   "center": [
+    1500.0,
+    0.0,
+    2000.0
+   ],
+   "size_mm": [
+    3000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": 0.0,
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "volume_mm3": 1980000000.0,
+   "gross_volume_mm3": 2400000000.0,
+   "void_volume_mm3": 420000000.0,
+   "material": "MU10-brick",
+   "level": "1F",
+   "cuts": [
+    {
+     "mark": "D-01",
+     "type": "door",
+     "family": "M1021",
+     "dist_mm": 800.0,
+     "sill_mm": 0.0,
+     "width_mm": 1000.0,
+     "height_mm": 2100.0,
+     "center": [
+      1300.0,
+      0.0,
+      1050.0
+     ],
+     "volume_mm3": 420000000.0
+    }
+   ]
+  },
+  {
+   "kind": "wall",
+   "mark": "W-B",
+   "solid": "box",
+   "center": [
+    9000.0,
+    0.0,
+    2000.0
+   ],
+   "size_mm": [
+    12000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": 0.0,
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "volume_mm3": 9150000000.0,
+   "gross_volume_mm3": 9600000000.0,
+   "void_volume_mm3": 450000000.0,
+   "material": "MU10-brick",
+   "level": "1F",
+   "cuts": [
+    {
+     "mark": "N-01",
+     "type": "window",
+     "family": "C1515",
+     "dist_mm": 1500.0,
+     "sill_mm": 900.0,
+     "width_mm": 1500.0,
+     "height_mm": 1500.0,
+     "center": [
+      5250.0,
+      0.0,
+      1650.0
+     ],
+     "volume_mm3": 450000000.0
+    }
+   ]
+  },
+  {
+   "kind": "wall",
+   "mark": "W-C",
+   "solid": "box",
+   "center": [
+    15000.0,
+    4500.0,
+    2000.0
+   ],
+   "size_mm": [
+    9000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": 1.5707963267948966,
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "volume_mm3": 6264000000.0,
+   "gross_volume_mm3": 7200000000.0,
+   "void_volume_mm3": 936000000.0,
+   "material": "MU10-brick",
+   "level": "1F",
+   "cuts": [
+    {
+     "mark": "D-03",
+     "type": "door",
+     "family": "M1221",
+     "dist_mm": 1500.0,
+     "sill_mm": 0.0,
+     "width_mm": 1200.0,
+     "height_mm": 2100.0,
+     "center": [
+      15000.0,
+      2100.0,
+      1050.0
+     ],
+     "volume_mm3": 504000000.0
+    },
+    {
+     "mark": "N-03",
+     "type": "window",
+     "family": "C1812",
+     "dist_mm": 6000.0,
+     "sill_mm": 900.0,
+     "width_mm": 1800.0,
+     "height_mm": 1200.0,
+     "center": [
+      15000.0,
+      6900.0,
+      1500.0
+     ],
+     "volume_mm3": 432000000.0
+    }
+   ]
+  },
+  {
+   "kind": "wall",
+   "mark": "W-D",
+   "solid": "box",
+   "center": [
+    9000.0,
+    9000.0,
+    2000.0
+   ],
+   "size_mm": [
+    12000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": 3.141592653589793,
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "volume_mm3": 9400000000.0,
+   "gross_volume_mm3": 9600000000.0,
+   "void_volume_mm3": 200000000.0,
+   "material": "MU10-brick",
+   "level": "1F",
+   "cuts": [
+    {
+     "mark": "N-02",
+     "type": "window",
+     "family": "C1010",
+     "dist_mm": 1000.0,
+     "sill_mm": 900.0,
+     "width_mm": 1000.0,
+     "height_mm": 1000.0,
+     "center": [
+      13500.0,
+      9000.0,
+      1400.0
+     ],
+     "volume_mm3": 200000000.0
+    }
+   ]
+  },
+  {
+   "kind": "wall",
+   "mark": "W-E",
+   "solid": "box",
+   "center": [
+    1500.0,
+    9000.0,
+    2000.0
+   ],
+   "size_mm": [
+    3000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": 3.141592653589793,
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "volume_mm3": 2400000000.0,
+   "gross_volume_mm3": 2400000000.0,
+   "void_volume_mm3": 0,
+   "material": "MU10-brick",
+   "level": "1F",
+   "cuts": []
+  },
+  {
+   "kind": "wall",
+   "mark": "W-F",
+   "solid": "box",
+   "center": [
+    0.0,
+    4500.0,
+    2000.0
+   ],
+   "size_mm": [
+    9000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": -1.5707963267948966,
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "volume_mm3": 6318000000.0,
+   "gross_volume_mm3": 7200000000.0,
+   "void_volume_mm3": 882000000.0,
+   "material": "MU10-brick",
+   "level": "1F",
+   "cuts": [
+    {
+     "mark": "N-04",
+     "type": "window",
+     "family": "C1515",
+     "dist_mm": 1200.0,
+     "sill_mm": 900.0,
+     "width_mm": 1500.0,
+     "height_mm": 1500.0,
+     "center": [
+      0.0,
+      7050.0,
+      1650.0
+     ],
+     "volume_mm3": 450000000.0
+    },
+    {
+     "mark": "N-05",
+     "type": "window",
+     "family": "C1812",
+     "dist_mm": 4900.0,
+     "sill_mm": 900.0,
+     "width_mm": 1800.0,
+     "height_mm": 1200.0,
+     "center": [
+      0.0,
+      3200.0,
+      1500.0
+     ],
+     "volume_mm3": 432000000.0
+    }
+   ]
+  },
+  {
+   "kind": "wall",
+   "mark": "W-G",
+   "solid": "box",
+   "center": [
+    3000.0,
+    4500.0,
+    2000.0
+   ],
+   "size_mm": [
+    9000.0,
+    100.0,
+    4000.0
+   ],
+   "angle_rad": 1.5707963267948966,
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "volume_mm3": 3411000000.0,
+   "gross_volume_mm3": 3600000000.0,
+   "void_volume_mm3": 189000000.0,
+   "material": "AAC-A5.0",
+   "level": "1F",
+   "cuts": [
+    {
+     "mark": "D-02",
+     "type": "door",
+     "family": "M0921",
+     "dist_mm": 1500.0,
+     "sill_mm": 0.0,
+     "width_mm": 900.0,
+     "height_mm": 2100.0,
+     "center": [
+      3000.0,
+      1950.0,
+      1050.0
+     ],
+     "volume_mm3": 189000000.0
+    }
+   ]
+  },
+  {
+   "kind": "wall",
+   "mark": "W-H",
+   "solid": "box",
+   "center": [
+    7500.0,
+    0.0,
+    6000.0
+   ],
+   "size_mm": [
+    15000.0,
+    200.0,
+    4000.0
+   ],
+   "angle_rad": 0.0,
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "volume_mm3": 12000000000.0,
+   "gross_volume_mm3": 12000000000.0,
+   "void_volume_mm3": 0,
+   "material": "MU10-brick",
+   "level": "2F",
+   "cuts": []
+  },
+  {
+   "kind": "duct",
+   "mark": "D-101",
+   "solid": "prism",
+   "a": [
+    500.0,
+    500.0,
+    3200.0
+   ],
+   "b": [
+    7000.0,
+    500.0,
+    3200.0
+   ],
+   "radius_mm": 225.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 450.0,
+    "height_mm": 370.0
+   },
+   "volume_mm3": 1082250000.0,
+   "system": "SF",
+   "level": "1F"
+  },
+  {
+   "kind": "duct",
+   "mark": "D-102",
+   "solid": "prism",
+   "a": [
+    7000.0,
+    500.0,
+    3250.0
+   ],
+   "b": [
+    7000.0,
+    3500.0,
+    3250.0
+   ],
+   "radius_mm": 275.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 550.0,
+    "height_mm": 450.0
+   },
+   "volume_mm3": 742500000.0,
+   "system": "EF",
+   "level": "1F"
+  },
+  {
+   "kind": "pipe",
+   "mark": "P-201",
+   "solid": "cylinder",
+   "a": [
+    13000.0,
+    400.0,
+    3355.0
+   ],
+   "b": [
+    13000.0,
+    3500.0,
+    3355.0
+   ],
+   "radius_mm": 74.5,
+   "section": {
+    "shape": "circle",
+    "diameter_mm": 149.0,
+    "width_mm": 149.0,
+    "height_mm": 149.0
+   },
+   "volume_mm3": 54053536.339318916,
+   "system": "CHW",
+   "level": "1F"
+  },
+  {
+   "kind": "pipe",
+   "mark": "P-202",
+   "solid": "cylinder",
+   "a": [
+    500.0,
+    7500.0,
+    3048.0
+   ],
+   "b": [
+    3500.0,
+    7500.0,
+    2952.0
+   ],
+   "radius_mm": 55.0,
+   "section": {
+    "shape": "circle",
+    "diameter_mm": 110.0,
+    "width_mm": 110.0,
+    "height_mm": 110.0
+   },
+   "volume_mm3": 28524546.692488458,
+   "system": "SE",
+   "level": "1F"
+  },
+  {
+   "kind": "tray",
+   "mark": "T-301",
+   "solid": "prism",
+   "a": [
+    500.0,
+    1200.0,
+    3675.0
+   ],
+   "b": [
+    14000.0,
+    1200.0,
+    3675.0
+   ],
+   "radius_mm": 150.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 300.0,
+    "height_mm": 100.0
+   },
+   "volume_mm3": 405000000.0,
+   "system": "EL",
+   "level": "1F"
+  },
+  {
+   "kind": "beam",
+   "mark": "B-401",
+   "solid": "prism",
+   "a": [
+    0.0,
+    2000.0,
+    3500.0
+   ],
+   "b": [
+    9000.0,
+    2000.0,
+    3500.0
+   ],
+   "radius_mm": 250.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 300.0,
+    "height_mm": 500.0
+   },
+   "volume_mm3": 1350000000.0,
+   "system": "STR",
+   "level": "1F"
+  },
+  {
+   "kind": "room",
+   "mark": "R-HALL",
+   "solid": "prism",
+   "aabb": {
+    "min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     3000.0,
+     9000.0,
+     4000.0
+    ]
+   },
+   "ring": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3000.0,
+     0.0
+    ],
+    [
+     3000.0,
+     9000.0
+    ],
+    [
+     0.0,
+     9000.0
+    ]
+   ],
+   "closed": true,
+   "volume_mm3": 108000000000.0,
+   "footprint_area_mm2": 27000000.0
+  },
+  {
+   "kind": "room",
+   "mark": "R-MACHINE",
+   "solid": "prism",
+   "aabb": {
+    "min": [
+     3000.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     15000.0,
+     9000.0,
+     4000.0
+    ]
+   },
+   "ring": [
+    [
+     3000.0,
+     0.0
+    ],
+    [
+     3000.0,
+     9000.0
+    ],
+    [
+     15000.0,
+     9000.0
+    ],
+    [
+     15000.0,
+     0.0
+    ]
+   ],
+   "closed": true,
+   "volume_mm3": 432000000000.0,
+   "footprint_area_mm2": 108000000.0
+  },
+  {
+   "kind": "slab",
+   "mark": "S-1F",
+   "solid": "box",
+   "aabb": {
+    "min": [
+     0.0,
+     0.0,
+     -150.0
+    ],
+    "max": [
+     15000.0,
+     9000.0,
+     0.0
+    ]
+   },
+   "volume_mm3": 20250000000.0,
+   "material": "C30",
+   "level": "1F"
+  },
+  {
+   "kind": "door",
+   "mark": "D-01",
+   "solid": "box",
+   "center": [
+    1300.0,
+    0.0,
+    1050.0
+   ],
+   "angle_rad": 0.0,
+   "size_mm": [
+    1000.0,
+    200.0,
+    2100.0
+   ],
+   "volume_mm3": 420000000.0,
+   "host_wall": "W-A",
+   "distFromStart_mm": 800.0,
+   "sill_mm": 0.0,
+   "family": "M1021",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "window",
+   "mark": "N-01",
+   "solid": "box",
+   "center": [
+    5250.0,
+    0.0,
+    1650.0
+   ],
+   "angle_rad": 0.0,
+   "size_mm": [
+    1500.0,
+    200.0,
+    1500.0
+   ],
+   "volume_mm3": 450000000.0,
+   "host_wall": "W-B",
+   "distFromStart_mm": 1500.0,
+   "sill_mm": 900.0,
+   "family": "C1515",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "door",
+   "mark": "D-03",
+   "solid": "box",
+   "center": [
+    15000.0,
+    2100.0,
+    1050.0
+   ],
+   "angle_rad": 1.5707963267948966,
+   "size_mm": [
+    1200.0,
+    200.0,
+    2100.0
+   ],
+   "volume_mm3": 504000000.0,
+   "host_wall": "W-C",
+   "distFromStart_mm": 1500.0,
+   "sill_mm": 0.0,
+   "family": "M1221",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "window",
+   "mark": "N-03",
+   "solid": "box",
+   "center": [
+    15000.0,
+    6900.0,
+    1500.0
+   ],
+   "angle_rad": 1.5707963267948966,
+   "size_mm": [
+    1800.0,
+    200.0,
+    1200.0
+   ],
+   "volume_mm3": 432000000.0,
+   "host_wall": "W-C",
+   "distFromStart_mm": 6000.0,
+   "sill_mm": 900.0,
+   "family": "C1812",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "window",
+   "mark": "N-02",
+   "solid": "box",
+   "center": [
+    13500.0,
+    9000.0,
+    1400.0
+   ],
+   "angle_rad": 3.141592653589793,
+   "size_mm": [
+    1000.0,
+    200.0,
+    1000.0
+   ],
+   "volume_mm3": 200000000.0,
+   "host_wall": "W-D",
+   "distFromStart_mm": 1000.0,
+   "sill_mm": 900.0,
+   "family": "C1010",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "window",
+   "mark": "N-04",
+   "solid": "box",
+   "center": [
+    0.0,
+    7050.0,
+    1650.0
+   ],
+   "angle_rad": -1.5707963267948966,
+   "size_mm": [
+    1500.0,
+    200.0,
+    1500.0
+   ],
+   "volume_mm3": 450000000.0,
+   "host_wall": "W-F",
+   "distFromStart_mm": 1200.0,
+   "sill_mm": 900.0,
+   "family": "C1515",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "window",
+   "mark": "N-05",
+   "solid": "box",
+   "center": [
+    0.0,
+    3200.0,
+    1500.0
+   ],
+   "angle_rad": -1.5707963267948966,
+   "size_mm": [
+    1800.0,
+    200.0,
+    1200.0
+   ],
+   "volume_mm3": 432000000.0,
+   "host_wall": "W-F",
+   "distFromStart_mm": 4900.0,
+   "sill_mm": 900.0,
+   "family": "C1812",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  },
+  {
+   "kind": "door",
+   "mark": "D-02",
+   "solid": "box",
+   "center": [
+    3000.0,
+    1950.0,
+    1050.0
+   ],
+   "angle_rad": 1.5707963267948966,
+   "size_mm": [
+    900.0,
+    100.0,
+    2100.0
+   ],
+   "volume_mm3": 189000000.0,
+   "host_wall": "W-G",
+   "distFromStart_mm": 1500.0,
+   "sill_mm": 0.0,
+   "family": "M0921",
+   "level": "1F",
+   "note": "洞口体积=从宿主墙扣除的材料体积"
+  }
+ ],
+ "walls": [
+  {
+   "mark": "W-A",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    3000.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "length_mm": 3000.0,
+   "angle_rad": 0.0,
+   "thickness_mm": 200.0,
+   "center": [
+    1500.0,
+    0.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 2400000000.0,
+   "void_volume_mm3": 420000000.0,
+   "volume_mm3": 1980000000.0,
+   "cuts": [
+    {
+     "mark": "D-01",
+     "type": "door",
+     "family": "M1021",
+     "dist_mm": 800.0,
+     "sill_mm": 0.0,
+     "width_mm": 1000.0,
+     "height_mm": 2100.0,
+     "center": [
+      1300.0,
+      0.0,
+      1050.0
+     ],
+     "volume_mm3": 420000000.0
+    }
+   ]
+  },
+  {
+   "mark": "W-B",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    3000.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    15000.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "length_mm": 12000.0,
+   "angle_rad": 0.0,
+   "thickness_mm": 200.0,
+   "center": [
+    9000.0,
+    0.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 9600000000.0,
+   "void_volume_mm3": 450000000.0,
+   "volume_mm3": 9150000000.0,
+   "cuts": [
+    {
+     "mark": "N-01",
+     "type": "window",
+     "family": "C1515",
+     "dist_mm": 1500.0,
+     "sill_mm": 900.0,
+     "width_mm": 1500.0,
+     "height_mm": 1500.0,
+     "center": [
+      5250.0,
+      0.0,
+      1650.0
+     ],
+     "volume_mm3": 450000000.0
+    }
+   ]
+  },
+  {
+   "mark": "W-C",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    15000.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    15000.0,
+    9000.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length_mm": 9000.0,
+   "angle_rad": 1.5707963267948966,
+   "thickness_mm": 200.0,
+   "center": [
+    15000.0,
+    4500.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 7200000000.0,
+   "void_volume_mm3": 936000000.0,
+   "volume_mm3": 6264000000.0,
+   "cuts": [
+    {
+     "mark": "D-03",
+     "type": "door",
+     "family": "M1221",
+     "dist_mm": 1500.0,
+     "sill_mm": 0.0,
+     "width_mm": 1200.0,
+     "height_mm": 2100.0,
+     "center": [
+      15000.0,
+      2100.0,
+      1050.0
+     ],
+     "volume_mm3": 504000000.0
+    },
+    {
+     "mark": "N-03",
+     "type": "window",
+     "family": "C1812",
+     "dist_mm": 6000.0,
+     "sill_mm": 900.0,
+     "width_mm": 1800.0,
+     "height_mm": 1200.0,
+     "center": [
+      15000.0,
+      6900.0,
+      1500.0
+     ],
+     "volume_mm3": 432000000.0
+    }
+   ]
+  },
+  {
+   "mark": "W-D",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    15000.0,
+    9000.0,
+    0.0
+   ],
+   "end": [
+    3000.0,
+    9000.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "length_mm": 12000.0,
+   "angle_rad": 3.141592653589793,
+   "thickness_mm": 200.0,
+   "center": [
+    9000.0,
+    9000.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 9600000000.0,
+   "void_volume_mm3": 200000000.0,
+   "volume_mm3": 9400000000.0,
+   "cuts": [
+    {
+     "mark": "N-02",
+     "type": "window",
+     "family": "C1010",
+     "dist_mm": 1000.0,
+     "sill_mm": 900.0,
+     "width_mm": 1000.0,
+     "height_mm": 1000.0,
+     "center": [
+      13500.0,
+      9000.0,
+      1400.0
+     ],
+     "volume_mm3": 200000000.0
+    }
+   ]
+  },
+  {
+   "mark": "W-E",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    3000.0,
+    9000.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    9000.0,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "length_mm": 3000.0,
+   "angle_rad": 3.141592653589793,
+   "thickness_mm": 200.0,
+   "center": [
+    1500.0,
+    9000.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 2400000000.0,
+   "void_volume_mm3": 0,
+   "volume_mm3": 2400000000.0,
+   "cuts": []
+  },
+  {
+   "mark": "W-F",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    0.0,
+    9000.0,
+    0.0
+   ],
+   "end": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "normal": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "length_mm": 9000.0,
+   "angle_rad": -1.5707963267948966,
+   "thickness_mm": 200.0,
+   "center": [
+    0.0,
+    4500.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 7200000000.0,
+   "void_volume_mm3": 882000000.0,
+   "volume_mm3": 6318000000.0,
+   "cuts": [
+    {
+     "mark": "N-04",
+     "type": "window",
+     "family": "C1515",
+     "dist_mm": 1200.0,
+     "sill_mm": 900.0,
+     "width_mm": 1500.0,
+     "height_mm": 1500.0,
+     "center": [
+      0.0,
+      7050.0,
+      1650.0
+     ],
+     "volume_mm3": 450000000.0
+    },
+    {
+     "mark": "N-05",
+     "type": "window",
+     "family": "C1812",
+     "dist_mm": 4900.0,
+     "sill_mm": 900.0,
+     "width_mm": 1800.0,
+     "height_mm": 1200.0,
+     "center": [
+      0.0,
+      3200.0,
+      1500.0
+     ],
+     "volume_mm3": 432000000.0
+    }
+   ]
+  },
+  {
+   "mark": "W-G",
+   "kind": "wall",
+   "level": "1F",
+   "elevation_mm": 0.0,
+   "height_mm": 4000.0,
+   "material": "AAC-A5.0",
+   "structural": false,
+   "start": [
+    3000.0,
+    0.0,
+    0.0
+   ],
+   "end": [
+    3000.0,
+    9000.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "length_mm": 9000.0,
+   "angle_rad": 1.5707963267948966,
+   "thickness_mm": 100.0,
+   "center": [
+    3000.0,
+    4500.0,
+    2000.0
+   ],
+   "gross_volume_mm3": 3600000000.0,
+   "void_volume_mm3": 189000000.0,
+   "volume_mm3": 3411000000.0,
+   "cuts": [
+    {
+     "mark": "D-02",
+     "type": "door",
+     "family": "M0921",
+     "dist_mm": 1500.0,
+     "sill_mm": 0.0,
+     "width_mm": 900.0,
+     "height_mm": 2100.0,
+     "center": [
+      3000.0,
+      1950.0,
+      1050.0
+     ],
+     "volume_mm3": 189000000.0
+    }
+   ]
+  },
+  {
+   "mark": "W-H",
+   "kind": "wall",
+   "level": "2F",
+   "elevation_mm": 4000.0,
+   "height_mm": 4000.0,
+   "material": "MU10-brick",
+   "structural": false,
+   "start": [
+    0.0,
+    0.0,
+    4000.0
+   ],
+   "end": [
+    15000.0,
+    0.0,
+    4000.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "length_mm": 15000.0,
+   "angle_rad": 0.0,
+   "thickness_mm": 200.0,
+   "center": [
+    7500.0,
+    0.0,
+    6000.0
+   ],
+   "gross_volume_mm3": 12000000000.0,
+   "void_volume_mm3": 0,
+   "volume_mm3": 12000000000.0,
+   "cuts": []
+  }
+ ],
+ "tubes": [
+  {
+   "mark": "D-101",
+   "kind": "duct",
+   "system": "SF",
+   "level": "1F",
+   "a": [
+    500.0,
+    500.0,
+    3200.0
+   ],
+   "b": [
+    7000.0,
+    500.0,
+    3200.0
+   ],
+   "dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length_mm": 6500.0,
+   "radius_mm": 225.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 450.0,
+    "height_mm": 370.0
+   },
+   "insulation_mm": 25.0,
+   "volume_mm3": 1082250000.0,
+   "slope": 0.0
+  },
+  {
+   "mark": "D-102",
+   "kind": "duct",
+   "system": "EF",
+   "level": "1F",
+   "a": [
+    7000.0,
+    500.0,
+    3250.0
+   ],
+   "b": [
+    7000.0,
+    3500.0,
+    3250.0
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "length_mm": 3000.0,
+   "radius_mm": 275.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 550.0,
+    "height_mm": 450.0
+   },
+   "insulation_mm": 25.0,
+   "volume_mm3": 742500000.0,
+   "slope": 0.0
+  },
+  {
+   "mark": "P-201",
+   "kind": "pipe",
+   "system": "CHW",
+   "level": "1F",
+   "a": [
+    13000.0,
+    400.0,
+    3355.0
+   ],
+   "b": [
+    13000.0,
+    3500.0,
+    3355.0
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "length_mm": 3100.0,
+   "radius_mm": 74.5,
+   "section": {
+    "shape": "circle",
+    "diameter_mm": 149.0,
+    "width_mm": 149.0,
+    "height_mm": 149.0
+   },
+   "insulation_mm": 30.0,
+   "volume_mm3": 54053536.339318916,
+   "slope": 0.0
+  },
+  {
+   "mark": "P-202",
+   "kind": "pipe",
+   "system": "SE",
+   "level": "1F",
+   "a": [
+    500.0,
+    7500.0,
+    3048.0
+   ],
+   "b": [
+    3500.0,
+    7500.0,
+    2952.0
+   ],
+   "dir": [
+    0.9994883928807561,
+    0.0,
+    -0.031983628572184196
+   ],
+   "length_mm": 3001.535606985198,
+   "radius_mm": 55.0,
+   "section": {
+    "shape": "circle",
+    "diameter_mm": 110.0,
+    "width_mm": 110.0,
+    "height_mm": 110.0
+   },
+   "insulation_mm": 0.0,
+   "volume_mm3": 28524546.692488458,
+   "slope": 0.032
+  },
+  {
+   "mark": "T-301",
+   "kind": "tray",
+   "system": "EL",
+   "level": "1F",
+   "a": [
+    500.0,
+    1200.0,
+    3675.0
+   ],
+   "b": [
+    14000.0,
+    1200.0,
+    3675.0
+   ],
+   "dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length_mm": 13500.0,
+   "radius_mm": 150.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 300.0,
+    "height_mm": 100.0
+   },
+   "insulation_mm": 0.0,
+   "volume_mm3": 405000000.0,
+   "slope": 0.0
+  },
+  {
+   "mark": "B-401",
+   "kind": "beam",
+   "system": "STR",
+   "level": "1F",
+   "a": [
+    0.0,
+    2000.0,
+    3500.0
+   ],
+   "b": [
+    9000.0,
+    2000.0,
+    3500.0
+   ],
+   "dir": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length_mm": 9000.0,
+   "radius_mm": 250.0,
+   "section": {
+    "shape": "rect",
+    "width_mm": 300.0,
+    "height_mm": 500.0
+   },
+   "insulation_mm": 0.0,
+   "volume_mm3": 1350000000.0,
+   "slope": 0.0
+  }
+ ],
+ "rooms": [
+  {
+   "mark": "R-HALL",
+   "kind": "room",
+   "ring": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3000.0,
+     0.0
+    ],
+    [
+     3000.0,
+     9000.0
+    ],
+    [
+     0.0,
+     9000.0
+    ]
+   ],
+   "bounded_by": [
+    "W-A",
+    "W-G",
+    "W-E",
+    "W-F"
+   ],
+   "aabb": {
+    "min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     3000.0,
+     9000.0,
+     4000.0
+    ]
+   },
+   "footprint_area_mm2": 27000000.0,
+   "height_mm": 4000.0,
+   "volume_mm3": 108000000000.0,
+   "closed": true,
+   "level": "1F",
+   "min_area_m2": 5.0,
+   "wfr_min": 0.14285714285714285
+  },
+  {
+   "mark": "R-MACHINE",
+   "kind": "room",
+   "ring": [
+    [
+     3000.0,
+     0.0
+    ],
+    [
+     3000.0,
+     9000.0
+    ],
+    [
+     15000.0,
+     9000.0
+    ],
+    [
+     15000.0,
+     0.0
+    ]
+   ],
+   "bounded_by": [
+    "W-G",
+    "W-B",
+    "W-C",
+    "W-D"
+   ],
+   "aabb": {
+    "min": [
+     3000.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     15000.0,
+     9000.0,
+     4000.0
+    ]
+   },
+   "footprint_area_mm2": 108000000.0,
+   "height_mm": 4000.0,
+   "volume_mm3": 432000000000.0,
+   "closed": true,
+   "level": "1F",
+   "min_area_m2": 4.0,
+   "wfr_min": 0.14285714285714285
+  }
+ ],
+ "slabs": [
+  {
+   "kind": "slab",
+   "mark": "S-1F",
+   "material": "C30",
+   "level": "1F",
+   "thickness_mm": 150.0,
+   "aabb": {
+    "min": [
+     0.0,
+     0.0,
+     -150.0
+    ],
+    "max": [
+     15000.0,
+     9000.0,
+     0.0
+    ]
+   },
+   "footprint_area_mm2": 135000000.0,
+   "volume_mm3": 20250000000.0
+  }
+ ],
+ "clash": {
+  "min_clearance": 150.0,
+  "min_clearance_mm": 150.0,
+  "priority": {
+   "SF": 3,
+   "EF": 3,
+   "SE": 5,
+   "RW": 5,
+   "HW": 3,
+   "CHW": 3,
+   "EL": 1,
+   "FA": 4,
+   "STR": 6
+  },
+  "pipes": [
+   {
+    "id": "D-101",
+    "system": "SF",
+    "kind": "duct",
+    "a": [
+     500.0,
+     500.0,
+     3200.0
+    ],
+    "b": [
+     7000.0,
+     500.0,
+     3200.0
+    ],
+    "dia": 450.0,
+    "length_mm": 6500.0,
+    "volume_mm3": 1082250000.0
+   },
+   {
+    "id": "D-102",
+    "system": "EF",
+    "kind": "duct",
+    "a": [
+     7000.0,
+     500.0,
+     3250.0
+    ],
+    "b": [
+     7000.0,
+     3500.0,
+     3250.0
+    ],
+    "dia": 550.0,
+    "length_mm": 3000.0,
+    "volume_mm3": 742500000.0
+   },
+   {
+    "id": "P-201",
+    "system": "CHW",
+    "kind": "pipe",
+    "a": [
+     13000.0,
+     400.0,
+     3355.0
+    ],
+    "b": [
+     13000.0,
+     3500.0,
+     3355.0
+    ],
+    "dia": 149.0,
+    "length_mm": 3100.0,
+    "volume_mm3": 54053536.339318916
+   },
+   {
+    "id": "P-202",
+    "system": "SE",
+    "kind": "pipe",
+    "a": [
+     500.0,
+     7500.0,
+     3048.0
+    ],
+    "b": [
+     3500.0,
+     7500.0,
+     2952.0
+    ],
+    "dia": 110.0,
+    "length_mm": 3001.535606985198,
+    "volume_mm3": 28524546.692488458
+   },
+   {
+    "id": "T-301",
+    "system": "EL",
+    "kind": "tray",
+    "a": [
+     500.0,
+     1200.0,
+     3675.0
+    ],
+    "b": [
+     14000.0,
+     1200.0,
+     3675.0
+    ],
+    "dia": 300.0,
+    "length_mm": 13500.0,
+    "volume_mm3": 405000000.0
+   },
+   {
+    "id": "B-401",
+    "system": "STR",
+    "kind": "beam",
+    "a": [
+     0.0,
+     2000.0,
+     3500.0
+    ],
+    "b": [
+     9000.0,
+     2000.0,
+     3500.0
+    ],
+    "dia": 500.0,
+    "length_mm": 9000.0,
+    "volume_mm3": 1350000000.0
+   }
+  ],
+  "note": "字段名与 src/ClashLab/s3_clash.py 的 classify() 输入一致"
+ },
+ "ifc_check": {
+  "available": true,
+  "checked": 25,
+  "tolerances": {
+   "volume_rel": 0.02,
+   "size_mm": 40.0
+  },
+  "rows": [
+   {
+    "mark": "W-A",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 1980000000.0,
+    "volume_shapes_mm3": 1980000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     3000.0,
+     4000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     3000.0,
+     4000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-B",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 9150000000.0,
+    "volume_shapes_mm3": 9150000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     4000.0,
+     12000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     4000.0,
+     12000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-C",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 6264000000.0,
+    "volume_shapes_mm3": 6264000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     4000.0,
+     9000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     4000.0,
+     9000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-D",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 9400000000.0,
+    "volume_shapes_mm3": 9400000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     4000.0,
+     12000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     4000.0,
+     12000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-E",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 2400000000.0,
+    "volume_shapes_mm3": 2400000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     3000.0,
+     4000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     3000.0,
+     4000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-F",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 6318000000.0,
+    "volume_shapes_mm3": 6318000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     4000.0,
+     9000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     4000.0,
+     9000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-G",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 3411000000.0,
+    "volume_shapes_mm3": 3411000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     100.0,
+     4000.0,
+     9000.0
+    ],
+    "size_shapes_mm": [
+     100.0,
+     4000.0,
+     9000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "W-H",
+    "class": "IfcWall",
+    "volume_ifc_mm3": 12000000000.0,
+    "volume_shapes_mm3": 12000000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     4000.0,
+     15000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     4000.0,
+     15000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "D-01",
+    "class": "IfcDoor",
+    "volume_ifc_mm3": 420000000.0,
+    "volume_shapes_mm3": 420000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1000.0,
+     2100.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1000.0,
+     2100.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "D-03",
+    "class": "IfcDoor",
+    "volume_ifc_mm3": 504000000.0,
+    "volume_shapes_mm3": 504000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1200.0,
+     2100.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1200.0,
+     2100.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "D-02",
+    "class": "IfcDoor",
+    "volume_ifc_mm3": 189000000.0,
+    "volume_shapes_mm3": 189000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     100.0,
+     900.0,
+     2100.0
+    ],
+    "size_shapes_mm": [
+     100.0,
+     900.0,
+     2100.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "N-01",
+    "class": "IfcWindow",
+    "volume_ifc_mm3": 450000000.0,
+    "volume_shapes_mm3": 450000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1500.0,
+     1500.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1500.0,
+     1500.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "N-03",
+    "class": "IfcWindow",
+    "volume_ifc_mm3": 432000000.0,
+    "volume_shapes_mm3": 432000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1200.0,
+     1800.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1200.0,
+     1800.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "N-02",
+    "class": "IfcWindow",
+    "volume_ifc_mm3": 200000000.0,
+    "volume_shapes_mm3": 200000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1000.0,
+     1000.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1000.0,
+     1000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "N-04",
+    "class": "IfcWindow",
+    "volume_ifc_mm3": 450000000.0,
+    "volume_shapes_mm3": 450000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1500.0,
+     1500.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1500.0,
+     1500.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "N-05",
+    "class": "IfcWindow",
+    "volume_ifc_mm3": 432000000.0,
+    "volume_shapes_mm3": 432000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     200.0,
+     1200.0,
+     1800.0
+    ],
+    "size_shapes_mm": [
+     200.0,
+     1200.0,
+     1800.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "S-1F",
+    "class": "IfcSlab",
+    "volume_ifc_mm3": 20250000000.0,
+    "volume_shapes_mm3": 20250000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     150.0,
+     9000.0,
+     15000.0
+    ],
+    "size_shapes_mm": [
+     150.0,
+     9000.0,
+     15000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "B-401",
+    "class": "IfcBeam",
+    "volume_ifc_mm3": 1350000000.0,
+    "volume_shapes_mm3": 1350000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     300.0,
+     500.0,
+     9000.0
+    ],
+    "size_shapes_mm": [
+     300.0,
+     500.0,
+     9000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "R-HALL",
+    "class": "IfcSpace",
+    "volume_ifc_mm3": 108000000000.0,
+    "volume_shapes_mm3": 108000000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     3000.0,
+     4000.0,
+     9000.0
+    ],
+    "size_shapes_mm": [
+     3000.0,
+     4000.0,
+     9000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "R-MACHINE",
+    "class": "IfcSpace",
+    "volume_ifc_mm3": 432000000000.0,
+    "volume_shapes_mm3": 432000000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     4000.0,
+     9000.0,
+     12000.0
+    ],
+    "size_shapes_mm": [
+     4000.0,
+     9000.0,
+     12000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "D-101",
+    "class": "IfcDuctSegment",
+    "volume_ifc_mm3": 1082250000.0,
+    "volume_shapes_mm3": 1082250000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     370.0,
+     450.0,
+     6500.0
+    ],
+    "size_shapes_mm": [
+     370.0,
+     450.0,
+     6500.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "D-102",
+    "class": "IfcDuctSegment",
+    "volume_ifc_mm3": 742500000.0,
+    "volume_shapes_mm3": 742500000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     450.0,
+     550.0,
+     3000.0
+    ],
+    "size_shapes_mm": [
+     450.0,
+     550.0,
+     3000.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "P-201",
+    "class": "IfcPipeSegment",
+    "volume_ifc_mm3": 53601031.7,
+    "volume_shapes_mm3": 54053536.3,
+    "rel_volume_error": 0.008371,
+    "size_ifc_mm": [
+     149.0,
+     149.0,
+     3100.0
+    ],
+    "size_shapes_mm": [
+     149.0,
+     149.0,
+     3100.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   },
+   {
+    "mark": "P-202",
+    "class": "IfcPipeSegment",
+    "volume_ifc_mm3": 28247717.2,
+    "volume_shapes_mm3": 28524546.7,
+    "rel_volume_error": 0.009705,
+    "size_ifc_mm": [
+     109.2,
+     205.9,
+     3003.5
+    ],
+    "size_shapes_mm": [
+     110.0,
+     110.0,
+     3001.5
+    ],
+    "max_size_error_mm": 95.94,
+    "size_checked": false,
+    "ok": true
+   },
+   {
+    "mark": "T-301",
+    "class": "IfcCableCarrierSegment",
+    "volume_ifc_mm3": 405000000.0,
+    "volume_shapes_mm3": 405000000.0,
+    "rel_volume_error": 0.0,
+    "size_ifc_mm": [
+     100.0,
+     300.0,
+     13500.0
+    ],
+    "size_shapes_mm": [
+     100.0,
+     300.0,
+     13500.0
+    ],
+    "max_size_error_mm": 0.0,
+    "size_checked": true,
+    "ok": true
+   }
+  ],
+  "mismatch": []
+ }
+}
