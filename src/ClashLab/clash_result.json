@@ -1,0 +1,61 @@
+{
+ "summary": {
+  "n_pipes": 8,
+  "n_pairs_checked": 28,
+  "clash_pairs": 3,
+  "hard": 1,
+  "clearance": 2,
+  "touch": 0,
+  "by_class": {
+   "B1": 0,
+   "B2": 1,
+   "B3": 2,
+   "B4": 0,
+   "B5": 0
+  },
+  "B2_hard_crosssystem": 1,
+  "touch_is_zero": true,
+  "needs_escalation": 1
+ },
+ "results": [
+  {
+   "pair": "P-01/T-01",
+   "systems": "P/T",
+   "class": "B2",
+   "kind": "hard",
+   "center_dist_mm": 40.0,
+   "sum_radii_mm": 100.0,
+   "gap_mm": -60.0,
+   "keep": null,
+   "yield": null,
+   "needs_escalation": true,
+   "requires_human_decision": true
+  },
+  {
+   "pair": "D-01/T-02",
+   "systems": "D/T",
+   "class": "B3",
+   "kind": "clearance",
+   "center_dist_mm": 150.0,
+   "sum_radii_mm": 130.0,
+   "gap_mm": 20.0,
+   "keep": "T-02",
+   "yield": "D-01",
+   "needs_escalation": false,
+   "requires_human_decision": true
+  },
+  {
+   "pair": "D-02/T-02",
+   "systems": "D/T",
+   "class": "B3",
+   "kind": "clearance",
+   "center_dist_mm": 150.0,
+   "sum_radii_mm": 130.0,
+   "gap_mm": 20.0,
+   "keep": "T-02",
+   "yield": "D-02",
+   "needs_escalation": false,
+   "requires_human_decision": true
+  }
+ ]
+}

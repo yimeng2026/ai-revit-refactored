@@ -9,3 +9,7 @@ token.txt
 TaskHistory.db
 shapes.pkl
 *.ifc
+
+.venv/
+.venv311/
+*.db
