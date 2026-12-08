@@ -17,10 +17,16 @@ class DeliveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             m = build(Path(d))
         self.assertEqual(m["schema"], "ai-revit.delivery/1")
-        self.assertEqual(m["total_files"], 26)
-        self.assertEqual(len(m["groups"]), 6)
+        # 不写死文件数：total_files 必须等于各组中真实 OK 的文件计数（随分组增减自适应）
+        real_ok = sum(1 for g in m["groups"] for f in g["files"] if f["status"] == "OK")
+        self.assertEqual(m["total_files"], real_ok)
+        self.assertGreaterEqual(len(m["groups"]), 9)  # 至少 9 组（含无头验证/IFC渲染/成本报告）
         for key in ("工程量清单对账", "加工清单体积守恒", "渲染视觉门禁", "打印件可制造性"):
             self.assertEqual(m["checks"][key], "PASS", f"{key} 应从真实产物读出 PASS")
+        # 三张新卡片的验收项必须存在且非 MISSING（从真实文件读取）
+        self.assertIn(m["checks"].get("无头C#验证"), ("PASS", "PARTIAL"))
+        self.assertEqual(m["checks"].get("IFC几何渲染"), "OK")
+        self.assertEqual(m["checks"].get("成本报告"), "OK")
 
     def test_build_copies_all_files_with_sha256(self):
         with tempfile.TemporaryDirectory() as d:
