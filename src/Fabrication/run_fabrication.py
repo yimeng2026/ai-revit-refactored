@@ -15,10 +15,16 @@ import sys
 from pathlib import Path
 from typing import List
 
-from .cutlist import build_cutlist
-from . import report
-
 REPO = Path(__file__).resolve().parents[2]
+# 同时支持 `python -m src.Fabrication.run_fabrication` 与
+# `python src/Fabrication/run_fabrication.py`（CI 用后者）。
+if __package__ in (None, ""):
+    sys.path.insert(0, str(REPO))
+    from src.Fabrication.cutlist import build_cutlist
+    from src.Fabrication import report
+else:
+    from .cutlist import build_cutlist
+    from . import report
 
 
 def main(argv: List[str] | None = None) -> int:

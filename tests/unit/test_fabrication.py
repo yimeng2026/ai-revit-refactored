@@ -60,6 +60,14 @@ class TestCutlist(unittest.TestCase):
 
 
 class TestOutputs(unittest.TestCase):
+    def test_cli_works_as_plain_script(self):
+        """直接跑文件（CI 模式）也必须能导入，不能只在 -m 包模式下工作。"""
+        script = REPO / "src" / "Fabrication" / "run_fabrication.py"
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(script), "--shapes", str(SHAPES),
+                                "--outdir", d], cwd=REPO, capture_output=True, text=True, timeout=180)
+            self.assertEqual(r.returncode, 0, r.stderr[-800:])
+
     def test_cli_produces_cutlist(self):
         with tempfile.TemporaryDirectory() as d:
             r = subprocess.run([sys.executable, "-m", "src.Fabrication.run_fabrication",

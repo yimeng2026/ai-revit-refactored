@@ -79,6 +79,14 @@ class TestOutputs(unittest.TestCase):
             self.assertIn('width="210.0mm"', svg)
             self.assertIn("工程量清单", svg)
 
+    def test_cli_works_as_plain_script(self):
+        """CI 用 `python src/.../run_takeoff.py` 直接跑，没有父包，必须也能导入。"""
+        script = REPO / "src" / "QuantityTakeoff" / "run_takeoff.py"
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, str(script), "--shapes", str(SHAPES),
+                                "--outdir", d], cwd=REPO, capture_output=True, text=True, timeout=180)
+            self.assertEqual(r.returncode, 0, r.stderr[-800:])
+
     def test_dsl_path_is_honest_when_ifc_unavailable(self):
         """从 DSL 现算时没有 IFC 对账，必须标 NOT_VERIFIED 而不是悄悄 PASS。"""
         with tempfile.TemporaryDirectory() as d:

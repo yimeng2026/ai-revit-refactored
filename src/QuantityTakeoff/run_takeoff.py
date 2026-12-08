@@ -17,10 +17,17 @@ import sys
 from pathlib import Path
 from typing import List
 
-from .takeoff import build_takeoff
-from . import report
-
 REPO = Path(__file__).resolve().parents[2]
+# 同时支持 `python -m src.QuantityTakeoff.run_takeoff` 与
+# `python src/QuantityTakeoff/run_takeoff.py`（CI 用后者）：后者没有父包，
+# 必须先把仓库根加入 sys.path 再走绝对导入。
+if __package__ in (None, ""):
+    sys.path.insert(0, str(REPO))
+    from src.QuantityTakeoff.takeoff import build_takeoff
+    from src.QuantityTakeoff import report
+else:
+    from .takeoff import build_takeoff
+    from . import report
 
 
 def _load_shapes(src: Path) -> dict:
