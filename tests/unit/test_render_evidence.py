@@ -14,8 +14,8 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
-from src.RenderEvidence.visual_gate import THRESHOLDS, analyze_outdir, analyze_png
 from src.RenderEvidence import run_render
+from src.RenderEvidence.visual_gate import THRESHOLDS, analyze_outdir, analyze_png
 
 
 def _png(directory, mode):
