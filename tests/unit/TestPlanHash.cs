@@ -3,6 +3,7 @@ using AiRevitAddin.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Xunit;
 
@@ -35,6 +36,9 @@ namespace AiRevitAddin.Tests.Unit
             foreach (var path in candidates)
             {
                 if (!File.Exists(path)) continue;
+                // PBH2 spec: keys are matched case-insensitively (OpeningItem uses camelCase
+                // [JsonPropertyName] but the golden file uses PascalCase) — mirror ReadJsonAsync.
+                var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                 var doc = JsonSerializer.Deserialize<JsonDocument>(File.ReadAllBytes(path));
                 return doc.RootElement.GetProperty("cases").EnumerateArray()
                     .Select(el => new GoldenCase
@@ -42,7 +46,7 @@ namespace AiRevitAddin.Tests.Unit
                         name = el.GetProperty("name").GetString(),
                         plan_hash = el.GetProperty("plan_hash").GetString(),
                         items = el.TryGetProperty("items", out var arr)
-                            ? JsonSerializer.Deserialize<List<OpeningItem>>(arr.GetRawText())
+                            ? JsonSerializer.Deserialize<List<OpeningItem>>(arr.GetRawText(), opts)
                             : new List<OpeningItem>()
                     }).ToList();
             }
@@ -87,11 +91,11 @@ namespace AiRevitAddin.Tests.Unit
             Assert.Equal("1000", PlanHash.Num(1000.0));
             Assert.Equal("900.5", PlanHash.Num(900.5));
             Assert.Equal("0", PlanHash.Num(-0.0));
-            Assert.Equal("4:洞口", PlanHash.Str("洞口")); // UTF-8 字节长度，不是字符数
+            Assert.Equal("6:洞口", PlanHash.Str("洞口")); // UTF-8 字节长度，不是字符数（洞口=6字节）
         }
 
         [Fact]
-        public void ItemOrder_Is Significant_And_Rejects_BadNumbers()
+        public void ItemOrder_Is_Significant_And_Rejects_BadNumbers()
         {
             var x = new OpeningItem { WallId = 1, Mark = "A" };
             var y = new OpeningItem { WallId = 2, Mark = "B" };

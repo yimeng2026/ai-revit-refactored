@@ -40,3 +40,11 @@ verify_revit_*.json
 
 # 打印包：方案/图纸/3MF 入库当交付样例，逐件 STL 体积大且随时可复跑
 examples/print/stl/
+
+stub/bin/
+stub/*/bin/
+stub/*/obj/
+src/BridgeServer/bin/
+src/BridgeServer/obj/
+tests/obj/
+tests/bin/

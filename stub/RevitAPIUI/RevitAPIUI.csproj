@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.0</TargetFramework><AssemblyName>RevitAPIUI</AssemblyName><LangVersion>latest</LangVersion><RootNamespace>Autodesk.Revit.UI</RootNamespace></PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\RevitAPI\RevitAPI.csproj" /></ItemGroup>
+</Project>
+

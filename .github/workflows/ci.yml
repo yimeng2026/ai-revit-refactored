@@ -98,6 +98,11 @@ jobs:
           dotnet-version: |
             6.0.x
             8.0.x
+      - name: stub Revit API + build/test add-in headless (no Revit, no GPU)
+        shell: pwsh
+        run: |
+          dotnet build stub/RevitAPIUI/RevitAPIUI.csproj -c Release -o stub/bin
+          dotnet test tests/AiRevitAddin.Tests.csproj -c Release -f net8.0-windows -p:RevitApiPath=stub/bin
       - name: locate RevitAPI
         id: revit
         shell: pwsh
