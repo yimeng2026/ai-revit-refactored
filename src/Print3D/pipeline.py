@@ -169,12 +169,14 @@ def write_outputs(plan: Dict[str, Any], outdir: str | Path, stem: str = "model",
     pj.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     files["print_plan"] = str(pj)
 
-    links = {"打印方案": Path(files["print_plan"]).name,
-             "逐板 3MF": ", ".join(Path(x["file"]).name for x in files["3mf_plates"]),
-             "全部件 3MF": Path(files["3mf_all"]["files"][0]).name,
-             "逐件 STL": f"{Path(files['stl_parts'][0]['file']).parent.name}/ ({len(files['stl_parts'])} 个)",
-             "SVG  parts 明细": Path(files["svg_parts"]["file"]).name,
-             "SVG  床面排版": Path(files["svg_layout"]["file"]).name}
+    links = {"打印方案": Path(files["print_plan"]).name}
+    for x in files["3mf_plates"]:
+        name = Path(x["file"]).name
+        links[f"逐板 3MF · {name}"] = name
+    links["全部件 3MF"] = Path(files["3mf_all"]["files"][0]).name
+    links[f"逐件 STL（{len(files['stl_parts'])} 个）"] = "stl/"
+    links["SVG  parts 明细"] = Path(files["svg_parts"]["file"]).name
+    links["SVG  床面排版"] = Path(files["svg_layout"]["file"]).name
     for k in ("svg_plan", "dxf_plan", "dxf_sections"):
         if k in files:
             links[{"svg_plan": "SVG 平面图（尺寸标注）", "dxf_plan": "DXF 平面图（1:1 mm）",

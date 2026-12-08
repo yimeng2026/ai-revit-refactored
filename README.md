@@ -41,7 +41,13 @@ python3 tools/probes/sandbox_probes.py              # 沙盒对抗探针
 python3 tools/bench/bench.py                        # DSL 生成基准（rules 后端）
 python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/glTF/GLB + 3D 查看页
 python3 -m src.Print3D.run_print3d                  # AI 产物 -> 3D 打印包（3MF+STL+图纸+校核）
+python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包独立读回）
 ```
+
+验收分三层，不混为一谈：**代码实现**（源文件存在）、**自动化验证**（上面的脚本可复算）、
+**真实环境验收**（Revit 实机 / 真实 CAD / WebGL 像素，需专门环境）。
+后者在 `run_acceptance.py` 的 JSON 里一律标 `NOT_VERIFIED`，不会冒充通过。
+`tools/acceptance/README.md` 记录逐项判据与证据格式。
 
 阶段一试运行：`pwsh -File tools/verify_revit/Verify-RevitBridge.ps1`（真机），
 或先 `python3 tools/mock_bridge/server.py --port 9877` 再 `-Port 9877 -Token <打印的 token>`。

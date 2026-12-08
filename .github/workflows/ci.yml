@@ -46,6 +46,10 @@ jobs:
         run: python src/Mesh3D/run_mesh3d.py --outdir out/3d --formats scene,obj,glb,ply
       - name: AI 产物 -> 3D 打印包（Print3D）
         run: python src/Print3D/run_print3d.py --outdir out/print --scale 1:50
+      - name: 打印包独立读回验收（几何/单位/图纸）
+        run: python tools/acceptance/verify_artifacts.py --outdir out/print --scale 1:50 --json out/acceptance.json
+      - name: 工程验收汇总（PASS/FAIL/NOT_VERIFIED）
+        run: python tools/acceptance/run_acceptance.py --json out/acceptance_summary.json
       - name: verify-kit selftest (mock bridge)
         run: python tools/mock_bridge/selftest.py
 

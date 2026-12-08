@@ -90,8 +90,9 @@ def backend_rules(requirement: str) -> str:
         lines.append(f'wall("{w_s}", ("X{i}", "Y0"), ("X{i + 1}", "Y0"), 200, "MU10-brick", level="1F")')
         lines.append(f'wall("{w_w}", ("X{i}", "Y1"), ("X{i}", "Y0"), {thick}, "{mat}", level="1F")')
         lines.append(f'wall("{w_n}", ("X{i + 1}", "Y1"), ("X{i}", "Y1"), 200, "MU10-brick", level="1F")')
+        mat_e = "MU10-brick" if i == rooms - 1 else "AAC-A5.0"
         lines.append(f'wall("{w_e}", ("X{i + 1}", "Y0"), ("X{i + 1}", "Y1"), 200, '
-                     f'{"\"MU10-brick\"" if i == rooms - 1 else "\"AAC-A5.0\""}, level="1F")')
+                     f'"{mat_e}", level="1F")')
         for k in range(doors):
             door_seq += 1
             d = max(200, min(int(axis * (k + 1) / (doors + 1)) - dw // 2, axis - dw - 200))
