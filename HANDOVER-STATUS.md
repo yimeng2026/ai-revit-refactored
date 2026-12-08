@@ -119,4 +119,26 @@ python3 tools/verify_revit/mcp_smoke.py --serve-mock # MCP 客户端路径
 python3 src/IFCPipeline/run_stage2.py                # 阶段二 IFC 全链
 python3 tools/probes/sandbox_probes.py --with-resource
 python3 tools/bench/bench.py --selftest && python3 tools/bench/bench.py
-```
+python3 tools/render_ifc.py                          # IFC -> ifcopenshell.geom 镶嵌渲染 PNG
+
+## 2026-12-08 续：Windows 控制台兼容 · 成本 · IFC 可视化（本机实测）
+
+**全仓测试**：`python3 -m pytest tests/unit -q` → **181 passed / 1 skipped**（本轮新增 8 项）。
+
+**中文控制台兼容（真实缺陷）**：`run_print3d.py --list-printers` 与 `run_fabrication.py` 在
+中文 Windows（gbk/cp936）打印 `m³`/`g/cm³` 触发 `UnicodeEncodeError` → 退出码 1，
+`test_print3d.py::TestCLI` 与 2 项 `test_fabrication` 用例因此红。修法：6 个 `run_*.py` 的 `main()`
+起始统一 `sys.stdout/stderr.reconfigure(errors="replace")`（保留 locale，让中文断言仍解码），
+并把 `g/cm³` 改 `g/cm3`。新增 `tests/unit/test_console_encoding.py`（`PYTHONIOENCODING=gbk` 子进程实跑，
+**4 passed**）+ CI 增设 **`windows-gbk` 作业**（故意不设 UTF-8）锁死。原 CI 靠 `PYTHONIOENCODING=utf-8`
+掩盖，故"CI 绿但本地崩"。
+
+**成本报告（新特征）**：`src/Print3D/cost.py` 产 `{stem}_cost_report.json`（材料/能耗/机器/人工/
+失败缓冲/加价 → 合计 + 每件均摊，单价集中可编辑表）。`tests/unit/test_print_cost.py` **4 passed**，
+并据此**抓出并修复**一处真实 bug：能耗把功率瓦特当千瓦乘（虚高 1000×）。示例 mecha_room：
+47 件 / 362.13g / 7.77h。
+
+**IFC 可视化**：`tools/render_ifc.py` 用 `ifcopenshell.geom`（`settings()` + `g.verts/g.faces`）
+逐构件镶嵌 `mecha_room.ifc` 的 **25 个构件**，出等距+俯视 PNG（`examples/mecha_room_render.png`）。
+诚实记录：本机 **FreeCAD 26.3 与 1.1.1 无头导入 IFC 均崩溃**（`tools/freecad_viz.py` 保留尝试），
+属环境/构建限制，故可视化走已验证的 ifcopenshell 几何路径，产物仍源自同一份真 IFC。

@@ -27,11 +27,12 @@ src/IFCPipeline/      阶段二 §3.2：s1_compile -> geomspec -> to_ifc -> s2_s
 src/ClashLab/         纯几何 MEP 碰撞分类（B1–B5、keep/yield、人工决策标记）
 tools/mock_bridge/    契约级仿真 BridgeServer + selftest（没有 Revit 也能验收契约）
 tools/verify_revit/   阶段一验收脚本（PowerShell / Python 两条 + CHECKLIST.md）
-src/Print3D/          AI 产物 -> 3D 打印：分件、幅面/壁厚校核、排版、3MF/STL、DXF+SVG 图纸
+src/Print3D/          AI 产物 -> 3D 打印：分件、幅面/壁厚校核、排版、3MF/STL、DXF+SVG 图纸、成本报告(cost.py)
 src/QuantityTakeoff/  AI 产物 -> 工程量清单/BOQ：分部分项、材料重量、几何对账（实用化）
 src/Fabrication/      AI 产物 -> 1:1 构件加工清单：墙体按洞口切净料、体积守恒（实体化）
 src/RenderEvidence/   AI 产物 -> Blender 无头渲染 + 视觉门禁（构图/曝光/裁切，表现层验收）
 tools/probes/         §4 受限 DSL 沙盒的对抗探针（真实执行，不是纸面清单）
+tools/render_ifc.py   IFC -> ifcopenshell.geom 真几何镶嵌渲染 PNG（无需 FreeCAD/GUI）
 tools/bench/          §4 DSL 生成基准台架（可插拔 backend，默认离线确定性）
 contracts/            plan_hash 跨语言黄金向量 + 生成器
 docs/                 UNIT-CONTRACT / PLAN-HASH-CONTRACT / PHASE-2-IFC / VERIFY-KIT / REVIEW-NOTES
@@ -53,6 +54,7 @@ python3 -m src.Print3D.run_print3d                  # AI 产物 -> 3D 打印包�
 python3 -m src.QuantityTakeoff.run_takeoff          # AI 产物 -> 工程量清单/BOQ（实用化）
 python3 -m src.Fabrication.run_fabrication          # AI 产物 -> 1:1 构件加工清单（实体化）
 python3 src/RenderEvidence/run_render.py            # AI 产物 -> Blender 无头多视角渲染 + 视觉门禁（需 Blender，无则 NOT_VERIFIED）
+python3 tools/render_ifc.py                          # IFC -> ifcopenshell.geom 真几何镶嵌渲染 PNG（无需 FreeCAD）
 python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包/算量/加工/渲染）
 ```
 
@@ -93,6 +95,26 @@ python3 -m src.Print3D.run_print3d       # -> examples/print/：3MF(逐板) + ST
 打印链会做分件、幅面/壁厚/水密/悬垂校核与床面排版；
 `--scale 1:200` 之类过小的比例会直接判 blocker（不是静默出错）。
 详见 `docs/AI-TO-3D.md` 与 `docs/3D-PRINT.md`。
+
+## Windows 控制台兼容 · 成本 · IFC 可视化
+
+**中文控制台兼容（gbk / cp936）**：6 个 `run_*.py` CLI 在 `main()` 起始统一执行
+`sys.stdout/stderr.reconfigure(errors="replace")`，防止 `m³`、`g/cm3` 等 gbk 无法编码的字符
+在中文 Windows 控制台触发 `UnicodeEncodeError` 而让进程以退出码 1 崩溃。该做法**保留 locale 编码**，
+因此中文输出（如“打印件/材料”）在父进程按 gbk 解码时仍正确，只降级个别不可编码符号。
+回归：`tests/unit/test_console_encoding.py` 以 `PYTHONIOENCODING=gbk` 子进程实跑代表 CLI 断言不崩；
+CI 增设 **`windows-gbk` 作业**（故意不设 UTF-8）锁死该行为——不再靠“把控制台切成 UTF-8”这种环境规避掩盖。
+
+**成本报告（`src/Print3D/cost.py`）**：`run_print3d` 打印后自动产出 `examples/print/{stem}_cost_report.json`，
+分项 材料 / 能耗 / 机器折旧 / 人工 / 失败缓冲 / 加价 → 合计，并给每件均摊。所有单价集中在可编辑的
+`DEFAULT_PRICING` 表（材料每 kg 价、电价、按技术的功率与小时折旧、失败率、加价率），车间改表即可。
+口径为基于打印时长/耗材的**估算**（切片器实测才是真值）。`tests/unit/test_print_cost.py` 锁定算式确定性，
+并据此抓出过一处“瓦特被当千瓦乘、能耗虚高 1000×”的真实 bug（已修）。
+
+**IFC 可视化（`tools/render_ifc.py`）**：用 `ifcopenshell.geom` 逐构件镶嵌 `mecha_room.ifc` 的**真实几何**
+（25 件三角网格，按构件类型上色），输出等距 + 俯视双视图 `examples/mecha_room_render.png`——
+无需 FreeCAD/GUI。说明：本机 **FreeCAD 26.3 与 1.1.1 无头导入 IFC 均崩溃**（`tools/freecad_viz.py`
+保留尝试记录），属该环境/构建限制，故可视化改走已验证可靠的 ifcopenshell 几何路径，产物仍源自同一份真 IFC。
 
 ## 可选依赖
 
