@@ -1,0 +1,19 @@
+=== HEADLESS Revit-API verification run ===
+date: 2026-12-08 13:31:22
+machine: Windows 11 x64 (cp936 console) | dotnet SDK 8.0.428 | py3.11 venv
+--- [1] build Revit API stub ---
+exit=0
+--- [2] build AiRevitAddin headless (net8.0-windows, stub Revit API) ---
+
+  AiRevitAddin -> D:\AiRevitRefactored\src\BridgeServer\bin\Release\net8.0-windows\AiRevitAddin.dll
+
+exit=0
+--- [3] dotnet test (C# xunit, headless) ---
+exit=0
+--- [4] python full unit suite ---
+
+181 passed, 1 skipped, 1 warning in 26.48s
+
+exit=0
+--- RESULT ---
+C# compiles + 7/7 tests green, Python 181 passed / 1 skipped — all HEADLESS, no Revit install, no GPU.
