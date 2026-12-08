@@ -1,0 +1,248 @@
+{
+  "status": "PASS",
+  "scene": "/workspace/ai-revit-refactored/examples/mecha_room.scene.json",
+  "outdir": "/workspace/ai-revit-refactored/examples/render",
+  "blender": "/opt/blender/blender",
+  "render_exit": 0,
+  "render_meta": {
+    "blender_version": "4.5.9 LTS",
+    "scene": "/workspace/ai-revit-refactored/examples/mecha_room.scene.json",
+    "source_units": "m",
+    "source_up_axis": "Z",
+    "nodes_built": 46,
+    "rooms_hidden": [
+      "R-HALL",
+      "R-MACHINE"
+    ],
+    "extent_m": 15.2,
+    "views": [
+      "iso",
+      "front",
+      "side",
+      "top"
+    ],
+    "engine": "BLENDER_WORKBENCH"
+  },
+  "gate": {
+    "status": "PASS",
+    "passed": 4,
+    "total": 4,
+    "thresholds": {
+      "bg_diff_min": 0.08,
+      "coverage_min": 0.03,
+      "coverage_max": 0.93,
+      "edge_margin": 0.01,
+      "center_tol": 0.16,
+      "luma_min": 0.1,
+      "luma_max": 0.93,
+      "overexposed_max": 0.08,
+      "dark_max": 0.15
+    },
+    "results": [
+      {
+        "view": "iso",
+        "status": "PASS",
+        "size": [
+          1000,
+          700
+        ],
+        "coverage": 0.27432,
+        "checks": [
+          {
+            "name": "图片可解析",
+            "status": "PASS",
+            "detail": "1000x700"
+          },
+          {
+            "name": "内容非空",
+            "status": "PASS",
+            "detail": "非背景占比=0.2743 (min=0.03)"
+          },
+          {
+            "name": "内容未糊满画布",
+            "status": "PASS",
+            "detail": "非背景占比=0.2743 (max=0.93)"
+          },
+          {
+            "name": "主体居中",
+            "status": "PASS",
+            "detail": "中心偏移=0.0950 (max=0.16) bbox=[141, 174, 858, 659]"
+          },
+          {
+            "name": "内容未被画框裁切",
+            "status": "PASS",
+            "detail": "bbox=[141, 174, 858, 659] canvas=1000x700 margin=0.01"
+          },
+          {
+            "name": "曝光正常",
+            "status": "PASS",
+            "detail": "平均亮度=0.4536 (范围 0.1~0.93)"
+          },
+          {
+            "name": "无过曝",
+            "status": "PASS",
+            "detail": "过曝占比=0.0000 (max=0.08)"
+          },
+          {
+            "name": "无死黑",
+            "status": "PASS",
+            "detail": "死黑占比=0.0000 (max=0.15)"
+          }
+        ]
+      },
+      {
+        "view": "front",
+        "status": "PASS",
+        "size": [
+          1000,
+          700
+        ],
+        "coverage": 0.60598,
+        "checks": [
+          {
+            "name": "图片可解析",
+            "status": "PASS",
+            "detail": "1000x700"
+          },
+          {
+            "name": "内容非空",
+            "status": "PASS",
+            "detail": "非背景占比=0.6060 (min=0.03)"
+          },
+          {
+            "name": "内容未糊满画布",
+            "status": "PASS",
+            "detail": "非背景占比=0.6060 (max=0.93)"
+          },
+          {
+            "name": "主体居中",
+            "status": "PASS",
+            "detail": "中心偏移=0.0443 (max=0.16) bbox=[53, 143, 946, 619]"
+          },
+          {
+            "name": "内容未被画框裁切",
+            "status": "PASS",
+            "detail": "bbox=[53, 143, 946, 619] canvas=1000x700 margin=0.01"
+          },
+          {
+            "name": "曝光正常",
+            "status": "PASS",
+            "detail": "平均亮度=0.5009 (范围 0.1~0.93)"
+          },
+          {
+            "name": "无过曝",
+            "status": "PASS",
+            "detail": "过曝占比=0.0000 (max=0.08)"
+          },
+          {
+            "name": "无死黑",
+            "status": "PASS",
+            "detail": "死黑占比=0.0000 (max=0.15)"
+          }
+        ]
+      },
+      {
+        "view": "side",
+        "status": "PASS",
+        "size": [
+          1000,
+          700
+        ],
+        "coverage": 0.31384,
+        "checks": [
+          {
+            "name": "图片可解析",
+            "status": "PASS",
+            "detail": "1000x700"
+          },
+          {
+            "name": "内容非空",
+            "status": "PASS",
+            "detail": "非背景占比=0.3138 (min=0.03)"
+          },
+          {
+            "name": "内容未糊满画布",
+            "status": "PASS",
+            "detail": "非背景占比=0.3138 (max=0.93)"
+          },
+          {
+            "name": "主体居中",
+            "status": "PASS",
+            "detail": "中心偏移=0.0007 (max=0.16) bbox=[209, 38, 790, 661]"
+          },
+          {
+            "name": "内容未被画框裁切",
+            "status": "PASS",
+            "detail": "bbox=[209, 38, 790, 661] canvas=1000x700 margin=0.01"
+          },
+          {
+            "name": "曝光正常",
+            "status": "PASS",
+            "detail": "平均亮度=0.4783 (范围 0.1~0.93)"
+          },
+          {
+            "name": "无过曝",
+            "status": "PASS",
+            "detail": "过曝占比=0.0000 (max=0.08)"
+          },
+          {
+            "name": "无死黑",
+            "status": "PASS",
+            "detail": "死黑占比=0.0000 (max=0.15)"
+          }
+        ]
+      },
+      {
+        "view": "top",
+        "status": "PASS",
+        "size": [
+          1000,
+          700
+        ],
+        "coverage": 0.33963,
+        "checks": [
+          {
+            "name": "图片可解析",
+            "status": "PASS",
+            "detail": "1000x700"
+          },
+          {
+            "name": "内容非空",
+            "status": "PASS",
+            "detail": "非背景占比=0.3396 (min=0.03)"
+          },
+          {
+            "name": "内容未糊满画布",
+            "status": "PASS",
+            "detail": "非背景占比=0.3396 (max=0.93)"
+          },
+          {
+            "name": "主体居中",
+            "status": "PASS",
+            "detail": "中心偏移=0.0007 (max=0.16) bbox=[310, 37, 689, 662]"
+          },
+          {
+            "name": "内容未被画框裁切",
+            "status": "PASS",
+            "detail": "bbox=[310, 37, 689, 662] canvas=1000x700 margin=0.01"
+          },
+          {
+            "name": "曝光正常",
+            "status": "PASS",
+            "detail": "平均亮度=0.4150 (范围 0.1~0.93)"
+          },
+          {
+            "name": "无过曝",
+            "status": "PASS",
+            "detail": "过曝占比=0.0000 (max=0.08)"
+          },
+          {
+            "name": "无死黑",
+            "status": "PASS",
+            "detail": "死黑占比=0.0000 (max=0.15)"
+          }
+        ]
+      }
+    ]
+  }
+}

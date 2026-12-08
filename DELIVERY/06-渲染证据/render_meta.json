@@ -1,0 +1,19 @@
+{
+  "blender_version": "4.5.9 LTS",
+  "scene": "/workspace/ai-revit-refactored/examples/mecha_room.scene.json",
+  "source_units": "m",
+  "source_up_axis": "Z",
+  "nodes_built": 46,
+  "rooms_hidden": [
+    "R-HALL",
+    "R-MACHINE"
+  ],
+  "extent_m": 15.2,
+  "views": [
+    "iso",
+    "front",
+    "side",
+    "top"
+  ],
+  "engine": "BLENDER_WORKBENCH"
+}

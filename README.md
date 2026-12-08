@@ -1,8 +1,14 @@
 # AI Revit Full Solution (v2 — Blender-Free Refactored Edition)
 
+> **甲方交付包**：`DELIVERY/index.html` —— 双击即可打开的自包含交付首页，
+> 汇总项目模型、工程图纸、工程量清单、1:1 加工清单、3D 打印包与渲染证据。
+> 一条命令重新生成：`python tools/delivery/build_package.py --outdir DELIVERY`。
+> 交付边界与验收状态见 `DELIVERY/README.md` 与 `DELIVERY/MANIFEST.json`。
+
 本项目参考 GitHub 主流 Revit MCP 工程（`mcp-servers-for-revit/mcp-servers-for-revit`、
 `mcp-servers-for-revit/mcp-server-for-revit-python`、`shervindavarifard/revit-mcp-bridge`、
-`armanwu/revit-2027-mcp`）对原工程做重构，**完全剥离 Blender 依赖**，聚焦两条可独立落地的链路：
+`armanwu/revit-2027-mcp`）对原工程做重构，**核心建模/IFC/打印链路完全不依赖 Blender**，聚焦两条可独立落地的链路：
+（表现层另用 Blender 无头渲染产出视觉验收证据 `src/RenderEvidence/`，可选用、缺失时标 NOT_VERIFIED，不影响核心链路。）
 
 1. **SemanticLayer（纯 Python + Shapely）**：AST 白名单受限 DSL 编译器、12 项建筑/规范约束校验器
    （每条 issue 带 `requires_human_decision: true`）、协议适配器与 Revit 两阶段执行计划（`plan_hash`）。

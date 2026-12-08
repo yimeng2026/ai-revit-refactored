@@ -61,6 +61,8 @@ jobs:
         run: python src/RenderEvidence/run_render.py --outdir out/render --json out/render_evidence.json
       - name: 工程验收汇总（PASS/FAIL/NOT_VERIFIED）
         run: python tools/acceptance/run_acceptance.py --json out/acceptance_summary.json
+      - name: 甲方交付包生成（自包含目录 + SHA256 + 首页）
+        run: python tools/delivery/build_package.py --outdir out/DELIVERY
       - name: verify-kit selftest (mock bridge)
         run: python tools/mock_bridge/selftest.py
 
