@@ -1,7 +1,7 @@
 {
   "schema": "ai-revit.delivery/1",
-  "generated_at": "2026-12-08T13:44:22+08:00",
-  "source_commit": "0fd853e",
+  "generated_at": "2026-12-08T13:46:29+08:00",
+  "source_commit": "fb9d601",
   "project": "机电机房-示例",
   "total_files": 32,
   "groups": [

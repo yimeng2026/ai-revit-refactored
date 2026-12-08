@@ -85,6 +85,7 @@ ul.files li.missing{{opacity:.55}} .missing-tag{{font-size:11px;color:var(--bad)
 .nv{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px}}
 .nv h2{{font-size:16px;margin:0 0 10px}} .nv ul{{margin:0;padding-left:20px;color:var(--mut);font-size:13px}}
 .nv li{{margin:5px 0}}
+.lede{{background:linear-gradient(90deg,rgba(88,166,255,.14),rgba(63,185,80,.12));border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:14px 20px;margin:0 0 24px;font-size:16px;font-weight:600}}
 footer{{margin-top:36px;color:var(--mut);font-size:12px;border-top:1px solid var(--line);padding-top:18px}}
 </style></head><body><div class="wrap">
 <header>
@@ -97,6 +98,7 @@ footer{{margin-top:36px;color:var(--mut);font-size:12px;border-top:1px solid var
     <span>交付组 <b>{len(m['groups'])}</b></span>
   </div>
 </header>
+<div class="lede">Revit 依赖已解耦：逻辑无头可验证，真机仅做几何端到端确认</div>
 <div class="hero">
   <h2>自动验收状态 <span style="font-size:12px;color:var(--mut);font-weight:400">（取自真实产物，非人工填写）</span></h2>
   <div class="checks">{checks_html}</div>
