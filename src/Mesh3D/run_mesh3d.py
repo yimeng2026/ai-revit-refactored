@@ -134,6 +134,12 @@ def run(src: Path, outdir: Path, formats: List[str], segments: int,
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    # 跨平台稳健：中文 Windows 控制台默认 gbk，任何不可编码字符(µ/²/³/° 等)不应让 CLI 崩溃。
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description="AI 产物 -> 3D 模型文件")
     ap.add_argument("src", nargs="?", default=str(REPO_ROOT / "examples" / "mecha_room.dsl"))
     ap.add_argument("--outdir", default=str(REPO_ROOT / "examples"))

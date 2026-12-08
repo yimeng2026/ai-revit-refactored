@@ -28,6 +28,12 @@ else:
 
 
 def main(argv: List[str] | None = None) -> int:
+    # 跨平台稳健：中文 Windows 控制台默认 gbk，m³/² 等不可编码字符不应让 CLI 崩溃。
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("src", nargs="?", default="examples/mecha_room.dsl")
     ap.add_argument("--shapes", help="直接指定 shapes.json")

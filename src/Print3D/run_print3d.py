@@ -24,6 +24,13 @@ from src.Print3D import pipeline, printers  # noqa: E402
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    # 跨平台稳健：中文 Windows 控制台默认 gbk，遇到不可编码字符(如 ³/某些符号)不应崩溃。
+    # 仅降级不可编码字符(errors=replace)，保留 locale 编码使中文输出在父进程仍按 gbk 正确解码。
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("src", nargs="?", default=str(REPO_ROOT / "examples" / "mecha_room.dsl"))
     ap.add_argument("--outdir", default=str(REPO_ROOT / "examples" / "print"))
@@ -47,7 +54,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"{k:<18} {v['name']:<28} {v['tech']:<6} 床 {'×'.join(str(x) for x in v['build'])}mm"
                   f" 喷嘴 {v['nozzle']}mm 层厚 {v['layers'][0]}-{v['layers'][1]}mm")
         for k, v in printers.MATERIALS.items():
-            print(f"材料 {k:<8} 密度 {v['density_g_cm3']} g/cm³ 最小喷嘴 {v['nozzle_min']}mm")
+            print(f"材料 {k:<8} 密度 {v['density_g_cm3']} g/cm3 最小喷嘴 {v['nozzle_min']}mm")
         return 0
     includes = [i.strip() for i in args.include.split(",") if i.strip()]
     rc = pipeline.run(Path(args.src), Path(args.outdir), printer=args.printer,
