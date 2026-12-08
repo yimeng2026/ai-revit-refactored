@@ -1,0 +1,11 @@
+{
+ "approvals": {
+  "mecha_room": {
+   "file_sha256": "b2515dfdab2b5cab37d17f06b2d0e5975d36a5751ffac799b83c8334d7dca8e9",
+   "approved_at": 1796712010.2163026,
+   "expires_at": 1796713810.2163026,
+   "plan": "mecha_room_print_plan.json"
+  }
+ },
+ "dispatches": {}
+}

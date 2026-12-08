@@ -11571,7 +11571,7 @@
  "files": {
   "stl_parts": [
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_01_W-A_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_01_W-A_0.stl",
     "id": "W-A#0",
     "kind": "wall",
     "mark": "W-A",
@@ -11581,7 +11581,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_02_W-A_1.stl",
+    "file": "examples\\print\\stl\\mecha_room_02_W-A_1.stl",
     "id": "W-A#1",
     "kind": "wall",
     "mark": "W-A",
@@ -11591,7 +11591,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_03_W-A_2.stl",
+    "file": "examples\\print\\stl\\mecha_room_03_W-A_2.stl",
     "id": "W-A#2",
     "kind": "wall",
     "mark": "W-A",
@@ -11601,7 +11601,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_04_W-B_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_04_W-B_0.stl",
     "id": "W-B#0",
     "kind": "wall",
     "mark": "W-B",
@@ -11611,7 +11611,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_05_W-B_1.stl",
+    "file": "examples\\print\\stl\\mecha_room_05_W-B_1.stl",
     "id": "W-B#1",
     "kind": "wall",
     "mark": "W-B",
@@ -11621,7 +11621,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_06_W-B_2.stl",
+    "file": "examples\\print\\stl\\mecha_room_06_W-B_2.stl",
     "id": "W-B#2",
     "kind": "wall",
     "mark": "W-B",
@@ -11631,7 +11631,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_07_W-B_3.stl",
+    "file": "examples\\print\\stl\\mecha_room_07_W-B_3.stl",
     "id": "W-B#3",
     "kind": "wall",
     "mark": "W-B",
@@ -11641,7 +11641,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_08_W-C_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_08_W-C_0.stl",
     "id": "W-C#0",
     "kind": "wall",
     "mark": "W-C",
@@ -11651,7 +11651,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_09_W-C_1.stl",
+    "file": "examples\\print\\stl\\mecha_room_09_W-C_1.stl",
     "id": "W-C#1",
     "kind": "wall",
     "mark": "W-C",
@@ -11661,7 +11661,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_10_W-C_2.stl",
+    "file": "examples\\print\\stl\\mecha_room_10_W-C_2.stl",
     "id": "W-C#2",
     "kind": "wall",
     "mark": "W-C",
@@ -11671,7 +11671,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_11_W-C_3.stl",
+    "file": "examples\\print\\stl\\mecha_room_11_W-C_3.stl",
     "id": "W-C#3",
     "kind": "wall",
     "mark": "W-C",
@@ -11681,7 +11681,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_12_W-C_4.stl",
+    "file": "examples\\print\\stl\\mecha_room_12_W-C_4.stl",
     "id": "W-C#4",
     "kind": "wall",
     "mark": "W-C",
@@ -11691,7 +11691,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_13_W-C_5.stl",
+    "file": "examples\\print\\stl\\mecha_room_13_W-C_5.stl",
     "id": "W-C#5",
     "kind": "wall",
     "mark": "W-C",
@@ -11701,7 +11701,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_14_W-D_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_14_W-D_0.stl",
     "id": "W-D#0",
     "kind": "wall",
     "mark": "W-D",
@@ -11711,7 +11711,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_15_W-D_1.stl",
+    "file": "examples\\print\\stl\\mecha_room_15_W-D_1.stl",
     "id": "W-D#1",
     "kind": "wall",
     "mark": "W-D",
@@ -11721,7 +11721,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_16_W-D_2.stl",
+    "file": "examples\\print\\stl\\mecha_room_16_W-D_2.stl",
     "id": "W-D#2",
     "kind": "wall",
     "mark": "W-D",
@@ -11731,7 +11731,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_17_W-D_3.stl",
+    "file": "examples\\print\\stl\\mecha_room_17_W-D_3.stl",
     "id": "W-D#3",
     "kind": "wall",
     "mark": "W-D",
@@ -11741,7 +11741,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_18_W-E_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_18_W-E_0.stl",
     "id": "W-E#0",
     "kind": "wall",
     "mark": "W-E",
@@ -11751,7 +11751,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_19_W-F_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_19_W-F_0.stl",
     "id": "W-F#0",
     "kind": "wall",
     "mark": "W-F",
@@ -11761,7 +11761,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_20_W-F_1.stl",
+    "file": "examples\\print\\stl\\mecha_room_20_W-F_1.stl",
     "id": "W-F#1",
     "kind": "wall",
     "mark": "W-F",
@@ -11771,7 +11771,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_21_W-F_2.stl",
+    "file": "examples\\print\\stl\\mecha_room_21_W-F_2.stl",
     "id": "W-F#2",
     "kind": "wall",
     "mark": "W-F",
@@ -11781,7 +11781,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_22_W-F_3.stl",
+    "file": "examples\\print\\stl\\mecha_room_22_W-F_3.stl",
     "id": "W-F#3",
     "kind": "wall",
     "mark": "W-F",
@@ -11791,7 +11791,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_23_W-F_4.stl",
+    "file": "examples\\print\\stl\\mecha_room_23_W-F_4.stl",
     "id": "W-F#4",
     "kind": "wall",
     "mark": "W-F",
@@ -11801,7 +11801,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_24_W-F_5.stl",
+    "file": "examples\\print\\stl\\mecha_room_24_W-F_5.stl",
     "id": "W-F#5",
     "kind": "wall",
     "mark": "W-F",
@@ -11811,7 +11811,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_25_W-F_6.stl",
+    "file": "examples\\print\\stl\\mecha_room_25_W-F_6.stl",
     "id": "W-F#6",
     "kind": "wall",
     "mark": "W-F",
@@ -11821,7 +11821,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_26_W-G_0.stl",
+    "file": "examples\\print\\stl\\mecha_room_26_W-G_0.stl",
     "id": "W-G#0",
     "kind": "wall",
     "mark": "W-G",
@@ -11831,7 +11831,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_27_W-G_1.stl",
+    "file": "examples\\print\\stl\\mecha_room_27_W-G_1.stl",
     "id": "W-G#1",
     "kind": "wall",
     "mark": "W-G",
@@ -11841,7 +11841,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_28_W-G_2.stl",
+    "file": "examples\\print\\stl\\mecha_room_28_W-G_2.stl",
     "id": "W-G#2",
     "kind": "wall",
     "mark": "W-G",
@@ -11851,7 +11851,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_29_W-H_0-1of2.stl",
+    "file": "examples\\print\\stl\\mecha_room_29_W-H_0-1of2.stl",
     "id": "W-H#0-1of2",
     "kind": "wall",
     "mark": "W-H",
@@ -11861,7 +11861,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_30_W-H_0-2of2.stl",
+    "file": "examples\\print\\stl\\mecha_room_30_W-H_0-2of2.stl",
     "id": "W-H#0-2of2",
     "kind": "wall",
     "mark": "W-H",
@@ -11871,7 +11871,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_31_D-101.stl",
+    "file": "examples\\print\\stl\\mecha_room_31_D-101.stl",
     "id": "D-101",
     "kind": "duct",
     "mark": "D-101",
@@ -11881,7 +11881,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_32_D-102.stl",
+    "file": "examples\\print\\stl\\mecha_room_32_D-102.stl",
     "id": "D-102",
     "kind": "duct",
     "mark": "D-102",
@@ -11891,7 +11891,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_33_P-201.stl",
+    "file": "examples\\print\\stl\\mecha_room_33_P-201.stl",
     "id": "P-201",
     "kind": "pipe",
     "mark": "P-201",
@@ -11901,7 +11901,7 @@
     "bytes": 6484
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_34_P-202.stl",
+    "file": "examples\\print\\stl\\mecha_room_34_P-202.stl",
     "id": "P-202",
     "kind": "pipe",
     "mark": "P-202",
@@ -11911,7 +11911,7 @@
     "bytes": 6484
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_35_T-301-1of2.stl",
+    "file": "examples\\print\\stl\\mecha_room_35_T-301-1of2.stl",
     "id": "T-301-1of2",
     "kind": "tray",
     "mark": "T-301",
@@ -11921,7 +11921,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_36_T-301-2of2.stl",
+    "file": "examples\\print\\stl\\mecha_room_36_T-301-2of2.stl",
     "id": "T-301-2of2",
     "kind": "tray",
     "mark": "T-301",
@@ -11931,7 +11931,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_37_B-401.stl",
+    "file": "examples\\print\\stl\\mecha_room_37_B-401.stl",
     "id": "B-401",
     "kind": "beam",
     "mark": "B-401",
@@ -11941,7 +11941,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_38_S-1F-1of2.stl",
+    "file": "examples\\print\\stl\\mecha_room_38_S-1F-1of2.stl",
     "id": "S-1F-1of2",
     "kind": "slab",
     "mark": "S-1F",
@@ -11951,7 +11951,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_39_S-1F-2of2.stl",
+    "file": "examples\\print\\stl\\mecha_room_39_S-1F-2of2.stl",
     "id": "S-1F-2of2",
     "kind": "slab",
     "mark": "S-1F",
@@ -11961,7 +11961,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_40_D-01.stl",
+    "file": "examples\\print\\stl\\mecha_room_40_D-01.stl",
     "id": "D-01",
     "kind": "door",
     "mark": "D-01",
@@ -11971,7 +11971,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_41_N-01.stl",
+    "file": "examples\\print\\stl\\mecha_room_41_N-01.stl",
     "id": "N-01",
     "kind": "window",
     "mark": "N-01",
@@ -11981,7 +11981,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_42_D-03.stl",
+    "file": "examples\\print\\stl\\mecha_room_42_D-03.stl",
     "id": "D-03",
     "kind": "door",
     "mark": "D-03",
@@ -11991,7 +11991,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_43_N-03.stl",
+    "file": "examples\\print\\stl\\mecha_room_43_N-03.stl",
     "id": "N-03",
     "kind": "window",
     "mark": "N-03",
@@ -12001,7 +12001,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_44_N-02.stl",
+    "file": "examples\\print\\stl\\mecha_room_44_N-02.stl",
     "id": "N-02",
     "kind": "window",
     "mark": "N-02",
@@ -12011,7 +12011,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_45_N-04.stl",
+    "file": "examples\\print\\stl\\mecha_room_45_N-04.stl",
     "id": "N-04",
     "kind": "window",
     "mark": "N-04",
@@ -12021,7 +12021,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_46_N-05.stl",
+    "file": "examples\\print\\stl\\mecha_room_46_N-05.stl",
     "id": "N-05",
     "kind": "window",
     "mark": "N-05",
@@ -12031,7 +12031,7 @@
     "bytes": 684
    },
    {
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/stl/mecha_room_47_D-02.stl",
+    "file": "examples\\print\\stl\\mecha_room_47_D-02.stl",
     "id": "D-02",
     "kind": "door",
     "mark": "D-02",
@@ -12044,7 +12044,7 @@
   "3mf_plates": [
    {
     "plate": 0,
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_plate01.3mf",
+    "file": "examples\\print\\mecha_room_plate01.3mf",
     "objects": 15,
     "mass_g": 154.11,
     "est_minutes": 198.4,
@@ -12070,7 +12070,7 @@
    },
    {
     "plate": 1,
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_plate02.3mf",
+    "file": "examples\\print\\mecha_room_plate02.3mf",
     "objects": 12,
     "mass_g": 122.76,
     "est_minutes": 158.0,
@@ -12093,7 +12093,7 @@
    },
    {
     "plate": 2,
-    "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_plate03.3mf",
+    "file": "examples\\print\\mecha_room_plate03.3mf",
     "objects": 20,
     "mass_g": 85.26,
     "est_minutes": 109.6,
@@ -12126,7 +12126,7 @@
   "3mf_all": {
    "format": "3mf",
    "files": [
-    "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_all_pieces.3mf"
+    "examples\\print\\mecha_room_all_pieces.3mf"
    ],
    "units": "millimeter",
    "objects": 47,
@@ -12140,7 +12140,7 @@
    "format": "dxf",
    "layout": "R12",
    "units": "millimeter",
-   "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_plan.dxf",
+   "file": "examples\\print\\mecha_room_plan.dxf",
    "entities": 63,
    "walls": 8,
    "openings": 8,
@@ -12155,7 +12155,7 @@
   "dxf_sections": {
    "format": "dxf",
    "view": "elevation_x + elevation_y",
-   "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_sections.dxf",
+   "file": "examples\\print\\mecha_room_sections.dxf",
    "walls": 10
   },
   "svg_plan": {
@@ -12164,18 +12164,18 @@
    "units": "paper mm",
    "model": "mm",
    "graphics_scale": "1:62",
-   "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_plan.svg"
+   "file": "examples\\print\\mecha_room_plan.svg"
   },
   "svg_layout": {
    "format": "svg",
    "sheet": "A3 landscape",
    "plates": 3,
-   "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_layout.svg"
+   "file": "examples\\print\\mecha_room_layout.svg"
   },
   "svg_parts": {
    "format": "svg",
    "parts": 47,
-   "file": "/workspace/9a9bb21c-4613-4622-8c43-2ab572e01a2a/work/tmp/repo/examples/print/mecha_room_parts.svg"
+   "file": "examples\\print\\mecha_room_parts.svg"
   }
  }
 }

@@ -1,9 +1,9 @@
 {
   "schema": "ai-revit.delivery/1",
-  "generated_at": "2026-12-08T13:46:29+08:00",
-  "source_commit": "fb9d601",
+  "generated_at": "2026-12-08T14:40:44+08:00",
+  "source_commit": "0cd5163",
   "project": "机电机房-示例",
-  "total_files": 32,
+  "total_files": 35,
   "groups": [
     {
       "dir": "01-项目模型",
@@ -56,21 +56,21 @@
           "name": "平面图.svg",
           "source": "examples/print/mecha_room_plan.svg",
           "status": "OK",
-          "sha256": "7a3c31f5285f0c77aaf5c86a3a05a82166a19e07baab150272974b0159d004ce",
+          "sha256": "d2df9326e65eaedf0ee502a5acaa4b642c825d902443b2587ef0c32ae3f00013",
           "bytes": 9501
         },
         {
           "name": "床面排版.svg",
           "source": "examples/print/mecha_room_layout.svg",
           "status": "OK",
-          "sha256": "e10a7c731a19531a607baf385c48cee935c5e341b9524a6780ea4df59a67d7d3",
+          "sha256": "a910661f8c3d3c4a7bf36ac8b45fe405867c40917f65744785ed8eac687e712c",
           "bytes": 16668
         },
         {
           "name": "单件明细.svg",
           "source": "examples/print/mecha_room_parts.svg",
           "status": "OK",
-          "sha256": "9c3502be47def6b99c0bf5250aa672411fdfbecf6345e52164d482151877ef06",
+          "sha256": "e815185bf9506e1d2f3e7757a75e9992d3eeba581ea035a8e6c5c97888760cc3",
           "bytes": 73650
         }
       ]
@@ -140,43 +140,43 @@
           "name": "print_plan.json",
           "source": "examples/print/mecha_room_print_plan.json",
           "status": "OK",
-          "sha256": "da5abcda2f73138ae64b042daaaabf55f965a017cec395e2309c0909a3ad563e",
-          "bytes": 223476
+          "sha256": "b2515dfdab2b5cab37d17f06b2d0e5975d36a5751ffac799b83c8334d7dca8e9",
+          "bytes": 220163
         },
         {
           "name": "全部件.3mf",
           "source": "examples/print/mecha_room_all_pieces.3mf",
           "status": "OK",
-          "sha256": "a168ed68a0e10294d743293414340e252b6a1464fcbeb277ccabf6059ddcc307",
+          "sha256": "a998cae548bfa8f56288f70dc8eb9a47e33879a3ab3721783839c5f53c5004aa",
           "bytes": 4648
         },
         {
           "name": "板01.3mf",
           "source": "examples/print/mecha_room_plate01.3mf",
           "status": "OK",
-          "sha256": "4c6595a3c8130587ec28cf67d8667eb9f0776c55ab5e110862051a8abc4ec319",
+          "sha256": "263d7ff9577610b5198341adeff94e2c2299e904c6337e08cec1d53322cabb30",
           "bytes": 3056
         },
         {
           "name": "板02.3mf",
           "source": "examples/print/mecha_room_plate02.3mf",
           "status": "OK",
-          "sha256": "7dac62c168008b1b3520ccef6091a7942472bf946901028dc971d2dd6e00e835",
+          "sha256": "d509f24b39de0990c52bfda11de09098345d02058c772cbe5dab00240437b31a",
           "bytes": 3135
         },
         {
           "name": "板03.3mf",
           "source": "examples/print/mecha_room_plate03.3mf",
           "status": "OK",
-          "sha256": "292693267a5d4221cfa75562861795906624af586455ac5bb73c70f17efedd70",
+          "sha256": "dd8206892c6419044a37d17035e2d0a3218145026ea6f35ca3e8a2072ef0dbc8",
           "bytes": 2100
         },
         {
           "name": "打印包原页.html",
           "source": "examples/print/index.html",
           "status": "OK",
-          "sha256": "66f691459798265d3ef38cdea8c8a5057dc1825eccb65b501706036c2bab4e74",
-          "bytes": 885
+          "sha256": "09c73d6a64080b12ece3dc2152873e91b9d0744b5a5039f5d7bf4c0f0553b802",
+          "bytes": 1030
         }
       ]
     },
@@ -287,8 +287,36 @@
           "name": "cost_report.json",
           "source": "examples/print/mecha_room_cost_report.json",
           "status": "OK",
-          "sha256": "d32abed82599e22e9d13d244dd28e5b9d174dddc6fe1f6660a108c20570e9f89",
-          "bytes": 755
+          "sha256": "e4e04e11fa10954503d8c0f4cd055c0003847556a1e1429a7a6fb6323ea79742",
+          "bytes": 750
+        }
+      ]
+    },
+    {
+      "dir": "10-发送安全门",
+      "title": "发送前安全门（确认绑定哈希+时间戳 / 改动即作废 / unknown 不重发）",
+      "status": "OK",
+      "files": [
+        {
+          "name": "gate_approval.json",
+          "source": "examples/print/mecha_room_gate.json",
+          "status": "OK",
+          "sha256": "4b4576d1539c3cc81741b0edba1f8e2944b4ffb2d64f1b2862da72e0cabeebac",
+          "bytes": 274
+        },
+        {
+          "name": "gate.py",
+          "source": "src/Print3D/gate.py",
+          "status": "OK",
+          "sha256": "28d56adac6710f4b084e9940b5de3e053b8b140e3faad68e444e38e6490a8809",
+          "bytes": 5140
+        },
+        {
+          "name": "test_print_gate.py",
+          "source": "tests/unit/test_print_gate.py",
+          "status": "OK",
+          "sha256": "dbf34069cc96da84c0e78b5199aaf3a7b0d93dda25d2c2741a2fc9823c26232e",
+          "bytes": 4450
         }
       ]
     }
@@ -300,7 +328,8 @@
     "打印件可制造性": "PASS",
     "无头C#验证": "PASS",
     "IFC几何渲染": "OK",
-    "成本报告": "OK"
+    "成本报告": "OK",
+    "发送安全门": "OK"
   },
   "not_verified": [
     "Revit 实机加载端到端（C# 逻辑已用 Revit API 桩无头编译 + 单元测试全绿；真实几何/族创建仍需装 Revit 的机器确认一次）",

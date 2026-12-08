@@ -10,15 +10,15 @@
  },
  "breakdown_cny": {
   "material": 43.46,
-  "energy": 932.0,
+  "energy": 0.93,
   "machine": 15.53,
   "labor": 310.67,
-  "failure_buffer": 104.13,
-  "subtotal": 1405.79,
-  "markup": 421.74,
-  "total": 1827.52
+  "failure_buffer": 29.65,
+  "subtotal": 400.23,
+  "markup": 120.07,
+  "total": 520.3
  },
- "per_piece_cny": 38.88,
+ "per_piece_cny": 11.07,
  "pricing_used": {
   "material_price_cny_per_kg": 120.0,
   "electricity_cny_per_kwh": 0.6,

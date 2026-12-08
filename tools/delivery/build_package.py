@@ -73,6 +73,11 @@ GROUPS = [
     ("09-成本报告", "3D 打印成本报告", [
         ("examples/print/mecha_room_cost_report.json", "cost_report.json"),
     ]),
+    ("10-发送安全门", "发送前安全门（确认绑定哈希+时间戳 / 改动即作废 / unknown 不重发）", [
+        ("examples/print/mecha_room_gate.json", "gate_approval.json"),
+        ("src/Print3D/gate.py", "gate.py"),
+        ("tests/unit/test_print_gate.py", "test_print_gate.py"),
+    ]),
 ]
 
 def _sha256(path: Path) -> str:
@@ -160,6 +165,13 @@ def build(outdir: Path) -> Dict[str, Any]:
         checks["成本报告"] = "OK" if cj.get("schema") == "ai-revit.cost/1" else "UNKNOWN"
     except Exception:
         checks["成本报告"] = "MISSING"
+
+    try:
+        gt = json.loads((REPO / "examples/print/mecha_room_gate.json").read_text(encoding="utf-8"))
+        ap = (gt.get("approvals") or {}).get("mecha_room") or {}
+        checks["发送安全门"] = "OK" if len(ap.get("file_sha256", "")) == 64 else "MISSING"
+    except Exception:
+        checks["发送安全门"] = "MISSING"
 
     manifest = {
         "schema": "ai-revit.delivery/1",

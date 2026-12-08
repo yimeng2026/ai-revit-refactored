@@ -21,6 +21,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.Print3D import pipeline, printers  # noqa: E402
+from src.Print3D.gate import PrintGate, sha256_file, GateError  # noqa: E402
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -47,6 +48,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="参与打印的构件类型，逗号分隔（默认不含 room）")
     ap.add_argument("--list-printers", action="store_true")
     ap.add_argument("--json", action="store_true", help="打印方案 json 到 stdout")
+    ap.add_argument("--dispatch", action="store_true",
+                    help="发送前安全门干跑：校验批准是否仍有效（哈希/过期），不调用任何真实设备")
     args = ap.parse_args(argv)
 
     if args.list_printers:
@@ -60,9 +63,33 @@ def main(argv: Optional[List[str]] = None) -> int:
     rc = pipeline.run(Path(args.src), Path(args.outdir), printer=args.printer,
                       material=args.material, scale=args.scale, layer_mm=args.layer_mm,
                       perimeters=args.perimeters, infill=args.infill, nozzle=args.nozzle,
-                      include=includes, prefer=args.prefer, stem=args.stem)
+                       include=includes, prefer=args.prefer, stem=args.stem)
+
+    # 发送前安全门：打印包生成后，对 print_plan 建立"绑定哈希+时间戳"的批准（有 blocker 则不批准）
+    pj = Path(args.outdir) / f"{args.stem}_print_plan.json"
+    gate = PrintGate(str(Path(args.outdir) / f"{args.stem}_gate.json"))
+    if pj.exists():
+        try:
+            blockers = json.loads(pj.read_text(encoding="utf-8"))["stats"]["blockers"]
+        except Exception:
+            blockers = -1
+        if blockers == 0:
+            rec = gate.approve(args.stem, str(pj))
+            print(f"[gate] 已批准 {args.stem}：绑定 print_plan SHA256={rec['file_sha256'][:16]}… "
+                  f"有效期 {int(rec['expires_at']-rec['approved_at'])}s（改文件/过期即作废）")
+        else:
+            print(f"[gate] 存在 blocker={blockers}，不生成批准（拒绝进入发送）", file=sys.stderr)
+
+    if args.dispatch:
+        # 干跑：只校验批准是否仍有效，绝不调用真实 sender（无设备时不假装发送）
+        try:
+            gate._check_approval(args.stem, str(pj))
+            print("[gate] dispatch 干跑：批准有效（哈希一致、未过期）。真实发送需注入设备 sender。")
+        except GateError as e:
+            print(f"[gate] dispatch 干跑被拒：{e}", file=sys.stderr)
+            return 5
+
     if args.json:
-        pj = Path(args.outdir) / f"{args.stem}_print_plan.json"
         if pj.exists():
             print(pj.read_text(encoding="utf-8"))
     return rc
