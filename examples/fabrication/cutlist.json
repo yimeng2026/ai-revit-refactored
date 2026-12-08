@@ -1,0 +1,655 @@
+{
+  "schema": "ai-revit.cutlist/1",
+  "source_project": "机电机房-示例",
+  "units": "mm",
+  "scale": "1:1（真实尺寸，非缩尺模型）",
+  "basis": {
+    "geometry": "src/Mesh3D/tessellate._wall_nodes（与网格同源的精确分解）",
+    "note": "净料尺寸未含加工余量/锯缝/损耗；现场下料需另加工艺余量"
+  },
+  "pieces": [
+    {
+      "mark": "W-A#0",
+      "host_wall": "W-A",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 800.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 640000000.0,
+      "center_mm": [
+        400.0,
+        0.0,
+        2000.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-A#1",
+      "host_wall": "W-A",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 1,
+      "cut_length_mm": 1000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 1900.0,
+      "volume_mm3": 380000000.0,
+      "center_mm": [
+        1300.0,
+        0.0,
+        3050.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-A#2",
+      "host_wall": "W-A",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 2,
+      "cut_length_mm": 1200.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 960000000.0,
+      "center_mm": [
+        2400.0,
+        0.0,
+        2000.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-B#0",
+      "host_wall": "W-B",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 1200000000.0,
+      "center_mm": [
+        3750.0,
+        0.0,
+        2000.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-B#1",
+      "host_wall": "W-B",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 1,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 900.0,
+      "volume_mm3": 270000000.0,
+      "center_mm": [
+        5250.0,
+        0.0,
+        450.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-B#2",
+      "host_wall": "W-B",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 2,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 1600.0,
+      "volume_mm3": 480000000.0,
+      "center_mm": [
+        5250.0,
+        0.0,
+        3200.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-B#3",
+      "host_wall": "W-B",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 3,
+      "cut_length_mm": 9000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 7200000000.0,
+      "center_mm": [
+        10500.0,
+        0.0,
+        2000.0
+      ],
+      "angle_rad": 0.0
+    },
+    {
+      "mark": "W-C#0",
+      "host_wall": "W-C",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 1200000000.0,
+      "center_mm": [
+        15000.0,
+        750.0,
+        2000.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-C#1",
+      "host_wall": "W-C",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 1,
+      "cut_length_mm": 1200.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 1900.0,
+      "volume_mm3": 456000000.0,
+      "center_mm": [
+        15000.0,
+        2100.0,
+        3050.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-C#2",
+      "host_wall": "W-C",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 2,
+      "cut_length_mm": 3300.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 2640000000.0,
+      "center_mm": [
+        15000.0,
+        4350.0,
+        2000.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-C#3",
+      "host_wall": "W-C",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 3,
+      "cut_length_mm": 1800.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 900.0,
+      "volume_mm3": 324000000.0,
+      "center_mm": [
+        15000.0,
+        6900.0,
+        450.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-C#4",
+      "host_wall": "W-C",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 4,
+      "cut_length_mm": 1800.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 1900.0,
+      "volume_mm3": 684000000.0,
+      "center_mm": [
+        15000.0,
+        6900.0,
+        3050.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-C#5",
+      "host_wall": "W-C",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 5,
+      "cut_length_mm": 1200.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 960000000.0,
+      "center_mm": [
+        15000.0,
+        8400.0,
+        2000.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-D#0",
+      "host_wall": "W-D",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 1000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 800000000.0,
+      "center_mm": [
+        14500.0,
+        9000.0,
+        2000.0
+      ],
+      "angle_rad": 3.141592653589793
+    },
+    {
+      "mark": "W-D#1",
+      "host_wall": "W-D",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 1,
+      "cut_length_mm": 1000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 900.0,
+      "volume_mm3": 180000000.0,
+      "center_mm": [
+        13500.0,
+        9000.0,
+        450.0
+      ],
+      "angle_rad": 3.141592653589793
+    },
+    {
+      "mark": "W-D#2",
+      "host_wall": "W-D",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 2,
+      "cut_length_mm": 1000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 2100.0,
+      "volume_mm3": 420000000.0,
+      "center_mm": [
+        13500.0,
+        9000.0,
+        2950.0
+      ],
+      "angle_rad": 3.141592653589793
+    },
+    {
+      "mark": "W-D#3",
+      "host_wall": "W-D",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 3,
+      "cut_length_mm": 10000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 8000000000.0,
+      "center_mm": [
+        8000.0,
+        9000.0,
+        2000.0
+      ],
+      "angle_rad": 3.141592653589793
+    },
+    {
+      "mark": "W-E#0",
+      "host_wall": "W-E",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 3000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 2400000000.0,
+      "center_mm": [
+        1500.0,
+        9000.0,
+        2000.0
+      ],
+      "angle_rad": 3.141592653589793
+    },
+    {
+      "mark": "W-F#0",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 1200.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 960000000.0,
+      "center_mm": [
+        0.0,
+        8400.0,
+        2000.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-F#1",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 1,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 900.0,
+      "volume_mm3": 270000000.0,
+      "center_mm": [
+        0.0,
+        7050.0,
+        450.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-F#2",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 2,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 1600.0,
+      "volume_mm3": 480000000.0,
+      "center_mm": [
+        0.0,
+        7050.0,
+        3200.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-F#3",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 3,
+      "cut_length_mm": 2200.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 1760000000.0,
+      "center_mm": [
+        0.0,
+        5200.0,
+        2000.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-F#4",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 4,
+      "cut_length_mm": 1800.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 900.0,
+      "volume_mm3": 324000000.0,
+      "center_mm": [
+        0.0,
+        3200.0,
+        450.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-F#5",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 5,
+      "cut_length_mm": 1800.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 1900.0,
+      "volume_mm3": 684000000.0,
+      "center_mm": [
+        0.0,
+        3200.0,
+        3050.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-F#6",
+      "host_wall": "W-F",
+      "level": "1F",
+      "material": "MU10-brick",
+      "piece_index": 6,
+      "cut_length_mm": 2300.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 1840000000.0,
+      "center_mm": [
+        0.0,
+        1150.0,
+        2000.0
+      ],
+      "angle_rad": -1.5707963267948966
+    },
+    {
+      "mark": "W-G#0",
+      "host_wall": "W-G",
+      "level": "1F",
+      "material": "AAC-A5.0",
+      "piece_index": 0,
+      "cut_length_mm": 1500.0,
+      "cut_thickness_mm": 100.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 600000000.0,
+      "center_mm": [
+        3000.0,
+        750.0,
+        2000.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-G#1",
+      "host_wall": "W-G",
+      "level": "1F",
+      "material": "AAC-A5.0",
+      "piece_index": 1,
+      "cut_length_mm": 900.0,
+      "cut_thickness_mm": 100.0,
+      "cut_height_mm": 1900.0,
+      "volume_mm3": 171000000.0,
+      "center_mm": [
+        3000.0,
+        1950.0,
+        3050.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-G#2",
+      "host_wall": "W-G",
+      "level": "1F",
+      "material": "AAC-A5.0",
+      "piece_index": 2,
+      "cut_length_mm": 6600.0,
+      "cut_thickness_mm": 100.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 2640000000.0,
+      "center_mm": [
+        3000.0,
+        5700.0,
+        2000.0
+      ],
+      "angle_rad": 1.5707963267948966
+    },
+    {
+      "mark": "W-H#0",
+      "host_wall": "W-H",
+      "level": "2F",
+      "material": "MU10-brick",
+      "piece_index": 0,
+      "cut_length_mm": 15000.0,
+      "cut_thickness_mm": 200.0,
+      "cut_height_mm": 4000.0,
+      "volume_mm3": 12000000000.0,
+      "center_mm": [
+        7500.0,
+        0.0,
+        6000.0
+      ],
+      "angle_rad": 0.0
+    }
+  ],
+  "by_wall": [
+    {
+      "wall": "W-A",
+      "pieces": 3,
+      "pieces_volume_mm3": 1980000000.0,
+      "wall_net_mm3": 1980000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": [
+        {
+          "mark": "D-01",
+          "type": "door",
+          "width_mm": 1000.0,
+          "height_mm": 2100.0,
+          "sill_mm": 0.0,
+          "dist_mm": 800.0
+        }
+      ]
+    },
+    {
+      "wall": "W-B",
+      "pieces": 4,
+      "pieces_volume_mm3": 9150000000.0,
+      "wall_net_mm3": 9150000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": [
+        {
+          "mark": "N-01",
+          "type": "window",
+          "width_mm": 1500.0,
+          "height_mm": 1500.0,
+          "sill_mm": 900.0,
+          "dist_mm": 1500.0
+        }
+      ]
+    },
+    {
+      "wall": "W-C",
+      "pieces": 6,
+      "pieces_volume_mm3": 6264000000.0,
+      "wall_net_mm3": 6264000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": [
+        {
+          "mark": "D-03",
+          "type": "door",
+          "width_mm": 1200.0,
+          "height_mm": 2100.0,
+          "sill_mm": 0.0,
+          "dist_mm": 1500.0
+        },
+        {
+          "mark": "N-03",
+          "type": "window",
+          "width_mm": 1800.0,
+          "height_mm": 1200.0,
+          "sill_mm": 900.0,
+          "dist_mm": 6000.0
+        }
+      ]
+    },
+    {
+      "wall": "W-D",
+      "pieces": 4,
+      "pieces_volume_mm3": 9400000000.0,
+      "wall_net_mm3": 9400000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": [
+        {
+          "mark": "N-02",
+          "type": "window",
+          "width_mm": 1000.0,
+          "height_mm": 1000.0,
+          "sill_mm": 900.0,
+          "dist_mm": 1000.0
+        }
+      ]
+    },
+    {
+      "wall": "W-E",
+      "pieces": 1,
+      "pieces_volume_mm3": 2400000000.0,
+      "wall_net_mm3": 2400000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": []
+    },
+    {
+      "wall": "W-F",
+      "pieces": 7,
+      "pieces_volume_mm3": 6318000000.0,
+      "wall_net_mm3": 6318000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": [
+        {
+          "mark": "N-04",
+          "type": "window",
+          "width_mm": 1500.0,
+          "height_mm": 1500.0,
+          "sill_mm": 900.0,
+          "dist_mm": 1200.0
+        },
+        {
+          "mark": "N-05",
+          "type": "window",
+          "width_mm": 1800.0,
+          "height_mm": 1200.0,
+          "sill_mm": 900.0,
+          "dist_mm": 4900.0
+        }
+      ]
+    },
+    {
+      "wall": "W-G",
+      "pieces": 3,
+      "pieces_volume_mm3": 3411000000.0,
+      "wall_net_mm3": 3411000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": [
+        {
+          "mark": "D-02",
+          "type": "door",
+          "width_mm": 900.0,
+          "height_mm": 2100.0,
+          "sill_mm": 0.0,
+          "dist_mm": 1500.0
+        }
+      ]
+    },
+    {
+      "wall": "W-H",
+      "pieces": 1,
+      "pieces_volume_mm3": 12000000000.0,
+      "wall_net_mm3": 12000000000.0,
+      "rel_diff": 0.0,
+      "status": "PASS",
+      "openings": []
+    }
+  ],
+  "warnings": [],
+  "reconciliation": {
+    "status": "PASS",
+    "total_pieces": 29,
+    "total_volume_m3": 50.923
+  }
+}

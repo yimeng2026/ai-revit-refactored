@@ -17,6 +17,7 @@ R12 的 DIMENSION 依赖块定义，各家读取实现差异大；宁可画线+�
 
 from __future__ import annotations
 
+import html
 import math
 from datetime import date
 from pathlib import Path
@@ -25,7 +26,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 MM_TO_M = 0.001
 A3 = (420.0, 297.0)                       # 纸面毫米
 MARGIN = 12.0
-TITLE_W, TITLE_H = 150.0, 30.0
+TITLE_W, TITLE_H = 150.0, 38.0   # 8 行参数需要 38mm，30mm 会让最后两行溢出图框
 
 LAYERS = ["AXIS", "WALL", "OPENING", "MEP", "DIM", "TEXT", "FRAME", "BED", "ROOM"]
 
@@ -330,7 +331,7 @@ def write_svg_plan(model: Dict[str, Any], path: str | Path, prof: Dict[str, Any]
         sheet.dim_v(Y(a), Y(b), x_line, _f(b - a))
 
     leg_y = A3[1] - MARGIN - 26
-    sheet.text(MARGIN + 3, leg_y - 4, "图例", 3.0, "start", "#111", "600")
+    sheet.text(MARGIN + 3, leg_y + 5, "图例", 3.0, "start", "#111", "600")
     sheet.line(MARGIN + 3, leg_y, MARGIN + 15, leg_y, "#333", 1.2)
     sheet.text(MARGIN + 17, leg_y + 1, "墙", 2.6)
     sheet.line(MARGIN + 30, leg_y, MARGIN + 42, leg_y, "#c0392b", 1.2)
@@ -427,7 +428,8 @@ def write_svg_parts(parts: List[Dict[str, Any]], path: str | Path, prof: Dict[st
 
 def write_html_package(dirs: Dict[str, Any], pdf_hint: str = "用浏览器打开后 Ctrl/⌘+P 即为 A3 图纸",
                        ) -> str:
-    links = "".join(f'<li><a href="{v}">{k}</a></li>' for k, v in dirs.items())
+    links = "".join(f'<li><a href="{html.escape(str(v), quote=True)}">'
+                    f'{html.escape(str(k))}</a></li>' for k, v in dirs.items())
     return ("<!DOCTYPE html><meta charset=utf-8><title>AI Revit 打印包</title>"
             "<style>body{font:14px/1.7 system-ui;max-width:760px;margin:40px auto;padding:0 16px}"
             "li{margin:.25em 0}small{color:#666}</style>"

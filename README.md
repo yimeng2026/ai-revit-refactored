@@ -1,8 +1,14 @@
 # AI Revit Full Solution (v2 — Blender-Free Refactored Edition)
 
+> **甲方交付包**：`DELIVERY/index.html` —— 双击即可打开的自包含交付首页，
+> 汇总项目模型、工程图纸、工程量清单、1:1 加工清单、3D 打印包与渲染证据。
+> 一条命令重新生成：`python tools/delivery/build_package.py --outdir DELIVERY`。
+> 交付边界与验收状态见 `DELIVERY/README.md` 与 `DELIVERY/MANIFEST.json`。
+
 本项目参考 GitHub 主流 Revit MCP 工程（`mcp-servers-for-revit/mcp-servers-for-revit`、
 `mcp-servers-for-revit/mcp-server-for-revit-python`、`shervindavarifard/revit-mcp-bridge`、
-`armanwu/revit-2027-mcp`）对原工程做重构，**完全剥离 Blender 依赖**，聚焦两条可独立落地的链路：
+`armanwu/revit-2027-mcp`）对原工程做重构，**核心建模/IFC/打印链路完全不依赖 Blender**，聚焦两条可独立落地的链路：
+（表现层另用 Blender 无头渲染产出视觉验收证据 `src/RenderEvidence/`，可选用、缺失时标 NOT_VERIFIED，不影响核心链路。）
 
 1. **SemanticLayer（纯 Python + Shapely）**：AST 白名单受限 DSL 编译器、12 项建筑/规范约束校验器
    （每条 issue 带 `requires_human_decision: true`）、协议适配器与 Revit 两阶段执行计划（`plan_hash`）。
@@ -22,6 +28,9 @@ src/ClashLab/         纯几何 MEP 碰撞分类（B1–B5、keep/yield、人工
 tools/mock_bridge/    契约级仿真 BridgeServer + selftest（没有 Revit 也能验收契约）
 tools/verify_revit/   阶段一验收脚本（PowerShell / Python 两条 + CHECKLIST.md）
 src/Print3D/          AI 产物 -> 3D 打印：分件、幅面/壁厚校核、排版、3MF/STL、DXF+SVG 图纸
+src/QuantityTakeoff/  AI 产物 -> 工程量清单/BOQ：分部分项、材料重量、几何对账（实用化）
+src/Fabrication/      AI 产物 -> 1:1 构件加工清单：墙体按洞口切净料、体积守恒（实体化）
+src/RenderEvidence/   AI 产物 -> Blender 无头渲染 + 视觉门禁（构图/曝光/裁切，表现层验收）
 tools/probes/         §4 受限 DSL 沙盒的对抗探针（真实执行，不是纸面清单）
 tools/bench/          §4 DSL 生成基准台架（可插拔 backend，默认离线确定性）
 contracts/            plan_hash 跨语言黄金向量 + 生成器
@@ -41,7 +50,16 @@ python3 tools/probes/sandbox_probes.py              # 沙盒对抗探针
 python3 tools/bench/bench.py                        # DSL 生成基准（rules 后端）
 python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/glTF/GLB + 3D 查看页
 python3 -m src.Print3D.run_print3d                  # AI 产物 -> 3D 打印包（3MF+STL+图纸+校核）
+python3 -m src.QuantityTakeoff.run_takeoff          # AI 产物 -> 工程量清单/BOQ（实用化）
+python3 -m src.Fabrication.run_fabrication          # AI 产物 -> 1:1 构件加工清单（实体化）
+python3 src/RenderEvidence/run_render.py            # AI 产物 -> Blender 无头多视角渲染 + 视觉门禁（需 Blender，无则 NOT_VERIFIED）
+python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包/算量/加工/渲染）
 ```
+
+验收分三层，不混为一谈：**代码实现**（源文件存在）、**自动化验证**（上面的脚本可复算）、
+**真实环境验收**（Revit 实机 / 真实 CAD / WebGL 像素，需专门环境）。
+后者在 `run_acceptance.py` 的 JSON 里一律标 `NOT_VERIFIED`，不会冒充通过。
+`tools/acceptance/README.md` 记录逐项判据与证据格式。
 
 阶段一试运行：`pwsh -File tools/verify_revit/Verify-RevitBridge.ps1`（真机），
 或先 `python3 tools/mock_bridge/server.py --port 9877` 再 `-Port 9877 -Token <打印的 token>`。

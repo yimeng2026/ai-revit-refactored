@@ -1,0 +1,245 @@
+{
+  "schema": "ai-revit.delivery/1",
+  "generated_at": "2026-12-08T10:31:48+08:00",
+  "source_commit": "549ae4e",
+  "project": "机电机房-示例",
+  "total_files": 26,
+  "groups": [
+    {
+      "dir": "01-项目模型",
+      "title": "项目模型",
+      "status": "OK",
+      "files": [
+        {
+          "name": "scene.json",
+          "source": "examples/3d/mecha_room.scene.json",
+          "status": "OK",
+          "sha256": "ff24210db4eca1619411499a73d55c6ff9c5bdc5400e0076a495ad21193d0532",
+          "bytes": 88965
+        },
+        {
+          "name": "model.glb",
+          "source": "examples/3d/mecha_room.glb",
+          "status": "OK",
+          "sha256": "f63ac277989ea48fc2f00f39a6733bd40246ef2141c5a0c665b5cf6b64005757",
+          "bytes": 11420
+        },
+        {
+          "name": "manifest.json",
+          "source": "examples/3d/mecha_room.manifest.json",
+          "status": "OK",
+          "sha256": "9fbcb39ff484fa6d90c07d46bff825f913efa5f65b1fa02a99c4628762449a5c",
+          "bytes": 16792
+        }
+      ]
+    },
+    {
+      "dir": "02-工程图纸",
+      "title": "工程图纸",
+      "status": "OK",
+      "files": [
+        {
+          "name": "平面图.dxf",
+          "source": "examples/print/mecha_room_plan.dxf",
+          "status": "OK",
+          "sha256": "05cafcec77e3addcb7fb7f92c4c8a504c367824b587f832de354b6934d6e92f1",
+          "bytes": 5548
+        },
+        {
+          "name": "剖面图.dxf",
+          "source": "examples/print/mecha_room_sections.dxf",
+          "status": "OK",
+          "sha256": "e2b85f6259e08582a78a23fefec831ee99d84b233a24a0f033470560d3f7d89c",
+          "bytes": 4568
+        },
+        {
+          "name": "平面图.svg",
+          "source": "examples/print/mecha_room_plan.svg",
+          "status": "OK",
+          "sha256": "7a3c31f5285f0c77aaf5c86a3a05a82166a19e07baab150272974b0159d004ce",
+          "bytes": 9501
+        },
+        {
+          "name": "床面排版.svg",
+          "source": "examples/print/mecha_room_layout.svg",
+          "status": "OK",
+          "sha256": "e10a7c731a19531a607baf385c48cee935c5e341b9524a6780ea4df59a67d7d3",
+          "bytes": 16668
+        },
+        {
+          "name": "单件明细.svg",
+          "source": "examples/print/mecha_room_parts.svg",
+          "status": "OK",
+          "sha256": "9c3502be47def6b99c0bf5250aa672411fdfbecf6345e52164d482151877ef06",
+          "bytes": 73650
+        }
+      ]
+    },
+    {
+      "dir": "03-工程量清单",
+      "title": "工程量清单",
+      "status": "OK",
+      "files": [
+        {
+          "name": "boq.json",
+          "source": "examples/boq/boq.json",
+          "status": "OK",
+          "sha256": "fe58ee9344ed2e435e9ef7d4f775c37b641175f5f82dd1ea3f6b0e4dd4b0ba48",
+          "bytes": 20074
+        },
+        {
+          "name": "工程量清单.csv",
+          "source": "examples/boq/boq.csv",
+          "status": "OK",
+          "sha256": "4c36d22f75175c49ebafd50b01622511320c92c678dd69873c8a11dc6b99a6d3",
+          "bytes": 1890
+        },
+        {
+          "name": "工程量清单.svg",
+          "source": "examples/boq/boq.svg",
+          "status": "OK",
+          "sha256": "8f5271bd385259989481a6b45cdf1668d799ebee301fbcab8ab4e6ef72fb0f90",
+          "bytes": 11976
+        }
+      ]
+    },
+    {
+      "dir": "04-构件加工清单",
+      "title": "构件加工清单",
+      "status": "OK",
+      "files": [
+        {
+          "name": "cutlist.json",
+          "source": "examples/fabrication/cutlist.json",
+          "status": "OK",
+          "sha256": "4d1dcda7671a0bbd86f7c2702668c84252fc1e9e43d93f37b7eda633cddcb066",
+          "bytes": 14571
+        },
+        {
+          "name": "下料清单.csv",
+          "source": "examples/fabrication/cutlist.csv",
+          "status": "OK",
+          "sha256": "3d103e98a3a4d72061b7fcdb59bbfcea2c9fc4343e7f806967003593bb59817f",
+          "bytes": 2177
+        },
+        {
+          "name": "下料清单.svg",
+          "source": "examples/fabrication/cutlist.svg",
+          "status": "OK",
+          "sha256": "671385759171dabf7cd47c5bf5c70b7f4fe1db9cfed7036bed215dbc0f711202",
+          "bytes": 20140
+        }
+      ]
+    },
+    {
+      "dir": "05-3D打印包",
+      "title": "3D 打印包",
+      "status": "OK",
+      "files": [
+        {
+          "name": "print_plan.json",
+          "source": "examples/print/mecha_room_print_plan.json",
+          "status": "OK",
+          "sha256": "d88614b7af5ffa144c7819f5b35fd3107647a717a4fa0401481b1d33e0ef9606",
+          "bytes": 211296
+        },
+        {
+          "name": "全部件.3mf",
+          "source": "examples/print/mecha_room_all_pieces.3mf",
+          "status": "OK",
+          "sha256": "a168ed68a0e10294d743293414340e252b6a1464fcbeb277ccabf6059ddcc307",
+          "bytes": 4648
+        },
+        {
+          "name": "板01.3mf",
+          "source": "examples/print/mecha_room_plate01.3mf",
+          "status": "OK",
+          "sha256": "4c6595a3c8130587ec28cf67d8667eb9f0776c55ab5e110862051a8abc4ec319",
+          "bytes": 3056
+        },
+        {
+          "name": "板02.3mf",
+          "source": "examples/print/mecha_room_plate02.3mf",
+          "status": "OK",
+          "sha256": "7dac62c168008b1b3520ccef6091a7942472bf946901028dc971d2dd6e00e835",
+          "bytes": 3135
+        },
+        {
+          "name": "板03.3mf",
+          "source": "examples/print/mecha_room_plate03.3mf",
+          "status": "OK",
+          "sha256": "292693267a5d4221cfa75562861795906624af586455ac5bb73c70f17efedd70",
+          "bytes": 2100
+        },
+        {
+          "name": "打印包原页.html",
+          "source": "examples/print/index.html",
+          "status": "OK",
+          "sha256": "66f691459798265d3ef38cdea8c8a5057dc1825eccb65b501706036c2bab4e74",
+          "bytes": 885
+        }
+      ]
+    },
+    {
+      "dir": "06-渲染证据",
+      "title": "渲染证据",
+      "status": "OK",
+      "files": [
+        {
+          "name": "轴测.png",
+          "source": "examples/render/iso.png",
+          "status": "OK",
+          "sha256": "ff68fc961f6af889e49708cd39a9038045d89a133f127c9ca2ff445c9b134913",
+          "bytes": 556027
+        },
+        {
+          "name": "正立面.png",
+          "source": "examples/render/front.png",
+          "status": "OK",
+          "sha256": "ce27261cec65b8fba76121db3cea138953567562c15dfc6f3bd0fa3403903bca",
+          "bytes": 594012
+        },
+        {
+          "name": "侧立面.png",
+          "source": "examples/render/side.png",
+          "status": "OK",
+          "sha256": "11e1c7fdac340936cb20f92b3cef15e90f850e18cc7aae2837f1875945042db8",
+          "bytes": 525164
+        },
+        {
+          "name": "俯视.png",
+          "source": "examples/render/top.png",
+          "status": "OK",
+          "sha256": "b24d7bb1a9e3a8f7152991d3b74a0c3194ec4d85510adf5af7d0b2dcdcc49d58",
+          "bytes": 531197
+        },
+        {
+          "name": "render_evidence.json",
+          "source": "examples/render/render_evidence.json",
+          "status": "OK",
+          "sha256": "4d3719c5c2feec61218b06c2036b3b54a7474d69de10ff377efe48d0ff300971",
+          "bytes": 6616
+        },
+        {
+          "name": "render_meta.json",
+          "source": "examples/render/render_meta.json",
+          "status": "OK",
+          "sha256": "ac9e100ccdb1b894b19914a0f09d7b4e3eadabc9edcb17f17f4e8e83031be7f6",
+          "bytes": 353
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "工程量清单对账": "PASS",
+    "加工清单体积守恒": "PASS",
+    "渲染视觉门禁": "PASS",
+    "打印件可制造性": "PASS"
+  },
+  "not_verified": [
+    "Revit 2022-2026 编译与实机加载（需 Windows + Revit 环境）",
+    "DXF 在真实 CAD 软件中打开（已做结构级读回）",
+    "真实浏览器 WebGL 交互（已用 Blender 无头渲染+视觉门禁覆盖构图/曝光/裁切）",
+    "造价（无单价库，不出造价数字）"
+  ]
+}
