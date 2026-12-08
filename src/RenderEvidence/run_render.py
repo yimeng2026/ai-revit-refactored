@@ -87,6 +87,11 @@ def run(scene: Path, outdir: Path, blender: str | None) -> Dict[str, Any]:
 
 
 def main() -> int:
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description="渲染验收（Blender 无头 + 视觉门禁）")
     ap.add_argument("--scene", default=str(DEFAULT_SCENE), help="scene.json 路径")
     ap.add_argument("--outdir", default="out/render", help="证据输出目录")

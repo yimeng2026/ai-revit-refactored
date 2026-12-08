@@ -43,6 +43,11 @@ def _load_shapes(src: Path) -> dict:
 
 
 def main(argv: List[str] | None = None) -> int:
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("src", nargs="?", default="examples/mecha_room.dsl",
                     help="DSL 或 *.shapes.json")

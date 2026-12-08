@@ -88,6 +88,11 @@ def run(dsl: Path, outdir: Path) -> int:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     ap = argparse.ArgumentParser(description="阶段二 §3.2 全链路一键跑")
     ap.add_argument("dsl", nargs="?", default=str(REPO_ROOT / "examples" / "mecha_room.dsl"))
     ap.add_argument("--outdir", default=str(REPO_ROOT / "examples"))

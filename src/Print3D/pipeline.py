@@ -217,6 +217,11 @@ def run(src: Path, outdir: Path, printer: str = "bambu_a1", material: str = "PLA
                            nozzle=nozzle)
     plan = build_plan(model, prof, include=include, prefer=prefer)
     files = write_outputs(plan, outdir, stem=stem)
+    from src.Print3D import cost as _cost
+    cost_report = _cost.compute_cost(plan)
+    (Path(outdir) / f"{stem}_cost_report.json").write_text(
+        json.dumps(cost_report, ensure_ascii=False, indent=1), encoding="utf-8")
+    files["cost_report"] = str(Path(outdir) / f"{stem}_cost_report.json")
     st = plan["stats"]
     print(f"[print] 比例 1:{round(1 / prof['scale'])} 机型 {prof['printer_name']} "
           f"材料 {prof['material']}")
@@ -224,6 +229,11 @@ def run(src: Path, outdir: Path, printer: str = "bambu_a1", material: str = "PLA
           f"耗材 {st['mass_g']} g / 预估 {st['est_minutes'] / 60:.1f} h")
     print(f"[print] 水密={st['watertight_all']} 朝外={st['outward_all']} "
           f"blocker={st['blockers']} warn={st['warnings']}")
+    bd = cost_report["breakdown_cny"]
+    print(f"[print] 估算成本 {cost_report['currency']} {bd['total']} "
+          f"(材料 {bd['material']} + 能耗 {bd['energy']} + 机器 {bd['machine']} "
+          f"+ 人工 {bd['labor']} + 失败缓冲 {bd['failure_buffer']} + 加价 {bd['markup']}) "
+          f"-> {Path(files['cost_report']).name}")
     for b in plan["blockers"][:8]:
         print(f"   ⛔ {b['kind']}: {b['detail']}", file=sys.stderr)
     print(f"[print] 输出 -> {outdir}（{len(files)} 类文件，index.html 是交付页）")
