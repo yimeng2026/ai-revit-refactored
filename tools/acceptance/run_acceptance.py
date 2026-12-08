@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """run_acceptance.py — 一条命令跑完可自动化的验收项，汇总 PASS/FAIL/NOT_VERIFIED。
 
-自动项：仓库审计 + 全量单测 + Print3D 全流程 + 独立产物读回。
+自动项：仓库审计 + 全量单测 + Print3D 全流程 + 独立产物读回
+       + 算量/加工读回 + 渲染视觉门禁（有 Blender 时）。
 需真机项（Revit 编译/实机、真实 CAD、WebGL 像素）一律标 NOT_VERIFIED，
-不冒充通过。
+不冒充通过。无 Blender 时渲染项也标 NOT_VERIFIED，不让 CI 变红。
 
 用法：
     python tools/acceptance/run_acceptance.py
@@ -104,6 +105,27 @@ def run() -> Dict[str, Any]:
         sections["fabrication"] = {"status": "PASS" if ok else "FAIL", **r}
         all_ok &= ok
 
+    # 表现层：Blender 无头渲染 + 视觉门禁。
+    # 有 Blender 且门禁 FAIL -> FAIL；无 Blender -> NOT_VERIFIED（不冒充通过，也不让 CI 变红）。
+    with tempfile.TemporaryDirectory(prefix="acceptance_render_") as d:
+        r = _run([sys.executable, "-m", "src.RenderEvidence.run_render",
+                  "--outdir", str(Path(d) / "render")])
+        rep_path = Path(d) / "render" / "render_evidence.json"
+        rep = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.exists() else {}
+        st = rep.get("status", "FAIL")
+        sections["render_evidence"] = {"status": st,
+                                       "reason": rep.get("reason", ""),
+                                       "gate": rep.get("gate"),
+                                       "exit": r["exit"]}
+        if st == "FAIL":
+            all_ok = False
+
+    # WebGL 像素级交互现在由 Blender 无头多视角渲染 + 视觉门禁部分覆盖，
+    # 但仍不能等同于「有 GPU 的真实浏览器交互」，故原 NOT_VERIFIED 项保留并更正说明。
+    NOT_VERIFIED[0] = {
+        "item": "WebGL 真实浏览器像素/交互",
+        "reason": "沙箱无 WebGL 上下文；已用 Blender 无头渲染+视觉门禁覆盖构图/曝光/裁切，但不等于浏览器交互",
+    }
     sections["not_verified"] = NOT_VERIFIED
     return {"status": "PASS" if all_ok else "FAIL", "sections": sections}
 

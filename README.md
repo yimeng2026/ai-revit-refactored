@@ -24,6 +24,7 @@ tools/verify_revit/   阶段一验收脚本（PowerShell / Python 两条 + CHECK
 src/Print3D/          AI 产物 -> 3D 打印：分件、幅面/壁厚校核、排版、3MF/STL、DXF+SVG 图纸
 src/QuantityTakeoff/  AI 产物 -> 工程量清单/BOQ：分部分项、材料重量、几何对账（实用化）
 src/Fabrication/      AI 产物 -> 1:1 构件加工清单：墙体按洞口切净料、体积守恒（实体化）
+src/RenderEvidence/   AI 产物 -> Blender 无头渲染 + 视觉门禁（构图/曝光/裁切，表现层验收）
 tools/probes/         §4 受限 DSL 沙盒的对抗探针（真实执行，不是纸面清单）
 tools/bench/          §4 DSL 生成基准台架（可插拔 backend，默认离线确定性）
 contracts/            plan_hash 跨语言黄金向量 + 生成器
@@ -45,7 +46,8 @@ python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/
 python3 -m src.Print3D.run_print3d                  # AI 产物 -> 3D 打印包（3MF+STL+图纸+校核）
 python3 -m src.QuantityTakeoff.run_takeoff          # AI 产物 -> 工程量清单/BOQ（实用化）
 python3 -m src.Fabrication.run_fabrication          # AI 产物 -> 1:1 构件加工清单（实体化）
-python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包/算量/加工）
+python3 src/RenderEvidence/run_render.py            # AI 产物 -> Blender 无头多视角渲染 + 视觉门禁（需 Blender，无则 NOT_VERIFIED）
+python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包/算量/加工/渲染）
 ```
 
 验收分三层，不混为一谈：**代码实现**（源文件存在）、**自动化验证**（上面的脚本可复算）、
