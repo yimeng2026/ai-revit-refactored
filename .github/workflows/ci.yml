@@ -17,6 +17,11 @@ jobs:
   python:
     name: Python 契约与几何（${{ matrix.os }} / py${{ matrix.python-version }}）
     runs-on: ${{ matrix.os }}
+    env:
+      # Windows runner 默认 cp1252，仓库大量中文输出会 UnicodeEncodeError；
+      # 统一 UTF-8，避免「脚本本身没问题却因控制台编码挂掉」。
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
     strategy:
       fail-fast: false
       matrix:
