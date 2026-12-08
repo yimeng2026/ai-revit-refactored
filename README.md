@@ -22,6 +22,8 @@ src/ClashLab/         纯几何 MEP 碰撞分类（B1–B5、keep/yield、人工
 tools/mock_bridge/    契约级仿真 BridgeServer + selftest（没有 Revit 也能验收契约）
 tools/verify_revit/   阶段一验收脚本（PowerShell / Python 两条 + CHECKLIST.md）
 src/Print3D/          AI 产物 -> 3D 打印：分件、幅面/壁厚校核、排版、3MF/STL、DXF+SVG 图纸
+src/QuantityTakeoff/  AI 产物 -> 工程量清单/BOQ：分部分项、材料重量、几何对账（实用化）
+src/Fabrication/      AI 产物 -> 1:1 构件加工清单：墙体按洞口切净料、体积守恒（实体化）
 tools/probes/         §4 受限 DSL 沙盒的对抗探针（真实执行，不是纸面清单）
 tools/bench/          §4 DSL 生成基准台架（可插拔 backend，默认离线确定性）
 contracts/            plan_hash 跨语言黄金向量 + 生成器
@@ -41,7 +43,9 @@ python3 tools/probes/sandbox_probes.py              # 沙盒对抗探针
 python3 tools/bench/bench.py                        # DSL 生成基准（rules 后端）
 python3 -m src.Mesh3D.run_mesh3d                     # AI 产物 -> OBJ/PLY/STL/glTF/GLB + 3D 查看页
 python3 -m src.Print3D.run_print3d                  # AI 产物 -> 3D 打印包（3MF+STL+图纸+校核）
-python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包独立读回）
+python3 -m src.QuantityTakeoff.run_takeoff          # AI 产物 -> 工程量清单/BOQ（实用化）
+python3 -m src.Fabrication.run_fabrication          # AI 产物 -> 1:1 构件加工清单（实体化）
+python3 tools/acceptance/run_acceptance.py          # 工程验收汇总（仓库/测试/打印包/算量/加工）
 ```
 
 验收分三层，不混为一谈：**代码实现**（源文件存在）、**自动化验证**（上面的脚本可复算）、

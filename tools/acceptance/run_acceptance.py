@@ -70,6 +70,40 @@ def run() -> Dict[str, Any]:
         else:
             sections["artifacts"] = {"status": "NOT_VERIFIED", "reason": "Print3D 流程失败"}
 
+    # 实用化：工程量清单（独立读回，核对分部汇总与几何对账）
+    with tempfile.TemporaryDirectory(prefix="acceptance_boq_") as d:
+        out = Path(d)
+        r = _run([sys.executable, "-m", "src.QuantityTakeoff.run_takeoff",
+                  "--outdir", str(out)])
+        ok = r["exit"] == 0
+        if ok:
+            tk = json.loads((out / "boq.json").read_text(encoding="utf-8"))
+            item_sum = sum(i["volume_m3"] for i in tk["items"])
+            group_sum = sum(g["volume_m3"] for g in tk["groups"])
+            ok = (tk["schema"] == "ai-revit.takeoff/1"
+                  and abs(item_sum - group_sum) < 1e-4
+                  and tk["reconciliation"]["status"] != "FAIL"
+                  and (out / "boq.csv").exists() and (out / "boq.svg").exists())
+        sections["quantity_takeoff"] = {"status": "PASS" if ok else "FAIL", **r}
+        all_ok &= ok
+
+    # 实体化：1:1 加工清单（独立读回，核对逐墙体积守恒）
+    with tempfile.TemporaryDirectory(prefix="acceptance_fab_") as d:
+        out = Path(d)
+        r = _run([sys.executable, "-m", "src.Fabrication.run_fabrication",
+                  "--outdir", str(out)])
+        ok = r["exit"] == 0
+        if ok:
+            cl = json.loads((out / "cutlist.json").read_text(encoding="utf-8"))
+            ok = (cl["schema"] == "ai-revit.cutlist/1"
+                  and cl["reconciliation"]["status"] == "PASS"
+                  and all(w["status"] == "PASS" for w in cl["by_wall"])
+                  and all(p["cut_length_mm"] > 0 and p["cut_height_mm"] > 0
+                          for p in cl["pieces"])
+                  and (out / "cutlist.csv").exists() and (out / "cutlist.svg").exists())
+        sections["fabrication"] = {"status": "PASS" if ok else "FAIL", **r}
+        all_ok &= ok
+
     sections["not_verified"] = NOT_VERIFIED
     return {"status": "PASS" if all_ok else "FAIL", "sections": sections}
 

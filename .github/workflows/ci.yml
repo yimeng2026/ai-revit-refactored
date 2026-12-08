@@ -53,6 +53,10 @@ jobs:
         run: python src/Print3D/run_print3d.py --outdir out/print --scale 1:50
       - name: 打印包独立读回验收（几何/单位/图纸）
         run: python tools/acceptance/verify_artifacts.py --outdir out/print --scale 1:50 --json out/acceptance.json
+      - name: 工程量清单（实用化）
+        run: python src/QuantityTakeoff/run_takeoff.py --outdir out/boq
+      - name: 1:1 构件加工清单（实体化）
+        run: python src/Fabrication/run_fabrication.py --outdir out/fab
       - name: 工程验收汇总（PASS/FAIL/NOT_VERIFIED）
         run: python tools/acceptance/run_acceptance.py --json out/acceptance_summary.json
       - name: verify-kit selftest (mock bridge)
