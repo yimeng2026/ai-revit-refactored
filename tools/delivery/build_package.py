@@ -61,6 +61,18 @@ GROUPS = [
         ("examples/render/render_evidence.json", "render_evidence.json"),
         ("examples/render/render_meta.json", "render_meta.json"),
     ]),
+    ("07-无头验证", "无头 C# 验证（无 Revit / 无 GPU）", [
+        ("docs/HEADLESS-CI-RUN.log", "HEADLESS-CI-RUN.log"),
+        ("docs/HEADLESS-CI-RESULTS.md", "结果说明.md"),
+        ("stub/RevitAPI/RevitAPI.cs", "RevitAPI.stub.cs"),
+        ("stub/RevitAPIUI/RevitAPIUI.cs", "RevitAPIUI.stub.cs"),
+    ]),
+    ("08-IFC渲染", "IFC 几何渲染（ifcopenshell.geom）", [
+        ("examples/mecha_room_render.png", "IFC渲染.png"),
+    ]),
+    ("09-成本报告", "3D 打印成本报告", [
+        ("examples/print/mecha_room_cost_report.json", "cost_report.json"),
+    ]),
 ]
 
 def _sha256(path: Path) -> str:
@@ -134,6 +146,21 @@ def build(outdir: Path) -> Dict[str, Any]:
     except Exception:
         checks["打印件可制造性"] = "UNKNOWN"
 
+    # 无头 C# 验证：读真实执行日志，不硬编码结论
+    hl = REPO / "docs/HEADLESS-CI-RUN.log"
+    if hl.exists():
+        _t = hl.read_text(encoding="utf-8", errors="replace")
+        checks["无头C#验证"] = "PASS" if ("7/7" in _t and "no Revit install, no GPU" in _t) else "PARTIAL"
+    else:
+        checks["无头C#验证"] = "MISSING"
+
+    checks["IFC几何渲染"] = "OK" if (REPO / "examples/mecha_room_render.png").exists() else "MISSING"
+    try:
+        cj = json.loads((REPO / "examples/print/mecha_room_cost_report.json").read_text(encoding="utf-8"))
+        checks["成本报告"] = "OK" if cj.get("schema") == "ai-revit.cost/1" else "UNKNOWN"
+    except Exception:
+        checks["成本报告"] = "MISSING"
+
     manifest = {
         "schema": "ai-revit.delivery/1",
         "generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds"),
@@ -143,7 +170,7 @@ def build(outdir: Path) -> Dict[str, Any]:
         "groups": groups,
         "checks": checks,
         "not_verified": [
-            "Revit 2022-2026 编译与实机加载（需 Windows + Revit 环境）",
+            "Revit 实机加载端到端（C# 逻辑已用 Revit API 桩无头编译 + 单元测试全绿；真实几何/族创建仍需装 Revit 的机器确认一次）",
             "DXF 在真实 CAD 软件中打开（已做结构级读回）",
             "真实浏览器 WebGL 交互（已用 Blender 无头渲染+视觉门禁覆盖构图/曝光/裁切）",
             "造价（无单价库，不出造价数字）",

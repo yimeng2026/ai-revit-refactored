@@ -1,0 +1,32 @@
+{
+ "schema": "ai-revit.cost/1",
+ "currency": "CNY",
+ "inputs": {
+  "mass_g": 362.13,
+  "est_hours": 7.77,
+  "tech": "fdm",
+  "material": "PLA",
+  "pieces": 47
+ },
+ "breakdown_cny": {
+  "material": 43.46,
+  "energy": 932.0,
+  "machine": 15.53,
+  "labor": 310.67,
+  "failure_buffer": 104.13,
+  "subtotal": 1405.79,
+  "markup": 421.74,
+  "total": 1827.52
+ },
+ "per_piece_cny": 38.88,
+ "pricing_used": {
+  "material_price_cny_per_kg": 120.0,
+  "electricity_cny_per_kwh": 0.6,
+  "power_w": 200.0,
+  "machine_amort_cny_per_h": 2.0,
+  "labor_cny_per_h": 40.0,
+  "failure_rate_pct": 8.0,
+  "markup_pct": 30.0
+ },
+ "disclaimer": "成本为基于打印时长/耗材的估算，切片器实测为准；单价见 pricing 表可改。"
+}
